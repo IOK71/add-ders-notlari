@@ -1,0 +1,727 @@
+% =====================================================================
+%  BÖLÜM 1 — Temel Kavramlar
+% =====================================================================
+\chapter{Temel Kavramlar}
+\label{bol:temel}
+
+Fizikte, kimyada, biyolojide ve ekonomide bir büyüklüğün kendisini değil,
+\emph{nasıl değiştiğini} bilmek çoğu zaman daha kolaydır. Değişim hızı türevle
+ölçüldüğü için, bu tür bilgiler bizi türev içeren denklemlere götürür. Bu
+bölümde böyle denklemleri tanıyacak, sınıflandıracak ve ``çözmek'' sözcüğünün ne
+anlama geldiğini açıklığa kavuşturacağız. Çözüm yöntemleri sonraki bölümlerin
+konusudur; buradaki kavramlar kitabın tamamında kullanılacaktır.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Bir diferansiyel denklemin türünü, basamağını, derecesini ve lineer olup
+        olmadığını belirlemek,
+  \item Verilen bir fonksiyonun ya da bağıntının çözüm olup olmadığını denetlemek,
+  \item Genel, özel ve tekil çözüm kavramlarını ayırt etmek,
+  \item Doğrultu alanından çözümlerin davranışını okumak,
+  \item Başlangıç ve sınır değer problemlerini tanımak,
+  \item Varlık ve teklik teoremini doğru yorumlamak,
+  \item Verilen bir eğri ailesinin diferansiyel denklemini elde etmek.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Gösterim.} $y=y(x)$ için $y'=\tur{y}{x}$, $y''=\turk{y}{x}{2}$,
+        \dots, $y^{(n)}=\turk{y}{x}{n}$.
+  \item \textbf{Zincir kuralı.} $y=y(x)$ ise $\tur{}{x}\,y^2=2y\,y'$ ve
+        $\tur{}{x}\sin y=y'\cos y$.
+  \item \textbf{Kapalı türev.} $x^2+y^2=25$ eşitliğinin iki yanının $x$'e göre
+        türevi alınırsa $2x+2y\,y'=0$, yani $y\neq0$ iken $y'=-x/y$ bulunur.
+  \item \textbf{Belirsiz integral.} $F'(x)=f(x)$ ise $\displaystyle\int f(x)\,dx=F(x)+c$.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Diferansiyel Denklem Nedir?}
+\label{sec:nedir}
+
+Belli bir yükseklikten bırakılan $m$ kütleli bir cismi düşünelim. Hava direncini
+ihmal edersek cisme yalnızca yerçekimi etki eder. $s(t)$ cismin $t$ anındaki
+yüksekliği olsun. Newton'un ikinci yasası $F=ma$'da $F=-mg$ ve $a=s''$
+yazılırsa
+\[
+  m\,s''=-mg,\qquad\text{yani}\qquad s''=-g
+\]
+elde edilir. Aradığımız bilinmeyen bir sayı değil, $s(t)$ \emph{fonksiyonudur};
+elimizdeki bilgi ise bu fonksiyonun ikinci türevidir. İki kez integral alırsak
+\begin{equation}\label{eq:dususgenel}
+  s(t)=-\tfrac12gt^2+c_1t+c_2
+\end{equation}
+bulunur. Buradaki $c_1$ ve $c_2$ integral sabitleri, hareketin nasıl başladığına
+bağlıdır. Cisim $h_0$ yüksekliğinden aşağı doğru $v_0$ hızıyla atılmışsa
+$s(0)=h_0$ ve $s'(0)=-v_0$ olur; bu iki bilgi $c_2=h_0$ ve $c_1=-v_0$ verir:
+\[
+  s(t)=-\tfrac12gt^2-v_0t+h_0 .
+\]
+Görüldüğü gibi denklemin çözümleri keyfi sabitler içerir; bu sabitler ek koşullarla
+belirlenir.
+
+\begin{tanim}[Diferansiyel denklem][tan:dd]
+Bir ya da daha çok bağımlı değişkenin, bir ya da daha çok bağımsız değişkene
+göre türevlerini içeren denkleme \terim{diferansiyel denklem} denir.
+\end{tanim}
+
+Türevi alınan değişken \terim{bağımlı değişken}, türevin kendisine göre alındığı
+değişken \terim{bağımsız değişken}dir. Örneğin $s''=-g$ denkleminde $s$ bağımlı,
+$t$ bağımsız değişkendir.
+
+\begin{tanim}[Adi ve kısmi türevli denklem][tan:adi]
+Türevlerin yalnızca \emph{bir} bağımsız değişkene göre alındığı denkleme
+\terim{adi diferansiyel denklem} (ADD), birden çok bağımsız değişkene göre
+alındığı denkleme \terim{kısmi türevli denklem} (KTD) denir.
+\end{tanim}
+
+\begin{ornek}[Adi mi, kısmi mi?][orn:adi]
+Aşağıdaki denklemleri adi ya da kısmi türevli olarak sınıflandırınız.
+\[
+  \text{(a) }y''+x\,y\,(y')^2=0,\qquad
+  \text{(b) }\turk{x}{t}{4}+5\turk{x}{t}{2}+3x=\sin t,
+\]
+\[
+  \text{(c) }\pd{v}{s}+\pd{v}{t}=v,\quad
+  \text{(d) }\pdd{u}{x}+\pdd{u}{y}=0
+\]
+
+\cozum (a)'da tek bağımsız değişken $x$, (b)'de tek bağımsız değişken $t$'dir;
+ikisi de ADD'dir. (b)'de $x$'in bağımlı değişken olduğuna dikkat ediniz. (c)'de
+$v$ hem $s$'ye hem $t$'ye, (d)'de $u$ hem $x$'e hem $y$'ye bağlıdır; ikisi de
+KTD'dir. \cozumbitti
+\end{ornek}
+
+Bu kitabın konusu adi diferansiyel denklemlerdir. Bundan sonra ``denklem''
+dediğimizde, aksi söylenmedikçe, bir ADD'yi kastedeceğiz. Karmaşık değerli olduğu
+belirtilmeyen bütün fonksiyonlar reel değerlidir.
+
+% ---------------------------------------------------------------------
+\section{Sınıflandırma}
+\label{sec:siniflandirma}
+
+Çözüm yöntemi denklemin türüne göre seçilir. Bu yüzden bir denklemle
+karşılaşınca ilk iş onu sınıflandırmaktır.
+
+\begin{tanim}[Basamak ve derece][tan:basamak]
+Bir ADD'deki en yüksek basamaktan türevin basamağına denklemin
+\terim[basamak]{basamağı} (mertebesi) denir. Denklem, bağımlı değişkenin
+türevlerine göre bir polinom biçiminde yazılabiliyorsa, en yüksek basamaktan
+türevin kuvvetine denklemin \terim[derece]{derecesi} denir.
+\end{tanim}
+
+Her denklemin basamağı vardır; derecesi ise olmayabilir. Dereceyi okumadan
+önce denklem köklerden ve kesirli kuvvetlerden arındırılmalıdır. Bunun için kuvvet alınırken
+elde edilen denklem, verilen denkleme denk olmayabilir: yeni denklemin, verilen denklemi
+sağlamayan çözümleri bulunabilir.
+
+\begin{ornek}[Basamak ve derece][orn:derece]
+Aşağıdaki denklemlerin basamağını ve (varsa) derecesini bulunuz.
+\[
+  \text{(a) }y'''+3(y')^2+y=0,\qquad
+  \text{(b) }(y'')^{2/3}=\sqrt{y'},\qquad
+  \text{(c) }x\,y'+\sin y'=e^x
+\]
+
+\cozum (a) En yüksek türev $y'''$ ve kuvveti $1$'dir: basamak $3$, derece $1$.
+$y'$'nün karesi dereceyi etkilemez.
+
+(b) İki yanın altıncı kuvveti alınırsa $(y'')^4=(y')^3$ olur: basamak $2$,
+derece $4$.
+
+(c) En yüksek türev $y'$'dür; basamak $1$'dir. $\sin y'$ terimi yüzünden denklem
+$y'$'ye göre bir polinom olarak yazılamaz; derece tanımlı değildir. \cozumbitti
+\end{ornek}
+
+\begin{tanim}[Lineer denklem][tan:lineer]
+$a_0(x)\not\equiv0$ olmak üzere
+\begin{equation}\label{eq:lineergenel}
+  a_0(x)\,y^{(n)}+a_1(x)\,y^{(n-1)}+\dots+a_{n-1}(x)\,y'+a_n(x)\,y=b(x)
+\end{equation}
+biçiminde yazılabilen denkleme $n$.~basamaktan \terim{lineer denklem}, böyle
+yazılamayan denkleme \terim{lineer olmayan denklem} denir. $b(x)\equiv0$ ise
+lineer denklem \terim{homojen}, değilse homojen olmayan; bütün $a_i$'ler sabit
+ise \terim{sabit katsayılı}, değilse değişken katsayılıdır.
+\end{tanim}
+
+Kısaca: $y,y',\dots,y^{(n)}$ yalnızca birinci kuvvetten geçmeli, birbirleriyle
+çarpılmamalı ve $\sin y$, $e^y$ gibi bir fonksiyonun içinde bulunmamalıdır.
+Katsayılar $x$'e istediği gibi bağlı olabilir.
+
+\begin{table}[htbp]
+\centering
+\caption{Birbirine benzeyen dört denklem}
+\label{tab:lineer}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+  \toprule
+  Denklem & Tür & Neden? \\
+  \midrule
+  $y''-2x\,y'+y=e^x$ & Lineer & Katsayılar yalnız $x$'e bağlı \\
+  $y''-2x\,(y')^2+y=e^x$ & Lineer değil & $y'$'nün karesi var \\
+  $y''-2y\,y'+y=e^x$ & Lineer değil & $y$ ile $y'$ çarpılmış \\
+  $y''-2x\,y'+y=e^y$ & Lineer değil & $y$ üstel fonksiyonun içinde \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{uyari}
+``Derecesi $1$ olan denklem lineerdir'' demek yanlıştır. $y''+(y')^2=0$
+denkleminin derecesi $1$'dir ama denklem lineer değildir.
+\end{uyari}
+
+% ---------------------------------------------------------------------
+\section{Çözüm Kavramı}
+\label{sec:cozum}
+
+$n$.~basamaktan bir ADD'yi genel olarak
+\begin{equation}\label{eq:genelF}
+  F\big(x,y,y',\dots,y^{(n)}\big)=0
+\end{equation}
+biçiminde yazabiliriz.
+
+\begin{tanim}[Açık ve kapalı çözüm][tan:cozum]
+Bir $I$ aralığında $n$ kez türevlenebilen ve her $x\in I$ için
+$F\big(x,f(x),f'(x),\dots,f^{(n)}(x)\big)=0$ eşitliğini sağlayan $f$ fonksiyonuna
+\eqref{eq:genelF} denkleminin $I$ üzerinde bir \terim{açık çözüm}ü denir. Bir
+$g(x,y)=0$ bağıntısı $I$ üzerinde en az bir açık çözüm tanımlıyorsa bu
+bağıntıya \terim{kapalı çözüm} denir. Bir çözümün grafiğine
+\terim{çözüm eğrisi} (integral eğrisi) adı verilir.
+\end{tanim}
+
+\begin{ornek}[Açık çözümü denetleme][orn:acik]
+$f(x)=2\sin x+3\cos x$ fonksiyonunun $\R$ üzerinde $y''+y=0$ denkleminin bir
+çözümü olduğunu gösteriniz.
+
+\cozum $f'(x)=2\cos x-3\sin x$ ve $f''(x)=-2\sin x-3\cos x$ olur. Yerine yazarsak
+\[
+  f''+f=(-2\sin x-3\cos x)+(2\sin x+3\cos x)=0 .\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Kapalı çözümü denetleme][orn:kapali]
+$x^2+y^2=25$ bağıntısının $(-5,5)$ aralığında $x+y\,y'=0$ denkleminin kapalı
+çözümü olduğunu gösteriniz.
+
+\cozum Bağıntı, $(-5,5)$ aralığında türevlenebilen $f_1(x)=\sqrt{25-x^2}$ ve
+$f_2(x)=-\sqrt{25-x^2}$ fonksiyonlarını tanımlar. $f_1'(x)=-x/\sqrt{25-x^2}$
+olduğundan
+\[
+  x+f_1(x)f_1'(x)=x+\sqrt{25-x^2}\cdot\frac{-x}{\sqrt{25-x^2}}=0
+\]
+bulunur; $f_2$ için de aynı sonuç çıkar. Kısa yol: bağıntının iki yanının
+türevi alınırsa $2x+2y\,y'=0$ elde edilir. \cozumbitti
+\end{ornek}
+
+\begin{uyari}
+Türev alma yolu tek başına yetmez. $x^2+y^2+25=0$ bağıntısının türevi de
+$x+y\,y'=0$ verir, ama hiçbir reel $(x,y)$ bu bağıntıyı sağlamaz; dolayısıyla
+bağıntı bir çözüm tanımlamaz. Bağıntının gerçekten bir fonksiyon tanımladığı
+ayrıca görülmelidir.
+\end{uyari}
+
+\subsection{Genel, özel ve tekil çözüm}
+$y'=2x$ denklemini düşünelim. $x^2$, $x^2-1$, $x^2+\pi$ fonksiyonlarının hepsi
+çözümdür; bütün çözümler $y=x^2+c$ biçimindedir. Tek bir denklem, bir
+\emph{eğri ailesi} verir (Şekil~\ref{fig:parabol}).
+
+\begin{tanim}[Çözüm türleri][tan:genel]
+$n$.~basamaktan bir ADD'nin $n$ tane bağımsız keyfi sabit içeren çözüm ailesine
+\terim{genel çözüm}, sabitlere değer verilerek elde edilen her çözüme \terim{özel çözüm}
+denir. Birinci basamaktan bir denklemde, her noktasında başka bir çözüm eğrisine teğet olan ve
+o noktanın hiçbir komşuluğunda onunla çakışmayan çözüme \terim{tekil çözüm} (aykırı çözüm) adı
+verilir.
+\end{tanim}
+
+Katsayıların sürekli olduğu ve baş katsayının sıfır olmadığı bir aralıkta, lineer denklemin genel çözümü
+bütün çözümleri kapsar. Lineer olmayan denklemlerde ise
+ailenin dışında kalan çözümler bulunabilir; bunlar genel çözümün yanına ayrıca yazılır. Ailenin
+dışında kalan her çözüm tekil değildir (Kısım~\ref{sec:zarf}).
+
+\begin{ornek}[Tekil çözüm][orn:tekil]
+$(y')^2=4y$ denklemi için $y=(x+c)^2$ ailesini inceleyiniz ve bu ailede
+bulunmayan bir çözüm gösteriniz.
+
+\cozum $y=(x+c)^2$ için $y'=2(x+c)$ ve $(y')^2=4(x+c)^2=4y$ olur; aile bir genel
+çözümdür. $c=0$ ile $y=x^2$, $c=-3$ ile $y=(x-3)^2$ özel çözümleri bulunur.
+Öte yandan $y\equiv0$ da denklemi sağlar, ama hiçbir $c$ için $(x+c)^2$ özdeş
+olarak sıfır değildir. Her $(a,0)$ noktasında $y=(x-a)^2$ parabolü bu doğruya teğettir
+(Şekil~\ref{fig:tekil}); $y\equiv0$ tekil çözümdür.
+
+Bu iki tür çözüm teğet oldukları noktada birleştirilirse ailede bulunmayan başka çözümler
+de elde edilir. Örneğin $x\le0$ için $y=0$, $x>0$ için $y=x^2$ fonksiyonu $\R$'de türevlenebilirdir ve
+denklemi sağlar. Bu durum Kısım~\ref{sec:birlestirme}'de incelenecektir. \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=6cm,xmin=-2.3,xmax=2.3,ymin=-2.5,ymax=4.5,
+    xtick={-2,-1,1,2},ytick={-2,2,4},xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{-2,-1,0,1,2}{%
+    \addplot[adnmavi!60,domain=-2.2:2.2,samples=50]{x^2+#1};}
+  \addplot[adnkirmizi,line width=1.6pt,domain=-2.1:2.1,samples=50]{x^2};
+\end{axis}
+\end{tikzpicture}
+\caption[$y'=2x$ denkleminin çözüm ailesi]{$y=x^2+c$ ailesi. Kırmızı eğri
+$y(0)=0$ koşulunu sağlayan tek üyedir.}
+\label{fig:parabol}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=6cm,xmin=-4.2,xmax=4.2,ymin=-0.8,ymax=4.6,
+    xtick={-3,0,3},ytick={2,4},xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{-3,-1.5,0,1.5,3}{%
+    \addplot[adnmavi!70,domain=-2.1:2.1,samples=50]({x+#1},{x^2});}
+  \addplot[adnkirmizi,line width=2pt,domain=-4:4,samples=2]{0};
+\end{axis}
+\end{tikzpicture}
+\caption[Bir tekil çözüm]{$(y')^2=4y$ için $y=(x+c)^2$ parabolleri ve tekil
+çözüm $y=0$ (kırmızı).}
+\label{fig:tekil}
+\end{minipage}
+\end{figure}
+
+\begin{ornek}[Kuvvet biçiminde çözüm arama][orn:kuvvet]
+$f(x)=x^n$ fonksiyonu hangi $n$ değerleri için $x>0$'da
+$x^3y'''+2x^2y''-10x\,y'-8y=0$ denkleminin çözümüdür?
+
+\cozum $f'=nx^{n-1}$, $f''=n(n-1)x^{n-2}$, $f'''=n(n-1)(n-2)x^{n-3}$ yerine
+yazılırsa
+\[
+  x^n\big[n(n-1)(n-2)+2n(n-1)-10n-8\big]=x^n\,(n^3-n^2-10n-8)=0
+\]
+olur. $n^3-n^2-10n-8=(n+1)(n+2)(n-4)$ olduğundan $n=-1,-2,4$ bulunur. Yani
+$x^{-1}$, $x^{-2}$ ve $x^4$ birer çözümdür. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Doğrultu Alanı}
+\label{sec:dogrultu}
+
+$y'=f(x,y)$ denklemini çözmeden de çözümlerin nasıl davrandığını görebiliriz.
+Denklem, $(x,y)$ noktasından geçen çözüm eğrisinin o noktadaki eğiminin
+$f(x,y)$ olduğunu söyler. Düzlemin çok sayıda noktasına bu eğimde küçük birer
+doğru parçası çizilirse \terim{doğrultu alanı} elde edilir. Çözüm eğrileri bu
+parçalara her noktada teğettir. Eğimin sabit kaldığı $f(x,y)=m$ eğrilerine
+\terim[eş eğim eğrisi]{eş eğim eğrileri} (izoklin) denir.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=12cm,height=7.6cm,xmin=-2.2,xmax=4.2,ymin=-2.3,ymax=3.3,
+    xlabel=$x$,ylabel=$y$,xtick={-2,-1,1,2,3,4},ytick={-2,-1,1,2,3}]
+  \addplot[adngri!70,line width=0.6pt,variable=\i,samples=456,domain=0:455,
+     quiver={u={cos(atan(x-y))},v={sin(atan(x-y))},scale arrows=0.17}]
+    ({-2.1+mod(\i,24)*0.265},{-2.2+floor(\i/24)*0.29});
+  \pgfplotsinvokeforeach{0.12,0.6,1,2,4,-0.12,-0.4,-1.2}{%
+    \addplot[adnmavi,line width=1.1pt,domain=-2.1:4.1,samples=90,restrict y to domain=-2.4:3.4]{x-1+#1*exp(-x)};}
+  \addplot[adnkirmizi,line width=1.6pt,domain=-1.2:4.1,samples=2]{x-1};
+\end{axis}
+\end{tikzpicture}
+\caption[$y'=x-y$ denkleminin doğrultu alanı]{$y'=x-y$ denkleminin doğrultu
+alanı ve birkaç çözüm eğrisi. Bütün çözümler, $x$ büyüdükçe kırmızı
+$y=x-1$ doğrusuna yaklaşır.}
+\label{fig:dogrultu}
+\end{figure}
+
+\begin{ornek}[Doğrultu alanını okuma][orn:dogrultu]
+$y'=x-y$ denkleminin eş eğim eğrilerini bulunuz. Bunlardan hangisi aynı
+zamanda bir çözüm eğrisidir?
+
+\cozum $x-y=m$ eşitliği $y=x-m$ doğrularını verir; bu doğru üzerindeki her
+noktada çözümlerin eğimi $m$'dir. Doğrunun kendi eğimi $1$ olduğundan, $m=1$
+için doğru, üzerindeki bütün doğrultulara teğettir: $y=x-1$ bir çözümdür.
+Gerçekten $y'=1$ ve $x-y=1$'dir. Şekil~\ref{fig:dogrultu}'te bu çözüm kırmızı
+gösterilmiştir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Başlangıç ve Sınır Değer Problemleri}
+\label{sec:bdp}
+
+Genel çözüm bir eğri ailesidir. Uygulamalarda bu ailenin, verilen ek koşulları
+sağlayan üyesi aranır.
+
+\begin{tanim}[BDP ve SDP][tan:bdp]
+Bir ADD ile birlikte verilen koşulların hepsi bağımsız değişkenin \emph{tek} bir
+değerinde ise probleme \terim{başlangıç değer problemi} (BDP), \emph{birden çok}
+değerinde ise \terim{sınır değer problemi} (SDP) denir.
+\end{tanim}
+
+$n$.~basamaktan bir denklemin genel çözümünde $n$ sabit bulunduğu için
+genellikle $n$ koşul verilir.
+
+\begin{ornek}[Bir başlangıç değer problemi][orn:bdp1]
+$x^3y'''-3x^2y''+6x\,y'-6y=0$ denkleminin $x>0$'da genel çözümü
+$y=c_1x+c_2x^2+c_3x^3$'tür. $y(2)=0$, $y'(2)=2$, $y''(2)=6$ koşullarını
+sağlayan çözümü bulunuz.
+
+\cozum $y'=c_1+2c_2x+3c_3x^2$ ve $y''=2c_2+6c_3x$ olduğundan koşullar
+\[
+  2c_1+4c_2+8c_3=0,\qquad c_1+4c_2+12c_3=2,\qquad 2c_2+12c_3=6
+\]
+sistemini verir. Üçüncüden $c_2=3-6c_3$; birinciden $c_1=-2c_2-4c_3=-6+8c_3$.
+İkincide yerine yazılırsa $(-6+8c_3)+(12-24c_3)+12c_3=2$, yani $c_3=1$ olur.
+Buradan $c_2=-3$, $c_1=2$ ve
+\[
+  y=2x-3x^2+x^3\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[SDP'nin çözüm sayısı][orn:sdp]
+$y''+y=0$ denkleminin genel çözümü $y=c_1\sin x+c_2\cos x$'tir. $y(0)=0$ koşuluna
+ek olarak (a) $y(\tfrac\pi2)=1$, (b) $y(\pi)=1$, (c) $y(\pi)=0$ koşulu
+verilirse kaç çözüm vardır?
+
+\cozum $y(0)=c_2=0$ olduğundan $y=c_1\sin x$'tir.
+
+(a) $y(\tfrac\pi2)=c_1=1$: tek çözüm $y=\sin x$.
+
+(b) $y(\pi)=c_1\sin\pi=0$ olduğundan $y(\pi)=1$ olamaz: çözüm yoktur.
+
+(c) $y(\pi)=0$ her $c_1$ için sağlanır: sonsuz çoklukta çözüm vardır,
+$y=c_1\sin x$. \cozumbitti
+\end{ornek}
+
+Bu örnek, SDP'lerin çözüm sayısı bakımından BDP'lerden farklı davrandığını gösterir.
+Sınır değer problemleri Bölüm~\ref{bol:sturm}'da incelenecektir.
+
+% ---------------------------------------------------------------------
+\section{Varlık ve Teklik}
+\label{sec:varlik}
+
+Bir BDP'yi çözmeye girişmeden önce iki soru sorulmalıdır: Çözüm var mıdır? Varsa
+tek midir? Birinci basamaktan denklemler için yanıt şu teoremdedir.
+
+\begin{teorem}[Varlık ve teklik][teo:varlik]
+$(x_0,y_0)$, $xy$-düzlemindeki bir $R$ açık bölgesinin noktası olsun. $f$ ve
+$\pd{f}{y}$ fonksiyonları $R$'de sürekliyse
+\begin{equation}\label{eq:bdp}
+  y'=f(x,y),\qquad y(x_0)=y_0
+\end{equation}
+probleminin, yeterince küçük bir $h>0$ için $\abs{x-x_0}<h$ aralığında
+tanımlı bir ve yalnız bir çözümü vardır.
+\end{teorem}
+
+\begin{notkutusu}[Not (Kanıtın ana fikri)]
+\eqref{eq:bdp} problemi $y(x)=y_0+\displaystyle\int_{x_0}^xf\big(t,y(t)\big)\,dt$
+integral denklemine denktir. $y_0$ sabit fonksiyonundan başlanıp
+\[
+  y_{k+1}(x)=y_0+\int_{x_0}^xf\big(t,y_k(t)\big)\,dt
+\]
+ile üretilen \emph{Picard dizisi}, teoremin varsayımları altında $x_0$'ın bir
+komşuluğunda çözüme düzgün yakınsar. Örneğin $y'=y$, $y(0)=1$ için
+$y_1=1+x$, $y_2=1+x+\tfrac{x^2}{2}$, \dots\ olur; dizi $e^x$'in Taylor
+polinomlarıdır. Ayrıntılı kanıt için \cite{coddington,ross} kaynaklarına
+bakılabilir.
+\end{notkutusu}
+
+\begin{ornek}[Teoremin uygulanması][orn:varlik1]
+$y'=x^2+y^2$, $y(1)=3$ probleminin $x=1$ yakınında tek bir çözümü olduğunu
+gösteriniz.
+
+\cozum $f(x,y)=x^2+y^2$ ve $\pd fy=2y$ bütün düzlemde süreklidir; $(1,3)$
+noktası da düzlemdedir. Teorem~\ref{teo:varlik}'ye göre $x=1$ yakınında bir ve
+yalnız bir çözüm vardır. Bu çözümün temel fonksiyonlarla yazılamaması varlığını
+etkilemez. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Teklik bozulabilir][orn:teklikyok]
+$y'=3y^{2/3}$, $y(0)=0$ probleminin sonsuz çoklukta çözümü olduğunu gösteriniz.
+
+\cozum $f(x,y)=3y^{2/3}$ süreklidir, ama $\pd fy=2y^{-1/3}$ fonksiyonu $y=0$'da
+tanımsızdır; teorem $(0,0)$ noktasında uygulanamaz. $y\equiv0$ açıkça bir
+çözümdür. $y=x^3$ de çözümdür: $y'=3x^2=3(x^3)^{2/3}$. Üstelik her $a\ge0$ için
+\[
+  y_a(x)=\begin{cases}0, & x\le a,\\ (x-a)^3, & x>a\end{cases}
+\]
+fonksiyonu da türevlenebilirdir ($x=a$'da iki yandan türev $0$'dır) ve denklemi
+sağlar. $a$'nın her değeri ayrı bir çözüm verir (Şekil~\ref{fig:teklik}).
+\cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=5.6cm,xmin=-1.4,xmax=2.6,ymin=-1.2,ymax=3.2,
+    xtick={1,2},ytick={1,2,3},xlabel=$x$,ylabel=$y$]
+  \addplot[adnmavi,domain=-1.05:1.45,samples=50]{x^3};
+  \addplot[adnturuncu,domain=0.5:1.95,samples=40]{(x-0.5)^3};
+  \addplot[adnyesil,domain=1:2.45,samples=40]{(x-1)^3};
+  \addplot[adnkirmizi,line width=1.8pt,domain=-1.3:2.5,samples=2]{0};
+\end{axis}
+\end{tikzpicture}
+\caption[Tekliğin bozulması]{$y'=3y^{2/3}$, $y(0)=0$ probleminin birkaç çözümü.}
+\label{fig:teklik}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=5.6cm,xmin=-3.2,xmax=1.7,ymin=-0.6,ymax=5.4,
+    xtick={-3,-2,-1,1},ytick={1,3,5},xlabel=$x$,ylabel=$y$]
+  \addplot[adnmavi,line width=1.4pt,domain=-3.1:0.805,samples=80]{1/(1-x)};
+  \draw[adnkirmizi,dashed,thick] (axis cs:1,-0.5) -- (axis cs:1,5.3);
+\end{axis}
+\end{tikzpicture}
+\caption[Çözümün sonlu bir noktada sonsuza gitmesi]{$y'=y^2$, $y(0)=1$
+probleminin çözümü $y=1/(1-x)$, $x\to1^-$ iken sonsuza gider.}
+\label{fig:patlama}
+\end{minipage}
+\end{figure}
+
+\begin{uyari}
+Teoremin koşulları \emph{yeterlidir}, gerekli değildir. Koşullar sağlanmıyorsa
+teorem hiçbir şey söylemez; ``çözüm yoktur'' ya da ``çözüm tek değildir''
+sonucu çıkarılamaz. Örneğin $y'=\abs y$, $y(0)=0$ probleminde $\pd fy$, $y=0$'da yoktur. Buna
+karşın tek çözüm $y\equiv0$'dır: bir çözüm $y>0$ olan aralıkta $c\,e^x$, $y<0$ olan aralıkta
+$c\,e^{-x}$ biçimindedir ve bu fonksiyonlar hiçbir noktada sıfır olmaz.
+\end{uyari}
+
+\begin{ornek}[Çözümün tanım aralığı][orn:patlama]
+$y'=y^2$, $y(0)=1$ probleminin çözümünün $y=\dfrac{1}{1-x}$ olduğunu gösteriniz.
+Çözüm hangi aralıkta geçerlidir?
+
+\cozum $y'=\dfrac{1}{(1-x)^2}=y^2$ ve $y(0)=1$'dir. $f(x,y)=y^2$ ile
+$\pd fy=2y$ bütün düzlemde sürekli olduğundan çözüm tektir. Ancak fonksiyon
+$x=1$'de tanımsızdır; $0$'ı içeren en geniş aralık $(-\infty,1)$'dir
+(Şekil~\ref{fig:patlama}). $f$ ne kadar düzgün olursa olsun, çözüm yalnızca
+$x_0$'ın bir \emph{komşuluğunda} garanti edilir. \cozumbitti
+\end{ornek}
+
+Bir çözümün, çözüm olarak daha geniş bir aralığa uzatılamadığı aralığa \terim{maksimal çözüm
+aralığı} denir. Örnek~\ref{orn:patlama}'de bu aralık $(-\infty,1)$'dir. Lineer olmayan denklemlerde
+maksimal aralık başlangıç koşuluna bağlıdır: $y(0)=2$ alınırsa çözüm $y=\dfrac2{1-2x}$, aralık
+$\big(-\infty,\tfrac12\big)$ olur.
+
+% ---------------------------------------------------------------------
+\section{Eğri Ailesinden Denkleme}
+\label{sec:aile}
+
+$n$.~basamaktan bir denklemin genel çözümü $n$ sabitli bir eğri ailesidir. Tersine,
+$n$ sabitli bir aileden $n$.~basamaktan bir denklem elde edilebilir. Bulunan denklemin, ailenin
+dışında kalan çözümleri de olabilir.
+
+\begin{yontem}[Ailenin diferansiyel denklemini bulma]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Aile kaç bağımsız keyfi sabit içeriyorsa o kadar kez $x$'e göre türev alınır.
+  \item Aile denklemi ve bulunan türevler arasından sabitler yok edilir.
+  \item Geriye kalan, sabit içermeyen bağıntı aranan denklemdir.
+\end{enumerate}
+\end{yontem}
+
+\begin{ornek}[Tek sabitli aile][orn:aile1]
+$y=(x+c)^2$ ailesinin diferansiyel denklemini bulunuz.
+
+\cozum Bir kez türev alırız: $y'=2(x+c)$, yani $x+c=y'/2$. Aile denkleminde
+yerine yazarsak $y=(y'/2)^2$, yani
+\[
+  (y')^2-4y=0\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[İki sabitli aile][orn:aile2]
+$y=c_1x+c_2x^2$ ailesinin diferansiyel denklemini bulunuz.
+
+\cozum $y'=c_1+2c_2x$ ve $y''=2c_2$ olur. Buradan $c_2=\tfrac12y''$ ve
+$c_1=y'-x\,y''$ bulunur. Yerine yazarsak
+\[
+  y=x\,(y'-x\,y'')+\tfrac12x^2y''
+  \quad\Longrightarrow\quad x^2y''-2x\,y'+2y=0 .\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Geometrik bir aile][orn:aile3]
+Merkezi $y$ ekseni üzerinde olan ve orijinden geçen çemberlerin diferansiyel
+denklemini bulunuz.
+
+\cozum Merkez $(0,c)$ ise yarıçap $\abs c$'dir: $x^2+(y-c)^2=c^2$, yani
+$x^2+y^2=2cy$. Türev alırsak $2x+2y\,y'=2c\,y'$. Birinci eşitlikten
+$2c=(x^2+y^2)/y$ çekilip yerine yazılırsa
+\[
+  2xy+2y^2y'=(x^2+y^2)\,y'\quad\Longrightarrow\quad (x^2-y^2)\,y'=2xy .\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet1}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Tek bağımsız değişkene göre türev içeren denklem ADD'dir. Basamak, en
+        yüksek türevin basamağıdır; derece, denklem türevlere göre polinomsa
+        en yüksek türevin kuvvetidir.
+  \item Lineer denklemde $y$ ve türevleri birinci kuvvetten geçer, çarpılmaz ve
+        başka bir fonksiyonun içinde bulunmaz.
+  \item $n$.~basamaktan denklemin genel çözümü $n$ keyfi sabit içeren çözüm ailesidir. Lineer
+        olmayan denklemlerde bu ailenin dışında çözümler de bulunabilir.
+  \item BDP'de koşullar tek noktada, SDP'de farklı noktalarda verilir. Bir
+        SDP'nin hiç, bir ya da sonsuz çoklukta çözümü olabilir.
+  \item $f$ ve $\pd fy$ sürekliyse $y'=f(x,y)$, $y(x_0)=y_0$ probleminin
+        $x_0$ yakınında tek çözümü vardır.
+  \item Bir eğri ailesinin denklemi, sabit sayısı kadar türev alınıp sabitler
+        yok edilerek bulunur.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma1}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Sınıflandırma}
+
+\begin{alistirma}{1}
+Aşağıdaki denklemlerin basamağını bulunuz ve lineer olup olmadıklarını
+belirleyiniz.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item $y'+x^2y=x\,e^x$
+  \item $y'''+3(y'')^5+2y=\sin x$
+  \item $y''-2\sin y=x^2$
+  \item $x\,y''=2y'$
+  \item $y^{(5)}+3x^2y'-2xy=x\sin x$
+  \item $y\,y''=1$
+\end{enumerate}
+\cevap{(a) 1, lineer; (b) 3, lineer değil; (c) 2, lineer değil; (d) 2, lineer
+(homojen); (e) 5, lineer; (f) 2, lineer değil.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Aşağıdaki denklemlerin basamağını ve varsa derecesini bulunuz.
+\[
+  \text{(a) }y''=\big(1+(y')^2\big)^{3/2},\qquad
+  \text{(b) }\sqrt{y'''}+x\,y'=0,\qquad
+  \text{(c) }y''+e^{y''}=x
+\]
+\cevap{(a) basamak 2, derece 2; (b) basamak 3, derece 1; (c) basamak 2, derece
+tanımlı değil.}
+\end{alistirma}
+
+\subsection*{Çözüm kavramı}
+
+\begin{alistirma}{1}
+$f(x)=x+3e^{-x}$ fonksiyonunun $y'+y=x+1$ denkleminin bir çözümü olduğunu
+gösteriniz.
+\cevap{$f'+f=(1-3e^{-x})+(x+3e^{-x})=x+1$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y=x^m$ hangi $m$ değerleri için $x>0$'da $x^2y''-4x\,y'+6y=0$ denkleminin
+çözümüdür?
+\cevap{$m^2-5m+6=0$; $m=2$ ve $m=3$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=e^{rx}$ hangi $r$ değerleri için $y'''-3y''-4y'+12y=0$ denkleminin
+çözümüdür?
+\cevap{$(r-2)(r+2)(r-3)=0$; $r=2,-2,3$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x^3+3xy^2=1$ bağıntısının $(0,1)$ aralığında $2xy\,y'+x^2+y^2=0$ denkleminin
+kapalı çözümü olduğunu gösteriniz.
+\cevap{$(0,1)$'de $y=\pm\sqrt{(1-x^3)/(3x)}$ türevlenebilir fonksiyonlardır;
+bağıntının türevi $3x^2+3y^2+6xy\,y'=0$ verir.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y'=x+y$ denkleminin eş eğim eğrilerini bulunuz. Hangi eş eğim eğrisi aynı
+zamanda bir çözümdür?
+\cevap{$y=-x+m$ doğruları; $m=-1$ için $y=-x-1$ çözümdür.}
+\end{alistirma}
+
+\subsection*{Başlangıç ve sınır değer problemleri}
+
+\begin{alistirma}{1}
+$y''+y'-6y=0$ denkleminin genel çözümü $y=c_1e^{2x}+c_2e^{-3x}$'tir. $y(0)=6$,
+$y'(0)=2$ koşullarını sağlayan çözümü bulunuz.
+\cevap{$y=4e^{2x}+2e^{-3x}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+4y=0$ denkleminin genel çözümü $y=c_1\cos2x+c_2\sin2x$'tir. $y(0)=1$
+koşuluna ek olarak (a) $y(\tfrac\pi4)=3$, (b) $y(\pi)=2$, (c) $y(\pi)=1$
+verilirse çözümleri bulunuz.
+\cevap{(a) $y=\cos2x+3\sin2x$; (b) çözüm yok; (c) sonsuz çoklukta çözüm:
+$y=\cos2x+c_2\sin2x$.}
+\end{alistirma}
+
+\subsection*{Varlık ve teklik}
+
+\begin{alistirma}{2}
+$y'=\sqrt{y-x}$ denklemi için Teorem~\ref{teo:varlik} hangi $(x_0,y_0)$
+noktalarında tek çözüm garanti eder? $(1,2)$ ve $(1,1)$ noktalarını
+inceleyiniz.
+\cevap{$y_0>x_0$ olan noktalarda. $(1,2)$'de tek çözüm garantidir; $(1,1)$'de
+teorem uygulanamaz.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y'=y^{1/3}$, $y(0)=0$ probleminin $x\ge0$'da en az üç çözümünü bulunuz. Bu
+durum Teorem~\ref{teo:varlik} ile çelişir mi?
+\cevap{$y=0$ ve $y=\pm\big(\tfrac{2x}{3}\big)^{3/2}$. Çelişmez: $\pd fy=\tfrac13y^{-2/3}$,
+$y=0$'da sürekli değildir.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x\,y'=2y$ denkleminin çözümleri arasında $y=cx^2$ ailesi vardır. $y(0)=b$
+koşulu verilirse $b=0$ ve $b\ne0$ için çözümlerin sayısını tartışınız.
+\cevap{$b=0$ için sonsuz çoklukta: $y=cx^2$ ve $x<0$ ile $x\ge0$'da farklı $c$ değerleri alınarak
+elde edilen fonksiyonlar. $b\ne0$ için çözüm yok, çünkü denklemde $x=0$ yazılınca $y(0)=0$ çıkar.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$y=x\abs x$ fonksiyonunun bütün $\R$ üzerinde $y'=2\sqrt{\abs y}$ denkleminin
+bir çözümü olduğunu gösteriniz. $y(0)=0$ koşulunu sağlayan başka bir çözüm
+bulunuz.
+\cevap{$y'=2\abs x$ ve $2\sqrt{\abs y}=2\abs x$. Başka bir çözüm $y\equiv0$'dır.}
+\end{alistirma}
+
+\subsection*{Eğri aileleri}
+
+\begin{alistirma}{1}
+$y=x+c\,e^{-2x}$ ailesinin diferansiyel denklemini bulunuz.
+\cevap{$y'+2y=2x+1$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=c_1e^x+c_2e^{-2x}$ ailesinin diferansiyel denklemini bulunuz.
+\cevap{$y''+y'-2y=0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Merkezi $x$ ekseni üzerinde olan ve orijinden geçen çemberlerin diferansiyel
+denklemini bulunuz.
+\cevap{$2xy\,y'=y^2-x^2$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=\dfrac{2}{1-c\,e^x}$ ailesinin diferansiyel denklemini bulunuz.
+\cevap{$y'=\tfrac12y(y-2)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Düzlemdeki yarıçapı $1$ olan bütün çemberlerin diferansiyel denklemini bulunuz.
+\cevap{$(y'')^2=\big(1+(y')^2\big)^3$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Definitions''}
+  {https://tutorial.math.lamar.edu/classes/de/Definitions.aspx}
+  {Basamak, lineerlik, çözüm ve başlangıç değer problemi tanımları (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Direction Fields''}
+  {https://tutorial.math.lamar.edu/classes/de/DirectionFields.aspx}
+  {Doğrultu alanlarının çizimi ve yorumu (İngilizce).}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Notes, ``Graphical and Numerical Methods''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_g/}
+  {Doğrultu alanı ve eş eğim eğrileri üzerine ders notu (İngilizce).}
+\end{kaynaklar}

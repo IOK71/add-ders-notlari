@@ -1,0 +1,511 @@
+% =====================================================================
+%  BÖLÜM 10 — Sturm–Liouville Problemleri ve Fourier Serileri
+% =====================================================================
+\chapter{Sturm--Liouville Problemleri ve Fourier Serileri}
+\label{bol:sturm}
+
+Bu bölümde koşulların bir aralığın iki ucunda verildiği, $\lambda$ parametresi içeren
+problemleri inceleyeceğiz. Sıfırdan farklı çözümün hangi $\lambda$ değerleri için var olduğunu
+bulacak, bu çözümlerin birbirine dik olduğunu gösterecek ve verilen bir fonksiyonu bunlar
+cinsinden seriye açacağız. Fourier serileri bu açılımın en önemli özel hâlidir.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item İki noktalı sınır değer problemlerinin özdeğer ve özfonksiyonlarını bulmak,
+  \item Bir denklemi Sturm--Liouville biçimine getirmek,
+  \item Özfonksiyonların dikliğini kanıtlamak ve kullanmak,
+  \item Fonksiyonları Fourier, sinüs ve kosinüs serilerine açmak,
+  \item Fourier serisinin hangi noktada hangi değere yakınsadığını söylemek,
+  \item Homojen olmayan sınır değer problemini özfonksiyon açılımıyla çözmek.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{$y''+\lambda y=0$.} $\lambda=-\mu^2<0$: $c_1\cosh\mu x+c_2\sinh\mu x$; $\lambda=0$:
+        $c_1+c_2x$; $\lambda=\mu^2>0$: $c_1\cos\mu x+c_2\sin\mu x$.
+  \item \textbf{Trigonometrik değerler.} $n$ tam sayı ise $\sin n\pi=0$, $\cos n\pi=(-1)^n$.
+  \item \textbf{Çift ve tek fonksiyon.} $f$ çift ise $\displaystyle\int_{-L}^Lf=2\int_0^Lf$, tek ise $0$.
+        Çift$\,\times\,$tek $=$ tek.
+  \item \textbf{Çarpım formülü.} $2\sin A\sin B=\cos(A-B)-\cos(A+B)$.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Sınır Değer Problemleri ve Özdeğerler}
+\label{sec:sdp}
+
+Koşulların iki ayrı noktada verildiği probleme \terim{sınır değer problemi} (SDP) denir.
+Başlangıç değer problemleri için verilen varlık ve teklik teoremi sınır değer problemlerine
+uygulanamaz. Örneğin $y''+y=0$ denklemi için
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item $y(0)=0$, $y(\tfrac\pi2)=1$: tek çözüm $y=\sin x$,
+  \item $y(0)=0$, $y(\pi)=1$: çözüm yok,
+  \item $y(0)=0$, $y(\pi)=0$: sonsuz çözüm $y=c\sin x$.
+\end{itemize}
+
+\begin{tanim}[Özdeğer ve özfonksiyon][tan:ozdeger]
+$\lambda$ parametresi içeren homojen bir SDP'nin sıfırdan farklı çözümünün bulunduğu
+$\lambda$ değerlerine problemin \terim[özdeğer]{özdeğerleri}, bu çözümlere
+\terim[özfonksiyon]{özfonksiyonları} denir.
+\end{tanim}
+
+\begin{ornek}[Temel problem][orn:sl1]
+$y''+\lambda y=0$, $y(0)=0$, $y(L)=0$ ($L>0$) probleminin özdeğer ve özfonksiyonlarını bulunuz.
+
+\cozum \textit{$\lambda=-\mu^2<0$.} $y=c_1\cosh\mu x+c_2\sinh\mu x$; $y(0)=0$ ise $c_1=0$,
+$y(L)=c_2\sinh\mu L=0$ ise $c_2=0$. Özdeğer yok.
+
+\textit{$\lambda=0$.} $y=c_1+c_2x$; koşullar $c_1=c_2=0$ verir. Özdeğer değil.
+
+\textit{$\lambda=\mu^2>0$.} $y=c_1\cos\mu x+c_2\sin\mu x$; $c_1=0$ ve $c_2\sin\mu L=0$. $c_2\neq0$
+için $\mu L=n\pi$ olmalıdır:
+\begin{equation}\label{eq:sinozdeger}
+  \lambda_n=\Big(\frac{n\pi}L\Big)^2,\qquad y_n=\sin\frac{n\pi x}L,\qquad n=1,2,3,\dots
+\end{equation}
+İlk üç özfonksiyon Şekil~\ref{fig:ozfonk}'de çizilmiştir. \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=12cm,height=5.2cm,xmin=0,xmax=1.12,ymin=-1.3,ymax=1.35,
+    xlabel=$x$,xtick={1},xticklabels={$L$},ytick={-1,1},samples=100,domain=0:1,
+    xticklabel style={fill=white,inner sep=1pt}]
+  \addplot[adnmavi,line width=1.3pt]{sin(180*x)};
+  \addplot[adnkirmizi,line width=1.3pt]{sin(360*x)};
+  \addplot[adnyesil,line width=1.3pt]{sin(540*x)};
+  \node[adnmavi,font=\small] at (axis cs:0.5,1.17) {$y_1$};
+  \node[adnkirmizi,font=\small] at (axis cs:0.25,1.17) {$y_2$};
+  \node[adnyesil,font=\small] at (axis cs:0.12,1.17) {$y_3$};
+\end{axis}
+\end{tikzpicture}
+\caption[İlk üç özfonksiyon]{$y''+\lambda y=0$, $y(0)=y(L)=0$ probleminin ilk üç özfonksiyonu.
+$y_n$'nin $(0,L)$ içinde $n-1$ sıfırı vardır.}
+\label{fig:ozfonk}
+\end{figure}
+
+\begin{ornek}[Aşkın denklemle verilen özdeğerler][orn:sl2]
+$y''+\lambda y=0$, $y(0)=0$, $y(1)+y'(1)=0$ probleminin özdeğerlerini inceleyiniz.
+
+\cozum $\lambda=-\mu^2$: $c_1=0$, $c_2(\sinh\mu+\mu\cosh\mu)=0$; parantez pozitif olduğundan $c_2=0$.
+$\lambda=0$: $y=c_2x$, $2c_2=0$. $\lambda=\mu^2$: $y=c_2\sin\mu x$ ve
+\[
+  \sin\mu+\mu\cos\mu=0\iff\tan\mu=-\mu .
+\]
+Bu denklemin sonsuz pozitif kökü vardır ama kapalı biçimde yazılamaz; sayısal olarak
+$\mu_1\approx2{,}029$, $\mu_2\approx4{,}913$. $\lambda_1\approx4{,}116$, $\lambda_2\approx24{,}139$ ve
+$y_n=\sin\mu_nx$. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Sturm--Liouville Problemi}
+\label{sec:sturm}
+
+\begin{tanim}[Düzgün Sturm--Liouville problemi][tan:sl]
+$p,p',q,r$, $[a,b]$'de sürekli, $p>0$, $r>0$; $(\alpha_1,\alpha_2)\neq(0,0)$ ve
+$(\beta_1,\beta_2)\neq(0,0)$ reel sabitler olmak üzere
+\begin{equation}\label{eq:sl}
+  \begin{gathered}
+  \big[p(x)\,y'\big]'+\big[q(x)+\lambda\,r(x)\big]\,y=0,\qquad a<x<b,\\
+  \alpha_1y(a)+\alpha_2y'(a)=0,\qquad \beta_1y(b)+\beta_2y'(b)=0
+  \end{gathered}
+\end{equation}
+problemine düzgün \terim{Sturm--Liouville problemi}, $r$'ye \terim{ağırlık fonksiyonu} denir.
+\end{tanim}
+
+\begin{yontem}[Sturm--Liouville biçimine getirme]
+$a_0(x)y''+a_1(x)y'+\big[a_2(x)+\lambda b(x)\big]y=0$ denklemi ($a_0>0$, $b>0$) için
+\[
+  p(x)=\exp\left(\int\frac{a_1}{a_0}\,dx\right)
+\]
+hesaplanır ve denklem $\dfrac{p}{a_0}$ ile çarpılır. O zaman $q=\dfrac{p\,a_2}{a_0}$,
+$r=\dfrac{p\,b}{a_0}$ olur.
+\end{yontem}
+
+\begin{ornek}[Dönüştürme][orn:slbicim]
+$xy''+2y'+\lambda xy=0$ ($x>0$) denklemini Sturm--Liouville biçimine getiriniz.
+
+\cozum $p=\exp\displaystyle\int\frac2x\,dx=x^2$; çarpan $\dfrac{p}{a_0}=x$:
+$x^2y''+2xy'+\lambda x^2y=(x^2y')'+\lambda x^2y=0$. $q=0$, $r=x^2$. \cozumbitti
+\end{ornek}
+
+\begin{teorem}[Özdeğerlerin ve özfonksiyonların özellikleri][teo:sl]
+Düzgün Sturm--Liouville problemi \eqref{eq:sl} için:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item Özdeğerlerin hepsi reeldir.
+  \item Özdeğerler $\lambda_1<\lambda_2<\cdots$ biçiminde sonsuz bir dizi oluşturur ve
+        $\lambda_n\to\infty$.
+  \item Her özdeğere, sabit çarpan farkıyla tek bir özfonksiyon karşılık gelir. $\lambda_n$'ye
+        karşılık gelen $y_n$'nin $(a,b)$ içinde tam $n-1$ sıfırı vardır.
+  \item Farklı özdeğerlere karşılık gelen özfonksiyonlar $r$ ağırlığıyla \terim{dik}tir:
+        \begin{equation}\label{eq:diklik}
+          \langle y_m,y_n\rangle=\int_a^br(x)\,y_m(x)\,y_n(x)\,dx=0,\qquad m\neq n .
+        \end{equation}
+\end{enumerate}
+\end{teorem}
+
+\noindent\textit{(a) ve (d)'nin kanıtı.} $(py_m')'+(q+\lambda_mr)y_m=0$ ve
+$(py_n')'+(q+\lambda_nr)y_n=0$ olsun. İlkini $y_n$, ikincisini $y_m$ ile çarpıp çıkaralım:
+\[
+  (\lambda_m-\lambda_n)\,r\,y_my_n=(py_n')'y_m-(py_m')'y_n=\big[p\,(y_my_n'-y_ny_m')\big]' .
+\]
+$a$'dan $b$'ye integral alınırsa
+\begin{equation}\label{eq:lagrangeoz}
+  (\lambda_m-\lambda_n)\int_a^br\,y_my_n\,dx=\Big[p\,(y_my_n'-y_ny_m')\Big]_a^b .
+\end{equation}
+$x=a$'da iki fonksiyon da $\alpha_1y+\alpha_2y'=0$ koşulunu sağlar. $(\alpha_1,\alpha_2)\neq(0,0)$
+olduğundan bu iki denklemin determinantı $y_my_n'-y_ny_m'$ orada sıfırdır; $x=b$'de de
+aynı. Sağ taraf $0$, $\lambda_m\neq\lambda_n$ ise integral $0$'dır; (d) kanıtlandı.
+
+(a) için $\lambda$ bir özdeğer, $y$ özfonksiyonu olsun. Katsayılar reel olduğundan eşlenik alınırsa
+$\bar\lambda$ da $\bar y$ özfonksiyonuyla bir özdeğerdir. \eqref{eq:lagrangeoz} bu ikiliye
+uygulanırsa $(\lambda-\bar\lambda)\displaystyle\int_a^br\abs y^2\,dx=0$; integral pozitif olduğundan
+$\lambda=\bar\lambda$. \hfill$\square$
+
+(b) ve (c) kanıtlanmadan verilmiştir; özdeğer problemleri ve salınım teoremleri
+\cite{coddlev}'de incelenir.
+
+\begin{notkutusu}[Not (Periyodik sınır koşulları)]
+$p(a)=p(b)$ iken $y(a)=y(b)$, $y'(a)=y'(b)$ koşulları, Tanım~\ref{tan:sl}'teki ayrık sınır koşulları
+biçiminde değildir; ama
+\eqref{eq:lagrangeoz}'ün sağ tarafı yine sıfırdır, dolayısıyla (a) ve (d) geçerlidir. (c) ise
+bozulur: bir özdeğere iki bağımsız özfonksiyon karşılık gelebilir.
+\end{notkutusu}
+
+% ---------------------------------------------------------------------
+\section{Özfonksiyonlara Göre Açılım}
+\label{sec:acilim}
+
+$f(x)=\sum c_ny_n(x)$ yazılabildiğini ve terim terim integral alınabildiğini varsayalım. İki yan
+$r\,y_m$ ile çarpılıp integral alınırsa, diklikten dolayı toplamdan yalnız bir terim kalır:
+\begin{equation}\label{eq:katsayi}
+  c_n=\frac{\langle f,y_n\rangle}{\langle y_n,y_n\rangle}
+  =\frac{\displaystyle\int_a^br\,f\,y_n\,dx}{\displaystyle\int_a^br\,y_n^2\,dx} .
+\end{equation}
+
+Bu formül, bir vektörün dik bir taban üzerindeki bileşenlerinin iç çarpımla bulunmasına
+karşılık gelir.
+
+\begin{teorem}[Açılım teoremi][teo:acilim]
+$f$ ve $f'$, $[a,b]$'de parçalı sürekli ise katsayıları \eqref{eq:katsayi} ile verilen
+$\sum c_ny_n(x)$ serisi, her $x\in(a,b)$ noktasında
+$\tfrac12\big[f(x^+)+f(x^-)\big]$ değerine yakınsar.
+\end{teorem}
+
+$f$'nin sürekli olduğu noktada bu değer $f(x)$'tir; sıçrama noktasında ise sıçramanın ortasıdır.
+Özfonksiyonlar daha geniş bir anlamda da tam bir sistem oluşturur: $\displaystyle\int_a^br f^2\,dx<\infty$ olan her
+$f$ için serinin kısmi toplamları $S_N$, $\displaystyle\int_a^br\,(f-S_N)^2\,dx\to0$ koşulunu sağlar
+\cite{coddlev}.
+
+\begin{ornek}[Sinüs serisi][orn:sinus1]
+$f(x)=x$ fonksiyonunu $(0,\pi)$ aralığında $y''+\lambda y=0$, $y(0)=y(\pi)=0$ probleminin
+özfonksiyonlarına göre açınız.
+
+\cozum $y_n=\sin nx$, $r=1$, $\displaystyle\int_0^\pi\sin^2nx\,dx=\frac\pi2$.
+\[
+  c_n=\frac2\pi\int_0^\pi x\sin nx\,dx
+  =\frac2\pi\left\{\Big[-\frac{x\cos nx}n\Big]_0^\pi+\frac1n\int_0^\pi\cos nx\,dx\right\}
+  =\frac{2(-1)^{n+1}}n .
+\]
+\[
+  x=2\Big(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\cdots\Big),\qquad 0<x<\pi\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Fourier Serileri}
+\label{sec:fourier}
+
+$y''+\lambda y=0$, $y(-L)=y(L)$, $y'(-L)=y'(L)$ periyodik probleminin özdeğerleri
+$\lambda_0=0$ ve $\lambda_n=(n\pi/L)^2$, özfonksiyonları
+\[
+  1,\ \cos\frac{\pi x}L,\ \sin\frac{\pi x}L,\ \cos\frac{2\pi x}L,\ \sin\frac{2\pi x}L,\dots
+\]
+olur. Bunların hepsi $[-L,L]$'de birbirine diktir; $1$'in karesinin integrali $2L$, ötekilerin
+$L$'dir.
+
+\begin{tanim}[Fourier serisi][tan:fourier]
+$f$, $[-L,L]$'de integrallenebilir olsun.
+\begin{equation}\label{eq:fourier}
+  \frac{a_0}2+\sum_{n=1}^\infty\Big(a_n\cos\frac{n\pi x}L+b_n\sin\frac{n\pi x}L\Big),
+\end{equation}
+\[
+  a_n=\frac1L\int_{-L}^Lf(x)\cos\frac{n\pi x}L\,dx\ (n\ge0),\qquad
+  b_n=\frac1L\int_{-L}^Lf(x)\sin\frac{n\pi x}L\,dx\ (n\ge1)
+\]
+serisine $f$'nin $[-L,L]$ aralığındaki \terim{Fourier serisi}, $a_n$, $b_n$'ye Fourier
+katsayıları denir.
+\end{tanim}
+
+\begin{teorem}[Fourier yakınsaklık teoremi][teo:fourier]
+$f$, $2L$ periyotlu, $f$ ve $f'$ $[-L,L]$'de parçalı sürekli ise $f$'nin Fourier serisi her $x$
+noktasında $\tfrac12\big[f(x^+)+f(x^-)\big]$ değerine yakınsar.
+\end{teorem}
+
+\begin{ornek}[Kare dalga][orn:kare]
+$f(x)=-1$ ($-\pi<x<0$), $f(x)=1$ ($0<x<\pi$) fonksiyonunun Fourier serisini bulunuz.
+
+\cozum $f$ tektir: $a_n=0$ ve
+\[
+  b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2}{n\pi}\big[1-(-1)^n\big] .
+\]
+Çift $n$ için $0$, tek $n$ için $\dfrac4{n\pi}$:
+\[
+  f(x)\sim\frac4\pi\Big(\sin x+\frac{\sin3x}3+\frac{\sin5x}5+\cdots\Big) .
+\]
+$x=0$'da toplam $0=\tfrac12(1+(-1))$'dir. $x=\tfrac\pi2$'de seri $f$'ye eşittir ve
+$1-\dfrac13+\dfrac15-\dfrac17+\cdots=\dfrac\pi4$ bulunur. \cozumbitti
+\end{ornek}
+
+Şekil~\ref{fig:gibbs}, kısmi toplamların $f$'ye nasıl yaklaştığını gösterir. Sıçrama yanındaki
+taşma, terim sayısı artınca yok olmaz; yalnız sıçramaya doğru daralır. Taşmanın yüksekliği
+sıçrama miktarının yaklaşık yüzde $9$'udur. Buna \terim{Gibbs olayı} denir.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=13cm,height=6cm,xmin=-3.5,xmax=3.7,ymin=-1.5,ymax=1.55,
+    xlabel=$x$,xtick={-3.1416,3.1416},xticklabels={$-\pi$,$\pi$},ytick={-1,1},
+    xticklabel style={fill=white,inner sep=1pt},samples=240,domain=-3.1416:3.1416]
+  \addplot[adngri,line width=1.1pt,domain=-3.1416:0,samples=2]{-1};
+  \addplot[adngri,line width=1.1pt,domain=0:3.1416,samples=2]{1};
+  \addplot[adnturuncu,line width=1pt]{1.27324*(sin(deg(x))+sin(3*deg(x))/3)};
+  \addplot[adnmavi,line width=1pt]{1.27324*(sin(deg(x))+sin(3*deg(x))/3+sin(5*deg(x))/5+sin(7*deg(x))/7+sin(9*deg(x))/9+sin(11*deg(x))/11+sin(13*deg(x))/13+sin(15*deg(x))/15+sin(17*deg(x))/17+sin(19*deg(x))/19)};
+  \node[adnturuncu,font=\small] at (axis cs:-1.35,-0.62) {$S_3$};
+  \node[adnmavi,font=\small] at (axis cs:0.42,1.35) {$S_{19}$};
+\end{axis}
+\end{tikzpicture}
+\caption[Kare dalganın kısmi toplamları]{Kare dalganın (gri) $S_3$ ve $S_{19}$ kısmi toplamları.}
+\label{fig:gibbs}
+\end{figure}
+
+\subsection{Sinüs ve kosinüs serileri}
+$f$ yalnız $(0,L)$'de verilmişse istediğimiz gibi genişletebiliriz. Tek fonksiyon olarak
+genişletilirse yalnız sinüsler, çift olarak genişletilirse yalnız kosinüsler kalır:
+\begin{align}
+  f&\sim\sum_{n=1}^\infty b_n\sin\frac{n\pi x}L, &
+  b_n&=\frac2L\int_0^Lf\sin\frac{n\pi x}L\,dx,\label{eq:sinusseri}\\
+  f&\sim\frac{a_0}2+\sum_{n=1}^\infty a_n\cos\frac{n\pi x}L, &
+  a_n&=\frac2L\int_0^Lf\cos\frac{n\pi x}L\,dx.\label{eq:kosinusseri}
+\end{align}
+
+\begin{ornek}[Kosinüs serisi][orn:kosinus]
+$f(x)=\sin x$ fonksiyonunu $(0,\pi)$'de kosinüs serisine açınız.
+
+\cozum $a_0=\dfrac2\pi\displaystyle\int_0^\pi\sin x\,dx=\frac4\pi$. $n\neq1$ için
+$2\sin x\cos nx=\sin(1+n)x+\sin(1-n)x$ ile
+\[
+  a_n=\frac1\pi\big[1+(-1)^n\big]\Big(\frac1{1+n}+\frac1{1-n}\Big)
+  =\frac{2\big[1+(-1)^n\big]}{\pi(1-n^2)},\qquad a_1=0 .
+\]
+Yalnız çift $n=2k$ kalır:
+$\sin x=\dfrac2\pi-\dfrac4\pi\displaystyle\sum_{k=1}^\infty\frac{\cos2kx}{4k^2-1}$, $0\le x\le\pi$.
+\cozumbitti
+\end{ornek}
+
+\begin{teorem}[Parseval eşitliği][teo:parseval]
+$f$, $[-L,L]$'de parçalı sürekli ve Fourier katsayıları $a_n,b_n$ ise
+\[
+  \frac1L\int_{-L}^Lf(x)^2\,dx=\frac{a_0^2}2+\sum_{n=1}^\infty\big(a_n^2+b_n^2\big) .
+\]
+\end{teorem}
+
+\begin{ornek}[Parseval ile bir toplam][orn:parseval]
+Örnek~\ref{orn:kare}'deki seriyle $1+\dfrac1{3^2}+\dfrac1{5^2}+\cdots$ toplamını bulunuz.
+
+\cozum $\dfrac1\pi\displaystyle\int_{-\pi}^\pi1\,dx=2=\frac{16}{\pi^2}\sum_{n\ \text{tek}}\frac1{n^2}$.
+Toplam $\dfrac{\pi^2}8$'dir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Homojen Olmayan Sınır Değer Problemi}
+\label{sec:homolmayansdp}
+
+$f$ sürekli olsun. $(py')'+qy=-f(x)$ denklemini \eqref{eq:sl}'deki homojen sınır koşullarıyla
+çözmek için çözüm, ağırlığı $r$ olan özdeğer probleminin özfonksiyonlarına göre $y=\sum c_ny_n$ biçiminde
+açılır. Denklem $y_n$ ile çarpılıp iki kez kısmi integrasyon uygulanırsa, sınır koşullarından dolayı uç
+terimler sıfır olur ve $(py_n')'+qy_n=-\lambda_nry_n$ ile
+\[
+  -\int_a^bf\,y_n\,dx=\int_a^b\big[(py')'+qy\big]y_n\,dx=\int_a^by\,\big[(py_n')'+qy_n\big]\,dx
+  =-\lambda_n\int_a^br\,y\,y_n\,dx
+\]
+bulunur. $\dfrac fr$'nin açılım katsayıları $\gamma_n$ olsun: $\dfrac fr=\sum\gamma_ny_n$. ($f$ yalnız sürekli olduğunda
+bu eşitlik noktasal değil, $\displaystyle\int_a^br\,\Big(\frac fr-S_N\Big)^2dx\to0$ anlamındadır.) Yukarıdaki eşitlik $\lambda_nc_n=\gamma_n$ demektir. Hiçbir $\lambda_n$ sıfır
+değilse problemin tek bir çözümü vardır ve katsayıları
+\begin{equation}\label{eq:sdpcozum}
+  c_n=\frac{\gamma_n}{\lambda_n}
+\end{equation}
+olur. Bu hesapta seri terim terim türevlenmemiştir; Teorem~\ref{teo:acilim}'ye göre seri $(a,b)$'nin her
+noktasında $y(x)$'e yakınsar.
+
+\begin{ornek}[Özfonksiyon açılımı][orn:sdpacilim]
+$y''=-x$, $y(0)=y(\pi)=0$ problemini özfonksiyon açılımıyla çözünüz.
+
+\cozum $\lambda_n=n^2$, $y_n=\sin nx$ ve Örnek~\ref{orn:sinus1}'den $\gamma_n=\dfrac{2(-1)^{n+1}}n$:
+\[
+  y=2\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^3}\sin nx .
+\]
+Doğrudan integral alınırsa $y=\tfrac16(\pi^2x-x^3)$ bulunur; seri bu fonksiyonun sinüs
+serisidir. \cozumbitti
+\end{ornek}
+
+\begin{uyari}
+$0$ bir özdeğer ise homojen problemin sıfırdan farklı çözümü vardır. Bu durumda homojen
+olmayan problem ya çözümsüzdür ya da sonsuz çözümlüdür. $y_0$ sıfır özdeğerinin özfonksiyonu ise
+çözümün var olması için gerek ve yeter koşul
+\[
+  \int_a^bf(x)\,y_0(x)\,dx=0
+\]
+olmasıdır. Örneğin $y''=-f$, $y'(0)=y'(L)=0$ probleminde $y_0=1$'dir ve koşul
+$\displaystyle\int_0^Lf\,dx=0$ olur.
+\end{uyari}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet10}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Homojen SDP'de sıfırdan farklı çözüm yalnız özdeğerler için vardır; özdeğerler
+        $\lambda<0$, $\lambda=0$, $\lambda>0$ durumları ayrı ayrı incelenerek bulunur.
+  \item Sturm--Liouville problemlerinde özdeğerler reeldir, özfonksiyonlar $r$ ağırlığıyla
+        diktir.
+  \item Açılım katsayısı $c_n=\langle f,y_n\rangle/\langle y_n,y_n\rangle$.
+  \item $f$ ve $f'$ parçalı sürekli ise Fourier serisi, sürekli noktada $f(x)$'e, sıçrama noktasında sağdan ve soldan
+        limitlerin ortalamasına yakınsar.
+\end{itemize}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{$y''+\lambda y=0$ için sık karşılaşılan sınır koşulları}
+\label{tab:sk}
+\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Sınır koşulları & Özdeğerler & Özfonksiyonlar \\
+  \midrule
+  $y(0)=y(L)=0$ & $(n\pi/L)^2$, $n\ge1$ & $\sin(n\pi x/L)$ \\[3pt]
+  $y'(0)=y'(L)=0$ & $(n\pi/L)^2$, $n\ge0$ & $\cos(n\pi x/L)$ \\[3pt]
+  $y(0)=y'(L)=0$ & $\big((2n-1)\pi/2L\big)^2$, $n\ge1$ & $\sin\big((2n-1)\pi x/2L\big)$ \\[3pt]
+  Periyodik, $[-L,L]$ & $(n\pi/L)^2$, $n\ge0$ & $1$, $\cos(n\pi x/L)$, $\sin(n\pi x/L)$ \\
+  \bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma10}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Özdeğer problemleri}
+
+\begin{alistirma}{1}
+$y''+\lambda y=0$, $y(0)=0$, $y'(\pi)=0$ probleminin özdeğer ve özfonksiyonlarını bulunuz.
+\cevap{$\lambda_n=\big(\tfrac{2n-1}2\big)^2$, $y_n=\sin\tfrac{(2n-1)x}2$, $n=1,2,\dots$}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y''+\lambda y=0$, $y'(0)=0$, $y'(L)=0$ probleminin özdeğer ve özfonksiyonlarını bulunuz.
+\cevap{$\lambda_0=0$, $y_0=1$; $\lambda_n=(n\pi/L)^2$, $y_n=\cos\tfrac{n\pi x}L$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+\lambda y=0$, $y(-\pi)=y(\pi)$, $y'(-\pi)=y'(\pi)$ probleminin özdeğer ve özfonksiyonlarını
+bulunuz.
+\cevap{$\lambda_0=0$: $1$; $\lambda_n=n^2$: $\cos nx$ ve $\sin nx$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x^2y''+xy'+\lambda y=0$, $y(1)=0$, $y(e)=0$ probleminin özdeğer ve özfonksiyonlarını bulunuz.
+Dikliğin hangi ağırlıkla olduğunu belirtiniz.
+\cevap{$\lambda_n=n^2\pi^2$, $y_n=\sin(n\pi\ln x)$; ağırlık $r=\tfrac1x$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$y''+2y'+\lambda y=0$, $y(0)=y(\pi)=0$ probleminin özdeğer ve özfonksiyonlarını bulunuz; denklemi
+Sturm--Liouville biçiminde yazınız.
+\cevap{$\lambda_n=1+n^2$, $y_n=e^{-x}\sin nx$; $(e^{2x}y')'+\lambda e^{2x}y=0$.}
+\end{alistirma}
+
+\subsection*{Sturm--Liouville biçimi ve diklik}
+
+\begin{alistirma}{2}
+(a) $y''-2xy'+\lambda y=0$, (b) $(1-x^2)y''-2xy'+\lambda y=0$ ($\abs x<1$),
+(c) $xy''+(1-x)y'+\lambda y=0$ ($x>0$) denklemlerini Sturm--Liouville biçimine getiriniz.
+\cevap{(a) $(e^{-x^2}y')'+\lambda e^{-x^2}y=0$; (b) $\big((1-x^2)y'\big)'+\lambda y=0$;
+(c) $(xe^{-x}y')'+\lambda e^{-x}y=0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$m\neq n$ pozitif tam sayılar için $\displaystyle\int_0^L\sin\frac{m\pi x}L\sin\frac{n\pi x}L\,dx=0$ olduğunu
+doğrudan hesapla gösteriniz; $m=n$ için integrali bulunuz.
+\cevap{$m=n$ için $\tfrac L2$.}
+\end{alistirma}
+
+\subsection*{Fourier serileri}
+
+\begin{alistirma}{1}
+$f(x)=1$ fonksiyonunu $(0,\pi)$'de sinüs serisine açınız. Seri $x=0$'da kaça yakınsar?
+\cevap{$\dfrac4\pi\displaystyle\sum_{k\ge1}\frac{\sin(2k-1)x}{2k-1}$; $x=0$'da $0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$f(x)=x^2$, $-\pi\le x\le\pi$ fonksiyonunun Fourier serisini bulunuz ve
+$\displaystyle\sum_{n=1}^\infty\frac1{n^2}$ toplamını hesaplayınız.
+\cevap{$\dfrac{\pi^2}3+4\displaystyle\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$; toplam $\dfrac{\pi^2}6$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$f(x)=0$ ($-\pi<x<0$), $f(x)=1$ ($0<x<\pi$) fonksiyonunun Fourier serisini bulunuz. Seri
+$x=0$'da kaça yakınsar?
+\cevap{$\dfrac12+\dfrac2\pi\displaystyle\sum_{k\ge1}\frac{\sin(2k-1)x}{2k-1}$; $\dfrac12$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$f(x)=x$ fonksiyonunu $(0,\pi)$'de kosinüs serisine açınız ve
+$1+\dfrac1{3^2}+\dfrac1{5^2}+\cdots$ toplamını bulunuz.
+\cevap{$\dfrac\pi2-\dfrac4\pi\displaystyle\sum_{k\ge1}\frac{\cos(2k-1)x}{(2k-1)^2}$; $\dfrac{\pi^2}8$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$f(x)=x$ fonksiyonunun $(-1,1)$ aralığındaki Fourier serisini bulunuz.
+\cevap{$\dfrac2\pi\displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}}n\sin n\pi x$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Parseval eşitliğini $f(x)=x^2$ ($-\pi\le x\le\pi$) fonksiyonuna uygulayarak
+$\displaystyle\sum_{n=1}^\infty\frac1{n^4}$ toplamını bulunuz.
+\cevap{$\dfrac{\pi^4}{90}$.}
+\end{alistirma}
+
+\subsection*{Homojen olmayan problemler}
+
+\begin{alistirma}{3}
+$y''-y=-x$, $y(0)=y(\pi)=0$ problemini özfonksiyon açılımıyla çözünüz ve sonucu doğrudan çözümle
+karşılaştırınız.
+\cevap{$y=2\displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}}{n(n^2+1)}\sin nx=x-\pi\,\frac{\sinh x}{\sinh\pi}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''=\cos x$, $y'(0)=y'(\pi)=0$ probleminin çözülebildiğini gösteriniz ve bütün çözümlerini bulunuz.
+$y''=1$ için aynı sınır koşullarıyla ne söylenir?
+\cevap{$\int_0^\pi\cos x\,dx=0$; $y=-\cos x+c$. $y''=1$ için çözüm yoktur.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Eigenvalues and Eigenfunctions''}
+  {https://tutorial.math.lamar.edu/classes/de/BVPEvals.aspx}
+  {Sınır değer problemlerinde özdeğer hesabı (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Fourier Series''}
+  {https://tutorial.math.lamar.edu/classes/de/FourierSeries.aspx}
+  {Fourier serisi katsayılarının hesabı (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Convergence of Fourier Series''}
+  {https://tutorial.math.lamar.edu/classes/de/ConvergenceFourierSeries.aspx}
+  {Serinin hangi değere yakınsadığı (İngilizce).}
+\end{kaynaklar}

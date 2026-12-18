@@ -1,0 +1,43 @@
+% =====================================================================
+%  ADİ DİFERANSİYEL DENKLEMLER — Çözümlü Alıştırmalar
+%  Derlemek için:  latexmk adn-cozumler.tex
+%  Ders notlarına yapılan atıfların numaraları ana-etiketler.aux dosyasından
+%  okunur (ana kitap derlenince ana-etiketler.py ile yeniden üretilebilir).
+% =====================================================================
+\documentclass[12pt,twoside,openright]{book}
+\usepackage{adn-stil}
+\usepackage{uyg-ek}
+
+\newcommand{\kitapbasligi}{Adi Diferansiyel Denklemler}
+\newcommand{\kitapaltbasligi}{Çözümlü Alıştırmalar \textbullet\ I. ve II. Dönem}
+\newcommand{\kitapyazari}{Prof.\ Dr.\ İ.\ Onur Kıymaz}
+\newcommand{\kitapkurumu}{Kırşehir Ahi Evran Üniversitesi}
+\newcommand{\kitapbirimi}{Fen Edebiyat Fakültesi, Matematik Bölümü}
+\newcommand{\kitapyili}{2026}
+
+\begin{document}
+
+\frontmatter
+\include{onkisim/kapak}
+\include{onkisim/onsoz}
+\tableofcontents
+
+\mainmatter
+\include{bolumler/donem1}
+\include{bolumler/cozum01}
+\include{bolumler/cozum02}
+\include{bolumler/cozum03}
+\include{bolumler/cozum04}
+\include{bolumler/cozum05}
+\include{bolumler/cozum06}
+\include{bolumler/donem2}
+\include{bolumler/cozum07}
+\include{bolumler/cozum08}
+\include{bolumler/cozum09}
+\include{bolumler/cozum10}
+\setcounter{chapter}{0}
+
+\backmatter
+\include{arkakisim/kaynakca}
+
+\end{document}

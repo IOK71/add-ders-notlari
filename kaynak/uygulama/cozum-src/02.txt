@@ -1,0 +1,373 @@
+@G
+\item Ayrılabilir denklem (Tanım~\ref{tan:ayrilabilir}) ve bölme sırasında kaybolan çözümler.
+\item Homojen denklem: $y=vx$ dönüşümü (Teorem~\ref{teo:homojen}).
+\item Tamlık testi $M_y=N_x$ (Teorem~\ref{teo:tam}); tek değişkenli integral çarpanı
+(Teorem~\ref{teo:mu}).
+\item Lineer denklem: $\mu=e^{\int P\,dx}$, $(\mu y)'=\mu Q$ (Teorem~\ref{teo:lineer1}).
+\item Bernoulli (Teorem~\ref{teo:bernoulli}), doğrusal katsayılı (Teorem~\ref{teo:dogrusal}) ve
+Riccati (Teorem~\ref{teo:riccati1}, Teorem~\ref{teo:riccati2}) denklemleri.
+@A
+\adim{Çarpanlara ayırma} $xy+2x+y+2=(x+1)(y+2)$ ve $x^2+2x=x(x+2)$.
+
+\adim{Ayırma} $(x^2+2x)(y+2)$ ile bölersek
+\[
+  \frac{x+1}{x^2+2x}\,dx+\frac{dy}{y+2}=0 .
+\]
+
+\adim{İntegral} Birinci payın iki katı paydanın türevidir:
+$\tfrac12\ln\abs{x^2+2x}+\ln\abs{y+2}=c_1$. $2$ ile çarpıp üstel alırsak
+$(x^2+2x)(y+2)^2=c$.
+
+\adim{Kaybolan çözüm} $y=-2$ de denklemi sağlar; $c=0$ ile formülün içindedir.
+
+\saglama Bağıntının türevi $(2x+2)(y+2)^2+2(x^2+2x)(y+2)y'=0$; $2(y+2)$ ile
+bölünce verilen denklem çıkar.
+@S
+$(x^2+2x)(y+2)^2=c$.
+@A
+\adim{Ayırma} $\dfrac{dy}{1+y^2}=2x\,dx$ ($1+y^2$ hiç sıfır olmaz, kaybolan çözüm yoktur).
+
+\adim{İntegral} $\arctan y=x^2+c$.
+
+\adim{Koşul} $\arctan1=\tfrac\pi4=c$.
+
+\saglama $y'=2x\sec^2(x^2+\tfrac\pi4)=2x(1+y^2)$ ve $y(0)=\tan\tfrac\pi4=1$.
+
+\begin{notkutusu}
+Çözüm $x^2+\tfrac\pi4<\tfrac\pi2$, yani $\abs x<\tfrac{\sqrt\pi}{2}$ iken geçerlidir.
+\end{notkutusu}
+@S
+$y=\tan\big(x^2+\tfrac\pi4\big)$, $\abs x<\tfrac{\sqrt\pi}2$.
+@A
+\adim{Ayırma} $(x^2+1)\sin y$ ile bölersek
+$\dfrac{x}{x^2+1}\,dx+\dfrac{\cos y}{\sin y}\,dy=0$.
+
+\adim{İntegral} $\tfrac12\ln(x^2+1)+\ln\abs{\sin y}=c_1$, yani $(x^2+1)\sin^2y=c$.
+
+\adim{Koşul} $x=1$, $y=\tfrac\pi4$: $c=2\cdot\tfrac12=1$.
+
+\adim{Açık çözüm} $y(1)=\tfrac\pi4$ olduğundan $\sin y=\dfrac1{\sqrt{x^2+1}}$ ve $0<y<\tfrac\pi2$'dir. Buradan
+$\tan y=\dfrac1x$, $y=\arctan\dfrac1x$ ($x>0$).
+
+\adim{Kaybolan çözümler} $\sin y=0$ veren sabitler başlangıç koşulunu sağlamaz.
+
+\saglama $y'=-\dfrac1{x^2+1}$ ve $x\sin y+(x^2+1)\cos y\,y'=\dfrac{x}{\sqrt{x^2+1}}-\dfrac{x}{\sqrt{x^2+1}}=0$.
+@S
+$(x^2+1)\sin^2y=1$, yani $y=\arctan\dfrac1x$, $x>0$.
+@A
+\adim{Sabit çözümler} $y^2-1=0$ için $y=1$ ve $y=-1$ denklemi sağlar.
+
+\adim{Ayırma} $y\ne\pm1$ için $\dfrac{dy}{y^2-1}=\dfrac{dx}{x}$ ve
+\[
+  \frac12\ln\left|\frac{y-1}{y+1}\right|=\ln x+c_1
+  \ \Longrightarrow\ \frac{y-1}{y+1}=c\,x^2 .
+\]
+
+\adim{$y$'yi çekme} $y-1=cx^2(y+1)$ eşitliğinden $y=\dfrac{1+cx^2}{1-cx^2}$.
+
+\adim{Kaybolanlar} $y=1$, $c=0$ ile elde edilir. $y=-1$ hiçbir $c$ ile elde edilemez;
+ayrıca yazılmalıdır.
+
+\saglama $y^2-1=\dfrac{4cx^2}{(1-cx^2)^2}$ ve $x\,y'=x\cdot\dfrac{4cx}{(1-cx^2)^2}$ eşittir.
+@S
+$y=\dfrac{1+cx^2}{1-cx^2}$ ve $y=-1$. Ayırmada $y=\pm1$ kaybolur; $y=1$, $c=0$'a karşılık
+gelir.
+@A
+\adim{Tip} $y'=1+\dfrac yx$: homojen.
+
+\adim{$y=vx$} $v+x\,v'=1+v$, yani $v'=\dfrac1x$ ve $v=\ln\abs x+c$.
+
+\adim{Geri dönüş} $y=vx=x\ln\abs x+cx$.
+
+\saglama $y'=\ln\abs x+1+c=1+\dfrac yx$.
+@S
+$y=x\ln\abs x+cx$.
+@A
+\adim{Dönüşüm} $y'=\dfrac{x^2+3y^2}{2xy}$, $y=vx$:
+\[
+  x\,v'=\frac{1+3v^2}{2v}-v=\frac{1+v^2}{2v} .
+\]
+
+\adim{Ayırma ve integral} $\dfrac{2v}{1+v^2}\,dv=\dfrac{dx}{x}$, buradan $1+v^2=cx$.
+
+\adim{Geri dönüş} $v=y/x$ ile $x^2+y^2=cx^3$.
+
+\adim{Koşul} $1+4=c$, yani $c=5$.
+
+\adim{Dal seçimi} $y^2=x^2(5x-1)$ ve $y(1)=2>0$ olduğundan $y=x\sqrt{5x-1}$, $x>\tfrac15$. $x=\tfrac15$'te $y=0$
+olur; verilen denklem orada $dx$'in katsayısı sıfırdan farklı olduğu için türevlenebilir bir $y(x)$ ile sağlanamaz.
+
+\saglama $2x+2yy'=15x^2$ ve $5x=\dfrac{x^2+y^2}{x^2}$ olduğundan
+$2yy'=\dfrac{3(x^2+y^2)}{x}-2x=\dfrac{x^2+3y^2}{x}$.
+@S
+$x^2+y^2=5x^3$; $y=x\sqrt{5x-1}$, $x>\tfrac15$.
+@A
+\adim{Tip} $y'=\dfrac yx+e^{-y/x}$: homojen.
+
+\adim{$y=vx$} $x\,v'=e^{-v}$, yani $e^v\,dv=\dfrac{dx}x$ ve $e^v=\ln x+c$.
+
+\adim{Geri dönüş} $v=\ln(\ln x+c)$, $y=x\ln(\ln x+c)$.
+
+\saglama $y'=\ln(\ln x+c)+\dfrac{1}{\ln x+c}=\dfrac yx+e^{-y/x}$.
+@S
+$y=x\ln(\ln x+c)$, $\ln x+c>0$.
+@A
+\adim{Test} $M_y=2x=N_x$: tam.
+
+\adim{$u$'nun bulunması} $u=\displaystyle\int(2xy+1)\,dx+\varphi(y)=x^2y+x+\varphi(y)$.
+$u_y=x^2+\varphi'(y)=x^2+4y$ eşitliğinden $\varphi=2y^2$.
+@S
+$x^2y+x+2y^2=c$.
+@A
+\adim{Test} $M_y=2x=N_x$: tam.
+
+\adim{$u$} $u=x^2y-3x+\varphi(y)$, $\varphi'(y)=4y$, $\varphi=2y^2$.
+
+\adim{Koşul} $x^2y-3x+2y^2=c$'de $x=1$, $y=2$: $c=2-3+8=7$.
+
+\adim{Dal seçimi} $2y^2+x^2y-(3x+7)=0$, $y$'ye göre ikinci derecedendir. $y(1)=2>0$ olduğundan pozitif kök
+alınır. $x^4+24x+56$ her $x$ için pozitiftir (en küçük değerini $x=-\sqrt[3]6$'da alır, yaklaşık $23{,}3$);
+çözüm $\R$'de tanımlıdır.
+@S
+$x^2y-3x+2y^2=7$; $y=\tfrac14\Big(-x^2+\sqrt{x^4+24x+56}\Big)$, $x\in\R$.
+@A
+\adim{Tamlık} $M_y=3x$ ve $N_x=2Ax$ eşit olmalı: $A=\tfrac32$.
+
+\adim{$u$} $u=\tfrac13x^3+\tfrac32x^2y+\varphi(y)$ ve
+$u_y=\tfrac32x^2+\varphi'(y)=\tfrac32x^2+4y$, yani $\varphi=2y^2$.
+@S
+$A=\tfrac32$ ve $\tfrac13x^3+\tfrac32x^2y+2y^2=c$.
+@A
+\adim{Tamlık} $N_x=M_y=2xy$ olmalıdır. $x$'e göre integral alınırsa
+\[
+  N(x,y)=x^2y+\varphi(y),
+\]
+burada $\varphi$, $y$'nin keyfi (sürekli) bir fonksiyonudur.
+
+\adim{$u$} $u=\displaystyle\int(x^3+xy^2)\,dx+\psi(y)=\tfrac14x^4+\tfrac12x^2y^2+\psi(y)$ ve
+$u_y=x^2y+\psi'(y)=N$ eşitliğinden $\psi'=\varphi$.
+@S
+$N=x^2y+\varphi(y)$; genel çözüm $\tfrac14x^4+\tfrac12x^2y^2+\displaystyle\int\varphi(y)\,dy=c$.
+@A
+\adim{Çarpan} $M_y=2y$, $N_x=0$ ve $\dfrac{M_y-N_x}{N}=\dfrac{2y}{y}=2$ yalnız $x$'e
+bağlıdır (sabittir): $\mu=e^{2x}$.
+
+\adim{Tam denklem} $(x^2+y^2+x)e^{2x}\,dx+y\,e^{2x}\,dy=0$. Bu kez $u_y=N$'den başlamak
+daha kolaydır: $u=\tfrac12y^2e^{2x}+\psi(x)$.
+
+\adim{$\psi$} $u_x=y^2e^{2x}+\psi'(x)=(x^2+y^2+x)e^{2x}$ olduğundan
+$\psi'=(x^2+x)e^{2x}=\big(\tfrac12x^2e^{2x}\big)'$.
+
+\adim{Çözüm} $\tfrac12(x^2+y^2)e^{2x}=c_1$.
+@S
+$(x^2+y^2)\,e^{2x}=c$.
+@A
+\adim{Çarpan} $M_y=4xy+1$, $N_x=-1$ ve
+\[
+  \frac{N_x-M_y}{M}=\frac{-2(2xy+1)}{y(2xy+1)}=-\frac2y .
+\]
+Yalnız $y$'ye bağlıdır: $\mu=y^{-2}$.
+
+\adim{Tam denklem} $\Big(2x+\dfrac1y\Big)dx+\Big(2y-\dfrac{x}{y^2}\Big)dy=0$.
+
+\adim{$u$} $u=x^2+\dfrac xy+\varphi(y)$, $u_y=-\dfrac{x}{y^2}+\varphi'(y)$, buradan
+$\varphi=y^2$.
+
+\adim{Kaybolan çözüm} $\mu=y^{-2}$ ile çarparken $y\neq0$ varsaydık. $y\equiv0$ için
+$M=0$ ve $dy=0$ olduğundan $y=0$ da çözümdür.
+@S
+$x^2+\dfrac xy+y^2=c$ ve $y=0$.
+@A
+\adim{Koşul} $\mu=x^n$ için $(x^nM)_y=6x^ny$ ve $(x^nN)_x=2(n+1)x^ny$. Eşitlik
+$n+1=3$, $n=2$ verir.
+
+\adim{Tam denklem} $(4x^3+3x^2y^2)\,dx+2x^3y\,dy=0$.
+
+\adim{$u$} $u=x^4+x^3y^2+\varphi(y)$, $u_y=2x^3y+\varphi'(y)=2x^3y$, $\varphi$ sabit.
+
+\adim{Çarpanın sıfırı} $\mu=x^2$, $x\neq0$ bölgesinde integral çarpanıdır; çözümler $x>0$ ya da $x<0$
+aralıklarında düşünülür.
+@S
+$\mu=x^2$; $x^4+x^3y^2=c$.
+@A
+\adim{Koşul} $\mu=x^my^n$ ile
+\[
+  (\mu M)_y=3(n+1)x^my^n+4(n+2)x^{m+1}y^{n+1},\quad
+  (\mu N)_x=2(m+1)x^my^n+3(m+2)x^{m+1}y^{n+1} .
+\]
+
+\adim{Üsler} $3(n+1)=2(m+1)$ ve $4(n+2)=3(m+2)$. Yani $3n-2m=-1$, $4n-3m=-2$.
+Çözüm $n=1$, $m=2$.
+
+\adim{Tam denklem} $(3x^2y^2+4x^3y^3)\,dx+(2x^3y+3x^4y^2)\,dy=0$ ve
+$u=x^3y^2+x^4y^3$.
+
+\adim{Çarpanın sıfırı} $\mu=x^2y$, $xy\neq0$ bölgesinde integral çarpanıdır. $y\equiv0$ verilen denklemde
+denenirse $M=0$ ve $dy=0$ olduğundan çözümdür; $c=0$ ile formülün içindedir.
+
+\saglama $u_y=2x^3y+3x^4y^2$ istenen katsayıdır.
+@S
+$\mu=x^2y$; $x^3y^2+x^4y^3=c$.
+@A
+\adim{Çarpan} $P=\dfrac3x$, $\mu=e^{3\ln x}=x^3$.
+
+\adim{İntegral} $(x^3y)'=6x^5$, yani $x^3y=x^6+c$.
+
+\saglama $y=x^3+cx^{-3}$: $y'+\dfrac3xy=3x^2-3cx^{-4}+3x^2+3cx^{-4}=6x^2$.
+@S
+$y=x^3+c\,x^{-3}$.
+@A
+\adim{Standart biçim} $y'+\dfrac{4x}{x^2+1}\,y=\dfrac{x}{x^2+1}$.
+
+\adim{Çarpan} $\displaystyle\int\frac{4x}{x^2+1}\,dx=2\ln(x^2+1)$, $\mu=(x^2+1)^2$.
+
+\adim{İntegral} $\big[(x^2+1)^2y\big]'=x(x^2+1)$, yani $(x^2+1)^2y=\tfrac14(x^2+1)^2+c$.
+
+\adim{Davranış} $x\to\infty$ iken ikinci terim söner: her çözüm $\tfrac14$'e yaklaşır.
+$y=\tfrac14$ denklemin sabit çözümüdür.
+@S
+$y=\tfrac14+\dfrac{c}{(x^2+1)^2}$; $\lim_{x\to\infty}y=\tfrac14$.
+@A
+\adim{Çarpan} $P=-1$, $\mu=e^{-t}$: $\big(e^{-t}x\big)'=e^{-t}\sin2t$.
+
+\adim{İntegral} İki kez kısmi integrasyonla
+\[
+  \int e^{-t}\sin2t\,dt=-\tfrac15e^{-t}(\sin2t+2\cos2t)+c .
+\]
+
+\adim{Genel çözüm ve koşul} $x=-\tfrac15\sin2t-\tfrac25\cos2t+c\,e^t$ ve
+$x(0)=-\tfrac25+c=0$, $c=\tfrac25$.
+
+\saglama $x'-x=\big(\tfrac25e^t-\tfrac25\cos2t+\tfrac45\sin2t\big)-\big(\tfrac25e^t-\tfrac15\sin2t-\tfrac25\cos2t\big)=\sin2t$.
+@S
+$x=\tfrac25e^t-\tfrac15\sin2t-\tfrac25\cos2t$.
+@A
+\adim{Rolleri değiştirme} $y\neq0$ için
+\[
+  \tur xy=\frac{1-3xy}{y^2}\quad\Longrightarrow\quad\tur xy+\frac3y\,x=\frac1{y^2},
+\]
+$x$'e göre lineerdir.
+
+\adim{Çarpan} $\mu=e^{3\ln\abs y}$; işaret önemsiz olduğundan $\mu=y^3$ alınır:
+$\tur{}{y}(y^3x)=y$.
+
+\adim{İntegral} $y^3x=\tfrac12y^2+c$.
+
+\adim{Kaybolan çözüm} $y\equiv0$ da verilen denklemi sağlar.
+@S
+$x=\dfrac1{2y}+\dfrac c{y^3}$ ve $y=0$.
+@A
+\adim{Fark} $f'+Pf=Q$ ve $g'+Pg=Q$ eşitlikleri çıkarılırsa
+\[
+  (f-g)'+P\,(f-g)=0 .
+\]
+
+\adim{Yapı} $g$ belirli bir özel çözüm, $f$ herhangi bir çözüm olsun. $f-g$ homojen
+denklemin bir çözümüdür; homojen denklemin çözümleri $c\,e^{-\int P\,dx}$'tir. Demek ki
+$f=g+c\,e^{-\int P\,dx}$.
+
+\begin{notkutusu}
+Aynı yapı yüksek basamaktan lineer denklemlerde de geçerlidir
+(Bölüm~\ref{bol:lineerhomojen} ve Bölüm~\ref{bol:homolmayan}).
+\end{notkutusu}
+@S
+$f-g$, $y'+Py=0$ denklemini sağlar. Genel çözüm = bir özel çözüm + homojen denklemin
+genel çözümü.
+@A
+\adim{Standart biçim} $y'+\dfrac1x\,y=-2x^5y^4$: Bernoulli, $n=4$.
+
+\adim{Dönüşüm} $v=y^{-3}$ ve $1-n=-3$ ile $v'-\dfrac3x\,v=6x^5$.
+
+\adim{Lineer denklem} $\mu=x^{-3}$: $(x^{-3}v)'=6x^2$, $x^{-3}v=2x^3+c$,
+$v=2x^6+cx^3$.
+
+\adim{Kaybolan çözüm} $y\equiv0$ da çözümdür.
+
+\saglama $v'-\dfrac3xv=12x^5+3cx^2-6x^5-3cx^2=6x^5$.
+@S
+$y^{-3}=2x^6+cx^3$ ve $y=0$.
+@A
+\adim{Dönüşüm} $n=-3$, $v=y^4$, $1-n=4$: $v'+\dfrac2x\,v=4x$.
+
+\adim{Lineer denklem} $\mu=x^2$: $(x^2v)'=4x^3$, $x^2v=x^4+c$.
+
+\adim{Koşul} $x=1$, $v=16$: $16=1+c$, $c=15$.
+
+\adim{Dal seçimi} $y(1)=2>0$ olduğundan pozitif kök alınır.
+@S
+$y=\Big(x^2+\dfrac{15}{x^2}\Big)^{1/4}$, $x>0$.
+@A
+\adim{Dönüşüm} $z=x+y+1$, $z'=1+y'=1+z^2$.
+
+\adim{İntegral} $\arctan z=x+c$, $z=\tan(x+c)$.
+
+\saglama $y'=\sec^2(x+c)-1=\tan^2(x+c)=(x+y+1)^2$.
+@S
+$y=\tan(x+c)-x-1$.
+@A
+\adim{Durum} $3\cdot2-(-6)(-1)=0$: paralel doğrular. $z=3x-y$, $dy=3\,dx-dz$.
+
+\adim{Yerine yazma}
+\[
+  (z+1)\,dx-(2z-3)(3\,dx-dz)=0\ \Longrightarrow\ 5(2-z)\,dx+(2z-3)\,dz=0 .
+\]
+
+\adim{Ayırma} $z\ne2$ için $5\,dx=\dfrac{2z-3}{z-2}\,dz=\Big(2+\dfrac1{z-2}\Big)dz$ ve
+$5x=2z+\ln\abs{z-2}+c_1$.
+
+\adim{Geri dönüş} $5x=6x-2y+\ln\abs{3x-y-2}+c_1$, yani $x-2y+\ln\abs{3x-y-2}=c$.
+
+\adim{Kaybolan çözüm} $z=2$, yani $y=3x-2$: $M=3$, $N=-1$ ve $y'=3$ olduğundan
+$M+Ny'=0$ sağlanır.
+@S
+$x-2y+\ln\abs{3x-y-2}=c$ ve $y=3x-2$.
+@A
+\adim{Kesişim noktası} $h-2k=3$, $2h+k=1$ sisteminden $h=1$, $k=-1$. $x=X+1$, $y=Y-1$.
+
+\adim{Homojen denklem} $(X-2Y)\,dX+(2X+Y)\,dY=0$ ve $Y=vX$ ile
+\[
+  X\,\tur vX=\frac{2v-1}{2+v}-v=-\frac{1+v^2}{2+v} .
+\]
+
+\adim{Ayırma} $\dfrac{2+v}{1+v^2}\,dv=-\dfrac{dX}{X}$:
+$2\arctan v+\tfrac12\ln(1+v^2)=-\ln\abs X+c_1$.
+
+\adim{Düzenleme} $2$ ile çarparsak $4\arctan v+\ln\big[X^2(1+v^2)\big]=c$ ve
+$X^2(1+v^2)=X^2+Y^2$.
+
+\adim{Geri dönüş} $X=x-1$, $Y=y+1$ yazılır.
+@S
+$\ln\big[(x-1)^2+(y+1)^2\big]+4\arctan\dfrac{y+1}{x-1}=c$.
+@A
+\adim{Özel çözüm} $y_1=x$ için $y_1'=1$ ve $-x^2+x\cdot x+1=1$.
+
+\adim{Lineer denklem} $A=-1$, $B=x$ ve $2Ay_1+B=-x$. Teorem~\ref{teo:riccati1}'ya göre
+$y=x+\dfrac1v$ ile $v'-x\,v=1$.
+
+\adim{Çözüm} $\mu=e^{-x^2/2}$: $\big(e^{-x^2/2}v\big)'=e^{-x^2/2}$ ve
+\[
+  v=e^{x^2/2}\Big(c+\int_0^xe^{-t^2/2}\,dt\Big) .
+\]
+Bu integral temel fonksiyonlarla yazılamaz; belirli integral olarak bırakılır.
+
+\adim{Geri dönüş} $y=x+\dfrac1v$. Dönüşümde $y=x$ kaybolur ($1/v\neq0$).
+@S
+$y=x+\dfrac{e^{-x^2/2}}{c+\int_0^xe^{-t^2/2}\,dt}$ ve $y=x$.
+@A
+\adim{Özel çözümler} $y=ax$ için $a\,x^2=a^2x^2+a\,x^2-x^2$, yani $a^2=1$:
+$y_1=x$, $y_2=-x$.
+
+\adim{Genel çözüm} $A=\dfrac1{x^2}$ ve $y_1-y_2=2x$ olduğundan Teorem~\ref{teo:riccati2}
+\[
+  \frac{y-x}{y+x}=c\,\exp\Big(\int\frac{2}{x}\,dx\Big)=c\,x^2
+\]
+verir.
+
+\saglama Denklem aynı zamanda homojendir: $y=vx$ ile $x\,v'=v^2-1$ olur ve
+$\dfrac{v-1}{v+1}=c\,x^2$ bulunur; aynı sonuç.
+
+\begin{notkutusu}
+$y=x$, $c=0$ ile elde edilir; $y=-x$ ise ayrıca yazılmalıdır.
+\end{notkutusu}
+@S
+$y=\pm x$ özel çözümlerdir; genel çözüm $\dfrac{y-x}{y+x}=c\,x^2$.

@@ -1,0 +1,511 @@
+% =====================================================================
+%  BÖLÜM 8 — Lineer Diferansiyel Denklem Sistemleri
+% =====================================================================
+\chapter{Lineer Diferansiyel Denklem Sistemleri}
+\label{bol:sistem}
+
+Birbirini etkileyerek değişen büyüklükler, birden çok bilinmeyen fonksiyon içeren
+diferansiyel denklem sistemleriyle anlatılır. Bu bölümde önce sistemleri operatörlerle tek bir denkleme indirgeyecek,
+sonra özdeğer ve özvektörlere dayanan yöntemi kuracağız.
+Bağımsız değişkeni $t$, türevi $x'=\tur xt$ ile göstereceğiz.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $n$.~basamaktan bir denklemi birinci basamaktan bir sisteme dönüştürmek,
+  \item Sistemi yok etme yöntemiyle çözmek,
+  \item Sabit katsayılı homojen sistemleri özdeğer ve özvektörlerle çözmek,
+  \item Katlı ve karmaşık özdeğerlerle çalışmak,
+  \item İki boyutlu sistemlerin faz portrelerini tanımak,
+  \item Homojen olmayan sistemlerin özel çözümünü bulmak.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Özdeğer ve özvektör.} $A\vek v=\lambda\vek v$, $\vek v\neq\vek0$ ise $\lambda$
+        özdeğer, $\vek v$ özvektördür. Özdeğerler $\det(A-\lambda I)=0$ denkleminin
+        kökleridir.
+  \item \textbf{$2\times2$ durum.} $\lambda^2-(\operatorname{iz}A)\lambda+\det A=0$. Burada
+        $\operatorname{iz}A$, köşegen elemanlarının toplamıdır.
+  \item \textbf{Ters matris.}
+        $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.
+  \item Farklı özdeğerlere karşılık gelen özvektörler lineer bağımsızdır.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Sistem Kavramı}
+\label{sec:sistem}
+
+\begin{tanim}[Birinci basamaktan lineer sistem][tan:sistem]
+$a_{ij}$ ve $f_i$, bir $I$ aralığında sürekli fonksiyonlar olmak üzere
+\begin{equation}\label{eq:sistem}
+  x_i'=a_{i1}(t)x_1+\dots+a_{in}(t)x_n+f_i(t),\qquad i=1,\dots,n
+\end{equation}
+denklemlerine birinci basamaktan \terim{lineer sistem} denir. Bütün $f_i\equiv0$ ise sistem
+homojendir.
+\end{tanim}
+
+Matrislerle sistem $\vek x'=A(t)\vek x+\vek f(t)$ biçiminde yazılır.
+
+\begin{ornek}[Denklemden sisteme][orn:densis]
+$y'''-2y''+y'-3y=\cos t$ denklemini birinci basamaktan bir sisteme dönüştürünüz.
+
+\cozum $x_1=y$, $x_2=y'$, $x_3=y''$ alalım: $x_1'=x_2$, $x_2'=x_3$ ve
+$x_3'=y'''=3x_1-x_2+2x_3+\cos t$. Yani
+\[
+  \vek x'=\begin{pmatrix}0&1&0\\0&0&1\\3&-1&2\end{pmatrix}\vek x
+  +\begin{pmatrix}0\\0\\\cos t\end{pmatrix}\formulbitti
+\]
+\end{ornek}
+
+Aynı yolla, baş katsayının sıfır olmadığı bir aralıkta, $n$.~basamaktan her lineer denklem $n$
+bilinmeyenli bir sisteme dönüşür.
+Dolayısıyla sistemlerin kuramı, tek denklemlerin kuramını da içerir.
+
+% ---------------------------------------------------------------------
+\section{Yok Etme Yöntemi}
+\label{sec:yoketme}
+
+Sabit katsayılı sistemlerde $D=\tur{}{t}$ ile yazılan denklemler, cebirsel denklemler gibi
+işlenebilir: bir bilinmeyen yok edilip tek bilinmeyenli bir denklem elde edilir.
+
+\begin{ornek}[Yok etme][orn:yok1]
+$x'=4x-y$, $y'=2x+y$ sistemini çözünüz.
+
+\cozum Birinciden $y=4x-x'$. İkincide yerine yazılırsa $4x'-x''=2x+4x-x'$, yani
+$x''-5x'+6x=0$; $r=2,3$ ve $x=c_1e^{2t}+c_2e^{3t}$. $y$'yi ayrı bir denklemden değil,
+$y=4x-x'$'ten buluruz:
+\[
+  x=c_1e^{2t}+c_2e^{3t},\qquad y=2c_1e^{2t}+c_2e^{3t}\formulbitti
+\]
+\end{ornek}
+
+\begin{uyari}
+$y$ için de ayrı bir ikinci basamaktan denklem çözülürse dört sabit çıkar. Oysa iki tane
+birinci basamaktan denklemin genel çözümünde iki sabit bulunur. Fazla sabitler arasındaki
+ilişki, çözümler sisteme geri yazılarak bulunmalıdır.
+\end{uyari}
+
+Daha genel olarak $L_1x+L_2y=f_1$, $L_3x+L_4y=f_2$ sisteminde ($L_i$ sabit katsayılı operatörler)
+birinci denkleme $L_4$, ikinciye $L_2$ uygulanıp çıkarılırsa
+\[
+  (L_1L_4-L_2L_3)\,x=L_4f_1-L_2f_2
+\]
+bulunur. Bu denklem, sistemin gerek koşuludur; bulunan $x$ sisteme geri yazılıp $y$ ve sabitler
+arasındaki ilişkiler belirlenmelidir. Genel çözümdeki bağımsız sabit sayısı, sıfırdan farklı $L_1L_4-L_2L_3$
+determinantının $D$'ye göre derecesidir.
+
+\begin{ornek}[Operatörlerle yok etme][orn:yok2]
+$x'+y'+2y=0$, $x'-3x-2y=0$ sistemini çözünüz.
+
+\cozum $Dx+(D+2)y=0$ ve $(D-3)x-2y=0$. Determinant
+$-2D-(D+2)(D-3)=-(D^2+D-6)$; ikinci derecedendir, iki sabit olacaktır. $(D^2+D-6)x=0$
+denkleminden $x=c_1e^{2t}+c_2e^{-3t}$ ve ikinci denklemden
+\[
+  y=\tfrac12(x'-3x)=-\tfrac12c_1e^{2t}-3c_2e^{-3t}\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Temel Teori}
+\label{sec:sistemteori}
+
+\begin{teorem}[Varlık ve teklik][teo:sistemvarlik]
+$A(t)$ ve $\vek f(t)$, $I$'da sürekli ve $t_0\in I$ ise her $\vek b$ için
+$\vek x'=A\vek x+\vek f$, $\vek x(t_0)=\vek b$ probleminin $I$'da tanımlı bir ve yalnız bir
+çözümü vardır.
+\end{teorem}
+
+Homojen $\vek x'=A\vek x$ sisteminin çözümleri için de süperpozisyon ilkesi geçerlidir. Çözüm
+uzayının boyutu $n$'dir.
+
+\begin{teorem}[Genel çözüm][teo:sistemgenel]
+$\vek x_1,\dots,\vek x_n$, $\vek x'=A\vek x$ sisteminin $I$'daki çözümleri olsun. Sütunları bu
+vektörler olan $\Phi(t)$ matrisi için $\det\Phi(t)$ ya hiç sıfır olmaz ya da özdeş olarak
+sıfırdır. Birinci durumda çözümler lineer bağımsızdır ve genel çözüm
+\[
+  \vek x=c_1\vek x_1+\dots+c_n\vek x_n=\Phi(t)\,\vek c
+\]
+olur.
+\end{teorem}
+
+Bu durumda $\Phi$'ye \terim{temel matris} denir. $\Phi'=A\Phi$ eşitliği sağlanır.
+
+% ---------------------------------------------------------------------
+\section{Sabit Katsayılı Homojen Sistemler}
+\label{sec:ozdeger}
+
+$A$ sabit bir matris olsun. Tek bir denklemde $e^{rt}$ denediğimiz gibi, burada
+$\vek x=\vek v\,e^{\lambda t}$ ($\vek v$ sabit vektör) deneyelim:
+$\lambda\vek v\,e^{\lambda t}=A\vek v\,e^{\lambda t}$, yani $A\vek v=\lambda\vek v$ olmalıdır.
+
+\begin{teorem}[Özdeğer yöntemi][teo:ozdeger]
+$\lambda$, $A$'nın bir özdeğeri ve $\vek v$ ona ait bir özvektör ise
+$\vek x=\vek v\,e^{\lambda t}$, $\vek x'=A\vek x$ sisteminin bir çözümüdür. $A$'nın $n$ tane lineer
+bağımsız $\vek v_1,\dots,\vek v_n$ özvektörü varsa genel çözüm
+\[
+  \vek x=c_1\vek v_1e^{\lambda_1t}+\dots+c_n\vek v_ne^{\lambda_nt}
+\]
+olur. Özdeğerlerin hepsi farklıysa bu koşul kendiliğinden sağlanır.
+\end{teorem}
+
+\begin{ornek}[Farklı reel özdeğerler][orn:oz1]
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x$ sistemini çözünüz.
+
+\cozum $\lambda^2-3\lambda-4=0$, $\lambda=4,-1$. $\lambda=4$: $-3v_1+2v_2=0$, $\vek v=(2,3)^T$.
+$\lambda=-1$: $2v_1+2v_2=0$, $\vek v=(1,-1)^T$.
+\[
+  \vek x=c_1\begin{pmatrix}2\\3\end{pmatrix}e^{4t}
+  +c_2\begin{pmatrix}1\\-1\end{pmatrix}e^{-t}\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Katlı ama yeterli özvektör][orn:oz2]
+$\vek x'=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}\vek x$ sistemini çözünüz.
+
+\cozum $\det(A-\lambda I)=-(\lambda-2)(\lambda+1)^2$. $\lambda=2$ için $\vek v=(1,1,1)^T$.
+$\lambda=-1$ için tek koşul $v_1+v_2+v_3=0$'dır; iki bağımsız özvektör $(1,-1,0)^T$ ve
+$(1,0,-1)^T$ vardır. Toplam üç bağımsız özvektör:
+\[
+  \vek x=c_1\begin{pmatrix}1\\1\\1\end{pmatrix}e^{2t}
+  +c_2\begin{pmatrix}1\\-1\\0\end{pmatrix}e^{-t}
+  +c_3\begin{pmatrix}1\\0\\-1\end{pmatrix}e^{-t}\formulbitti
+\]
+\end{ornek}
+
+\subsection{Karmaşık özdeğerler}
+$A$ reel ve $\lambda=\alpha+i\beta$ ($\beta\neq0$) ise $\vek v=\vek a+i\vek b$ özvektörüyle bulunan
+$\vek v\,e^{\lambda t}$ çözümünün reel ve sanal kısımları iki bağımsız reel çözümdür:
+\begin{equation}\label{eq:karmasiksis}
+  e^{\alpha t}(\vek a\cos\beta t-\vek b\sin\beta t),\qquad
+  e^{\alpha t}(\vek a\sin\beta t+\vek b\cos\beta t) .
+\end{equation}
+
+\begin{ornek}[Karmaşık özdeğerler][orn:oz3]
+$\vek x'=\begin{pmatrix}-1&-2\\2&-1\end{pmatrix}\vek x$ sistemini çözünüz.
+
+\cozum $\lambda^2+2\lambda+5=0$, $\lambda=-1\pm2i$. $\lambda=-1+2i$ için $-2iv_1-2v_2=0$,
+$\vek v=(1,-i)^T=(1,0)^T+i(0,-1)^T$. \eqref{eq:karmasiksis}'den
+\[
+  \vek x=e^{-t}\left[c_1\begin{pmatrix}\cos2t\\\sin2t\end{pmatrix}
+  +c_2\begin{pmatrix}\sin2t\\-\cos2t\end{pmatrix}\right]\formulbitti
+\]
+\end{ornek}
+
+\subsection{Eksik özvektör durumu}
+$\lambda$ iki katlı bir özdeğer olup tek bir bağımsız $\vek v$ özvektörü varsa ikinci bir çözüm
+gerekir. Yalnız $t\,\vek v\,e^{\lambda t}$ denemek yetmez;
+$\vek x=(t\,\vek v+\vek w)e^{\lambda t}$ yazılırsa
+\[
+  \vek v+\lambda(t\vek v+\vek w)=t\,A\vek v+A\vek w
+  \ \Longrightarrow\ (A-\lambda I)\vek v=\vek0,\quad (A-\lambda I)\vek w=\vek v
+\]
+bulunur. İkinci eşitliği sağlayan $\vek w$'ye \terim{genelleştirilmiş özvektör} denir.
+
+\begin{teorem}[Katlı özdeğer][teo:eksik]
+$\lambda$ iki katlı bir özdeğer, $\vek v$ ona ait (katlar dışında) tek özvektör ve
+$(A-\lambda I)\vek w=\vek v$ ise
+\[
+  \vek v\,e^{\lambda t},\qquad (t\,\vek v+\vek w)\,e^{\lambda t}
+\]
+iki lineer bağımsız çözümdür.
+\end{teorem}
+
+Özdeğerin katı daha büyükse $(A-\lambda I)\vek w_1=\vek v$, $(A-\lambda I)\vek w_2=\vek w_1$, \dots\ zincirleri kullanılır.
+Bir zincirin uzunluğu özdeğerin katına eşit olmak zorunda değildir; $A$'nın Jordan bloklarının boyutlarıyla
+belirlenir ve bir özdeğere birden çok zincir karşılık gelebilir. Üç elemanlı bir zincir varsa üçüncü çözüm $\big(\tfrac{t^2}2\vek v+t\,\vek w_1+\vek w_2\big)e^{\lambda t}$ biçimindedir.
+
+\begin{ornek}[Eksik özvektör][orn:oz4]
+$\vek x'=\begin{pmatrix}1&-1\\1&3\end{pmatrix}\vek x$, $\vek x(0)=\begin{pmatrix}1\\2\end{pmatrix}$
+problemini çözünüz.
+
+\cozum $\lambda^2-4\lambda+4=0$, $\lambda=2$ iki katlı. $(A-2I)\vek v=\vek0$:
+$-v_1-v_2=0$, $\vek v=(1,-1)^T$. $(A-2I)\vek w=\vek v$: $-w_1-w_2=1$; $\vek w=(-1,0)^T$
+seçelim.
+\[
+  \vek x=e^{2t}\left[c_1\begin{pmatrix}1\\-1\end{pmatrix}
+  +c_2\begin{pmatrix}t-1\\-t\end{pmatrix}\right] .
+\]
+$t=0$: $c_1-c_2=1$, $-c_1=2$; $c_1=-2$, $c_2=-3$. Sonuç
+$x=(1-3t)e^{2t}$, $y=(2+3t)e^{2t}$. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Faz Portreleri}
+\label{sec:faz}
+
+İki bilinmeyenli $\vek x'=A\vek x$ sisteminde $t$ değiştikçe $(x(t),y(t))$ noktası düzlemde bir
+eğri çizer. Bu eğrilere \terim{yörünge}, yörüngelerin toplu görünümüne \terim{faz portresi}
+denir. $\det A\neq0$ ise $\vek x'=\vek0$ olan tek nokta orijindir; buna \terim{denge noktası} denir.
+Portrenin biçimini özdeğerler belirler (Tablo~\ref{tab:faz}, Şekil~\ref{fig:faz}).
+
+Orijine yeterince yakın başlayan her yörünge sonraki bütün $t$'lerde orijine yakın kalıyorsa
+denge noktası \terim{kararlı}, ayrıca $t\to\infty$ iken orijine yaklaşıyorsa
+\terim{asimptotik kararlı}dır. Kararlı olmayan denge noktasına \terim{kararsız} denir. Kesin olarak:
+her $\varepsilon>0$ için, $\lVert\vek x(0)\rVert<\delta$ olan her çözümün bütün $t\ge0$'da
+$\lVert\vek x(t)\rVert<\varepsilon$ koşulunu sağladığı bir $\delta>0$ varsa orijin kararlıdır.
+
+\begin{table}[htbp]
+\centering
+\caption{Orijinin türü ve kararlılığı ($\det A\neq0$)}
+\label{tab:faz}
+\small
+\begin{tabularx}{\linewidth}{@{}X l l@{}}
+  \toprule
+  Özdeğerler & Tür & Kararlılık \\
+  \midrule
+  Reel, aynı işaretli & Düğüm & $\lambda<0$ asimptotik kararlı, $\lambda>0$ kararsız \\
+  Reel, zıt işaretli & Eyer & Kararsız \\
+  $\alpha\pm i\beta$, $\alpha\neq0$ & Odak (spiral) & $\alpha<0$ asimptotik kararlı, $\alpha>0$ kararsız \\
+  $\pm i\beta$ & Merkez & Kararlı (asimptotik değil) \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[name=dugum,adn,width=5.6cm,height=5.6cm,xmin=-2.2,xmax=2.2,ymin=-2.2,ymax=2.2,ticks=none,
+   title={\small Düğüm},title style={yshift=-4pt},axis line style={gray!60}]
+  \pgfplotsinvokeforeach{-1.8,-0.9,0.9,1.8}{%
+    \addplot[adnmavi,domain=-1:3,samples=50,restrict y to domain=-2.2:2.2,restrict x to domain=-2.2:2.2]({#1*exp(-x)},{1.8*exp(-2*x)});
+    \addplot[adnmavi,domain=-1:3,samples=50,restrict y to domain=-2.2:2.2,restrict x to domain=-2.2:2.2]({#1*exp(-x)},{-1.8*exp(-2*x)});}
+  \addplot[adnturuncu,domain=-2.1:2.1,samples=2]({x},{0});
+  \addplot[adnturuncu,domain=-2.1:2.1,samples=2]({0},{x});
+\end{axis}
+\begin{axis}[name=eyer,at={(dugum.outer east)},anchor=outer west,xshift=4mm,adn,width=5.6cm,height=5.6cm,xmin=-2.2,xmax=2.2,ymin=-2.2,ymax=2.2,ticks=none,
+   title={\small Eyer},title style={yshift=-4pt},axis line style={gray!60}]
+  \pgfplotsinvokeforeach{0.25,0.9}{%
+    \addplot[adnmavi,domain=0.11:2.1,samples=60,restrict y to domain=-2.2:2.2]({x},{#1/x});
+    \addplot[adnmavi,domain=0.11:2.1,samples=60,restrict y to domain=-2.2:2.2]({-x},{#1/x});
+    \addplot[adnmavi,domain=0.11:2.1,samples=60,restrict y to domain=-2.2:2.2]({x},{-#1/x});
+    \addplot[adnmavi,domain=0.11:2.1,samples=60,restrict y to domain=-2.2:2.2]({-x},{-#1/x});}
+  \addplot[adnturuncu,domain=-2.1:2.1,samples=2]({x},{0});
+  \addplot[adnturuncu,domain=-2.1:2.1,samples=2]({0},{x});
+\end{axis}
+\begin{axis}[name=odak,at={(dugum.outer south)},anchor=outer north,yshift=-2mm,adn,width=5.6cm,height=5.6cm,xmin=-2.2,xmax=2.2,ymin=-2.2,ymax=2.2,ticks=none,
+   title={\small Odak},title style={yshift=-4pt},axis line style={gray!60}]
+  \addplot[adnmavi,domain=0:1300,samples=220]({2.1*exp(-x/420)*cos(x)},{2.1*exp(-x/420)*sin(x)});
+  \addplot[adnturuncu,domain=0:1300,samples=220]({-2.1*exp(-x/420)*cos(x)},{-2.1*exp(-x/420)*sin(x)});
+\end{axis}
+\begin{axis}[name=merkez,at={(eyer.outer south)},anchor=outer north,yshift=-2mm,adn,width=5.6cm,height=5.6cm,xmin=-2.2,xmax=2.2,ymin=-2.2,ymax=2.2,ticks=none,
+   title={\small Merkez},title style={yshift=-4pt},axis line style={gray!60}]
+  \pgfplotsinvokeforeach{0.5,1,1.5,2}{%
+    \addplot[adnmavi,domain=0:360,samples=90]({#1*cos(x)},{0.75*#1*sin(x)});}
+\end{axis}
+\end{tikzpicture}
+\caption[Dört temel faz portresi]{Dört temel faz portresi. Düğüm ve eyerde turuncu doğrular
+özvektör doğrultularıdır.}
+\label{fig:faz}
+\end{figure}
+
+\begin{ornek}[Portreyi belirleme][orn:faz]
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x$ ve
+$\vek x'=\begin{pmatrix}-1&-2\\2&-1\end{pmatrix}\vek x$ sistemlerinde orijinin türünü belirleyiniz.
+
+\cozum İlkinde özdeğerler $4$ ve $-1$ (Örnek~\ref{orn:oz1}): zıt işaretli, eyer, kararsız.
+İkincisinde $-1\pm2i$ (Örnek~\ref{orn:oz3}): $\alpha<0$, asimptotik kararlı odak; yörüngeler
+dönerek orijine yaklaşır. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Sıfır özdeğer][orn:sifiroz]
+$\vek x'=\begin{pmatrix}1&2\\2&4\end{pmatrix}\vek x$ sistemini çözünüz ve denge noktalarını bulunuz.
+
+\cozum $\det A=0$, $\operatorname{iz}A=5$: $\lambda^2-5\lambda=0$, $\lambda=0,5$. $\lambda=0$ için $v_1+2v_2=0$,
+$\vek v=(2,-1)^T$; $\lambda=5$ için $-4v_1+2v_2=0$, $\vek v=(1,2)^T$. $e^{0t}=1$ olduğundan
+\[
+  \vek x=c_1\begin{pmatrix}2\\-1\end{pmatrix}+c_2\begin{pmatrix}1\\2\end{pmatrix}e^{5t} .
+\]
+Denge noktaları $A\vek x=\vek0$'ın çözümleri, yani $x+2y=0$ doğrusunun bütün noktalarıdır. Orijin tek denge
+noktası olmadığından Tablo~\ref{tab:faz} bu sisteme uygulanmaz. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Homojen Olmayan Sistemler}
+\label{sec:sistemhomolmayan}
+
+$\vek x'=A\vek x+\vek f(t)$ sisteminin genel çözümü $\vek x=\vek x_h+\vek x_p$'dir. $A$ ve $\vek f$
+sabit, $\det A\neq0$ ise sabit bir özel çözüm vardır: $\vek x_p'=\vek0$ olduğundan
+$A\vek x_p=-\vek f$ lineer denklem sistemi çözülür. Genel durumda parametrelerin değişimi
+yöntemi kullanılır. $\Phi$ homojen sistemin temel
+matrisi olsun ve $\vek x_p=\Phi(t)\vek u(t)$ arayalım:
+\[
+  \Phi'\vek u+\Phi\vek u'=A\Phi\vek u+\vek f,\qquad \Phi'=A\Phi
+  \ \Longrightarrow\ \Phi\,\vek u'=\vek f .
+\]
+
+\begin{teorem}[Parametrelerin değişimi][teo:sispar]
+$\displaystyle\vek x_p(t)=\Phi(t)\int\Phi^{-1}(t)\,\vek f(t)\,dt$, $\vek x'=A\vek x+\vek f$ sisteminin
+bir özel çözümüdür.
+\end{teorem}
+
+\begin{ornek}[Parametrelerin değişimi][orn:sispar]
+$\vek x'=\begin{pmatrix}4&-1\\2&1\end{pmatrix}\vek x+\begin{pmatrix}e^{2t}\\0\end{pmatrix}$ sistemini
+çözünüz.
+
+\cozum Örnek~\ref{orn:yok1}'ten $\Phi=\begin{pmatrix}e^{2t}&e^{3t}\\2e^{2t}&e^{3t}\end{pmatrix}$,
+$\det\Phi=-e^{5t}$ ve
+\[
+  \Phi^{-1}\vek f=\begin{pmatrix}-e^{-2t}&e^{-2t}\\2e^{-3t}&-e^{-3t}\end{pmatrix}
+  \begin{pmatrix}e^{2t}\\0\end{pmatrix}=\begin{pmatrix}-1\\2e^{-t}\end{pmatrix},\qquad
+  \vek u=\begin{pmatrix}-t\\-2e^{-t}\end{pmatrix} .
+\]
+$\vek x_p=\Phi\vek u=\begin{pmatrix}-t-2\\-2t-2\end{pmatrix}e^{2t}$; genel çözüm
+\[
+  \vek x=c_1\begin{pmatrix}1\\2\end{pmatrix}e^{2t}+c_2\begin{pmatrix}1\\1\end{pmatrix}e^{3t}
+  -\begin{pmatrix}t+2\\2t+2\end{pmatrix}e^{2t}\formulbitti
+\]
+\end{ornek}
+
+\subsection{Matris üsteli}
+$A$ sabit bir matris olsun.
+\[
+  e^{At}=I+At+\frac{A^2t^2}{2!}+\frac{A^3t^3}{3!}+\cdots
+\]
+serisiyle tanımlanan matrise \terim{matris üsteli} denir. $\big(e^{At}\big)'=Ae^{At}$ ve $t=0$'da
+$e^{At}=I$ olduğundan $\vek x'=A\vek x$, $\vek x(0)=\vek b$ probleminin çözümü $\vek x=e^{At}\vek b$'dir.
+Teklikten dolayı her $\Phi$ temel matrisi için
+\begin{equation}\label{eq:matrisustel}
+  e^{At}=\Phi(t)\,\Phi(0)^{-1} .
+\end{equation}
+
+\begin{ornek}[Matris üsteli][orn:matrisustel]
+$A=\begin{pmatrix}4&-1\\2&1\end{pmatrix}$ için $e^{At}$'yi bulunuz.
+
+\cozum Örnek~\ref{orn:yok1}'teki çözümlerle
+$\Phi(t)=\begin{pmatrix}e^{2t}&e^{3t}\\2e^{2t}&e^{3t}\end{pmatrix}$,
+$\Phi(0)^{-1}=\begin{pmatrix}1&1\\2&1\end{pmatrix}^{-1}=\begin{pmatrix}-1&1\\2&-1\end{pmatrix}$ ve
+\[
+  e^{At}=\begin{pmatrix}2e^{3t}-e^{2t}&e^{2t}-e^{3t}\\2e^{3t}-2e^{2t}&2e^{2t}-e^{3t}\end{pmatrix}\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet8}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item $n$.~basamaktan lineer denklem, $n$ bilinmeyenli birinci basamaktan bir sisteme denktir.
+  \item Sabit katsayılı sistemde her $(\lambda,\vek v)$ özdeğer--özvektör çifti
+        $\vek v\,e^{\lambda t}$ çözümünü verir.
+  \item Karmaşık özdeğerlerde reel ve sanal kısımlar alınır; özvektör eksikse
+        $(A-\lambda I)\vek w=\vek v$ ile $(t\vek v+\vek w)e^{\lambda t}$ çözümü eklenir.
+  \item İki boyutta $\det A\neq0$ ise özdeğerler orijinin düğüm, eyer, odak ya da merkez olduğunu belirler.
+  \item Homojen olmayan sistemde $\vek x_p=\Phi\displaystyle\int\Phi^{-1}\vek f\,dt$.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma8}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Sistemler ve yok etme yöntemi}
+
+\begin{alistirma}{1}
+$y''-3y'+2y=\sin t$ denklemini $\vek x'=A\vek x+\vek f$ biçiminde yazınız.
+\cevap{$A=\begin{pmatrix}0&1\\-2&3\end{pmatrix}$, $\vek f=\begin{pmatrix}0\\\sin t\end{pmatrix}$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$x'=x+2y$, $y'=4x+3y$ sistemini yok etme yöntemiyle çözünüz.
+\cevap{$x=c_1e^{5t}+c_2e^{-t}$, $y=2c_1e^{5t}-c_2e^{-t}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x'-y=t$, $y'+x=1$ sistemini çözünüz.
+\cevap{$x=c_1\cos t+c_2\sin t+2$, $y=-c_1\sin t+c_2\cos t-t$.}
+\end{alistirma}
+
+\subsection*{Özdeğer yöntemi}
+
+\begin{alistirma}{1}
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x$, $\vek x(0)=\begin{pmatrix}5\\0\end{pmatrix}$
+problemini çözünüz.
+\cevap{$\vek x=\begin{pmatrix}2\\3\end{pmatrix}e^{4t}+3\begin{pmatrix}1\\-1\end{pmatrix}e^{-t}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\vek x'=\begin{pmatrix}1&-2\\2&1\end{pmatrix}\vek x$ sistemini çözünüz.
+\cevap{$\vek x=e^t\left[c_1\begin{pmatrix}\cos2t\\\sin2t\end{pmatrix}
++c_2\begin{pmatrix}\sin2t\\-\cos2t\end{pmatrix}\right]$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\vek x'=\begin{pmatrix}3&-1\\1&1\end{pmatrix}\vek x$ sistemini çözünüz.
+\cevap{$\vek x=e^{2t}\left[c_1\begin{pmatrix}1\\1\end{pmatrix}
++c_2\begin{pmatrix}t+1\\t\end{pmatrix}\right]$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\vek x'=\begin{pmatrix}2&0&0\\0&1&1\\0&1&1\end{pmatrix}\vek x$ sistemini çözünüz.
+\cevap{$\vek x=c_1\begin{pmatrix}1\\0\\0\end{pmatrix}e^{2t}+c_2\begin{pmatrix}0\\1\\1\end{pmatrix}e^{2t}
++c_3\begin{pmatrix}0\\1\\-1\end{pmatrix}$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$\vek x'=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}\vek x$ sistemini, denklemleri sonuncusundan
+başlayarak sırayla çözerek çözünüz.
+\cevap{$x_3=c_3e^{2t}$, $x_2=(c_2+c_3t)e^{2t}$, $x_1=\big(c_1+c_2t+\tfrac12c_3t^2\big)e^{2t}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x$ sisteminin Örnek~\ref{orn:oz1}'de bulunan
+çözümleri için $\det\Phi(t)$'yi hesaplayınız ve $\det\Phi(t)=c\,e^{(\operatorname{iz}A)t}$ olduğunu
+görünüz.
+\cevap{$\det\Phi=-5e^{3t}$ ve $\operatorname{iz}A=3$.}
+\end{alistirma}
+
+\subsection*{Faz portreleri}
+
+\begin{alistirma}{2}
+Aşağıdaki matrisler için $\vek x'=A\vek x$ sisteminde orijinin türünü ve kararlılığını belirleyiniz.
+\[
+  \text{(a)}\begin{pmatrix}-3&1\\1&-3\end{pmatrix},\quad
+  \text{(b)}\begin{pmatrix}0&-4\\1&0\end{pmatrix},\quad
+  \text{(c)}\begin{pmatrix}2&1\\1&-1\end{pmatrix},\quad
+  \text{(d)}\begin{pmatrix}1&-3\\3&1\end{pmatrix}
+\]
+\cevap{(a) $-2,-4$: asimptotik kararlı düğüm; (b) $\pm2i$: kararlı merkez; (c) $\det A=-3<0$:
+eyer, kararsız; (d) $1\pm3i$: kararsız odak.}
+\end{alistirma}
+
+\subsection*{Homojen olmayan sistemler}
+
+\begin{alistirma}{1}
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x+\begin{pmatrix}4\\0\end{pmatrix}$ sisteminin sabit
+bir özel çözümünü bulup genel çözümü yazınız.
+\cevap{$\vek x_p=\begin{pmatrix}2\\-3\end{pmatrix}$;
+$\vek x=c_1\begin{pmatrix}2\\3\end{pmatrix}e^{4t}+c_2\begin{pmatrix}1\\-1\end{pmatrix}e^{-t}
++\begin{pmatrix}2\\-3\end{pmatrix}$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$-\tfrac\pi2<t<\tfrac\pi2$ için
+$\vek x'=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\vek x+\begin{pmatrix}0\\\tan t\end{pmatrix}$ sisteminin
+bir özel çözümünü Teorem~\ref{teo:sispar} ile bulunuz.
+\cevap{$x=-\cos t\ln(\sec t+\tan t)$, $y=\sin t\ln(\sec t+\tan t)-1$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ve $B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ için $e^{At}$ ve
+$e^{Bt}$ matrislerini bulunuz.
+\cevap{$e^{At}=e^t\begin{pmatrix}1&t\\0&1\end{pmatrix}$,
+$e^{Bt}=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Review: Eigenvalues \& Eigenvectors''}
+  {https://tutorial.math.lamar.edu/classes/de/LA_Eigen.aspx}
+  {Özdeğer ve özvektör hesabı için hatırlatma (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Phase Plane''}
+  {https://tutorial.math.lamar.edu/classes/de/PhasePlane.aspx}
+  {Faz portrelerinin çizimi (İngilizce).}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Notes, ``Graphing Systems''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_gs/}
+  {İki boyutlu lineer sistemlerin sınıflandırılması (İngilizce).}
+\end{kaynaklar}

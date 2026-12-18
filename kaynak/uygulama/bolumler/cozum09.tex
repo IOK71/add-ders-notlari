@@ -1,0 +1,296 @@
+\chapter{Laplace Dönüşümü}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Tanım \dneq{eq:laplace} ve Tablo~\dn{tab:laplace}.
+\item Kaydırma ve $t$ ile çarpma (Teorem~\dn{teo:lapozellik}); türev kuralı \dneq{eq:lapturev}.
+\item Gecikme teoremi $\Lap\{u_a(t)f(t-a)\}=e^{-as}F(s)$ (Teorem~\dn{teo:gecikme}).
+\item Konvolüsyon teoremi (Teorem~\dn{teo:konv}).
+\end{itemize}
+\end{kullanilan}
+
+\kisim{Dönüşüm ve ters dönüşüm}
+
+\begin{soru}{1}
+$f(t)$, $0\le t<2$ için $1$, $t\ge2$ için $0$ olsun. $\Lap\{f\}$'yi tanımdan hesaplayınız.
+\end{soru}
+
+\cozum
+\adim{Tanım} $t\ge2$'de $f=0$ olduğundan
+\[
+  F(s)=\int_0^2e^{-st}\,dt=\Big[-\frac{e^{-st}}{s}\Big]_0^2=\frac{1-e^{-2s}}s,\qquad s\neq0 .
+\]
+$s=0$ için integral doğrudan $2$'dir. İntegral sonlu bir aralıkta olduğundan dönüşüm her reel $s$ için vardır.
+
+\saglama $f=1-u_2(t)$; tablodan $\dfrac1s-\dfrac{e^{-2s}}s$.
+
+\begin{sonuc}
+$s\neq0$ için $F(s)=\dfrac{1-e^{-2s}}s$; $F(0)=2$.
+\end{sonuc}
+
+\begin{soru}{1}
+$\Lap\{3t^2-4e^{-2t}+\sin5t\}$ dönüşümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Lineerlik} Tablodan $\Lap\{t^2\}=\dfrac2{s^3}$, $\Lap\{e^{-2t}\}=\dfrac1{s+2}$,
+$\Lap\{\sin5t\}=\dfrac5{s^2+25}$.
+
+\begin{sonuc}
+$\dfrac6{s^3}-\dfrac4{s+2}+\dfrac5{s^2+25}$, $s>0$.
+\end{sonuc}
+
+\begin{soru}{2}
+$\Lap\{e^{-t}\cos3t\}$ ve $\Lap\{t\sin2t\}$ dönüşümlerini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Kaydırma} $\Lap\{\cos3t\}=\dfrac s{s^2+9}$'da $s\to s+1$.
+
+\adim{$t$ ile çarpma}
+\[
+  \Lap\{t\sin2t\}=-\tur{}{s}\,\frac2{s^2+4}=\frac{4s}{(s^2+4)^2} .
+\]
+
+\begin{sonuc}
+$\dfrac{s+1}{(s+1)^2+9}$ ve $\dfrac{4s}{(s^2+4)^2}$.
+\end{sonuc}
+
+\begin{soru}{1}
+$\Lap^{-1}\Big\{\dfrac{2s+1}{s^2+9}\Big\}$ dönüşümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Ayırma} $\dfrac{2s+1}{s^2+9}=2\,\dfrac s{s^2+9}+\dfrac13\cdot\dfrac3{s^2+9}$.
+
+\begin{sonuc}
+$2\cos3t+\tfrac13\sin3t$.
+\end{sonuc}
+
+\begin{soru}{2}
+$\Lap^{-1}\Big\{\dfrac{s+7}{s^2+2s+5}\Big\}$ dönüşümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Tam kare} $s^2+2s+5=(s+1)^2+4$ ve $s+7=(s+1)+6$.
+
+\adim{Ayırma}
+\[
+  \frac{s+7}{s^2+2s+5}=\frac{s+1}{(s+1)^2+4}+3\,\frac{2}{(s+1)^2+4} .
+\]
+
+\begin{sonuc}
+$e^{-t}(\cos2t+3\sin2t)$.
+\end{sonuc}
+
+\begin{soru}{2}
+$\Lap^{-1}\Big\{\dfrac{5s+1}{(s-1)(s^2+1)}\Big\}$ dönüşümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Basit kesirler} $\dfrac{A}{s-1}+\dfrac{Bs+C}{s^2+1}$:
+$5s+1=A(s^2+1)+(Bs+C)(s-1)$.
+
+\adim{Katsayılar} $s=1$: $6=2A$, $A=3$. $s^2$: $A+B=0$, $B=-3$. Sabit: $A-C=1$, $C=2$.
+$s$'nin katsayısı: $C-B=5$ (doğru).
+
+\begin{sonuc}
+$3e^t-3\cos t+2\sin t$.
+\end{sonuc}
+
+\kisim{Başlangıç değer problemleri}
+
+\begin{soru}{1}
+$y'+3y=e^{-t}$, $y(0)=2$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $sY-2+3Y=\dfrac1{s+1}$:
+$Y=\dfrac2{s+3}+\dfrac1{(s+1)(s+3)}$.
+
+\adim{Basit kesirler} $\dfrac1{(s+1)(s+3)}=\dfrac12\Big(\dfrac1{s+1}-\dfrac1{s+3}\Big)$, yani
+$Y=\dfrac{1/2}{s+1}+\dfrac{3/2}{s+3}$.
+
+\saglama $y(0)=\tfrac12+\tfrac32=2$; $y'+3y=-\tfrac12e^{-t}+\tfrac32e^{-t}=e^{-t}$.
+
+\begin{sonuc}
+$y=\tfrac12e^{-t}+\tfrac32e^{-3t}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''-y'-2y=4t$, $y(0)=1$, $y'(0)=1$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $s^2Y-s-1-(sY-1)-2Y=\dfrac4{s^2}$, yani
+$(s-2)(s+1)\,Y=s+\dfrac4{s^2}$ ve $Y=\dfrac{s^3+4}{s^2(s-2)(s+1)}$.
+
+\adim{Basit kesirler} $\dfrac As+\dfrac B{s^2}+\dfrac C{s-2}+\dfrac D{s+1}$:
+$B=\dfrac{4}{-2}=-2$, $C=\dfrac{12}{4\cdot3}=1$, $D=\dfrac{3}{1\cdot(-3)}=-1$. $s^3$'ün katsayısından
+$A+C+D=1$, $A=1$.
+
+\saglama $y(0)=1-1+1=1$, $y'(0)=2+1-2=1$.
+
+\begin{sonuc}
+$y=e^{2t}-e^{-t}-2t+1$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''+2y'+5y=0$, $y(0)=1$, $y'(0)=3$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $s^2Y-s-3+2(sY-1)+5Y=0$: $Y=\dfrac{s+5}{s^2+2s+5}$.
+
+\adim{Tam kare} $\dfrac{(s+1)+4}{(s+1)^2+4}=\dfrac{s+1}{(s+1)^2+4}+2\,\dfrac2{(s+1)^2+4}$.
+
+\saglama $y(0)=1$, $y'(0)=-1+4=3$.
+
+\begin{sonuc}
+$y=e^{-t}(\cos2t+2\sin2t)$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''+y=\sin t$, $y(0)=y'(0)=0$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $(s^2+1)Y=\dfrac1{s^2+1}$, $Y=\dfrac1{(s^2+1)^2}$.
+
+\adim{Ters dönüşüm} Örnek~\dn{orn:konv1}'dan $y=\tfrac12(\sin t-t\cos t)$.
+
+\begin{notkutusu}
+$t\cos t$ terimi rezonansı gösterir: dış kuvvetin frekansı sistemin kendi frekansına eşittir ve
+genlik $t$ ile büyür (karşılaştırınız: Bölüm~\dn{bol:homolmayan}).
+\end{notkutusu}
+
+\begin{sonuc}
+$y=\tfrac12(\sin t-t\cos t)$.
+\end{sonuc}
+
+\begin{soru}{2}
+$x'=3x-2y$, $y'=2x-2y$, $x(0)=3$, $y(0)=3$ problemini Laplace dönüşümüyle çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $(s-3)X+2Y=3$, $-2X+(s+2)Y=3$. Determinant
+$(s-3)(s+2)+4=s^2-s-2=(s-2)(s+1)$.
+
+\adim{Cramer}
+\[
+  X=\frac{3(s+2)-6}{(s-2)(s+1)}=\frac{3s}{(s-2)(s+1)}=\frac2{s-2}+\frac1{s+1},
+\]
+\[
+  Y=\frac{3(s-3)+6}{(s-2)(s+1)}=\frac{3s-3}{(s-2)(s+1)}=\frac1{s-2}+\frac2{s+1} .
+\]
+
+\saglama $x(0)=y(0)=3$; $3x-2y=4e^{2t}-e^{-t}=x'$.
+
+\begin{sonuc}
+$x=2e^{2t}+e^{-t}$, $y=e^{2t}+2e^{-t}$.
+\end{sonuc}
+
+\kisim{Adım, darbe ve periyodik fonksiyonlar}
+
+\begin{soru}{2}
+$f(t)$, $0\le t<2$ için $t$, $t\ge2$ için $2$ olsun. $f$'yi birim adım fonksiyonuyla yazıp
+dönüşümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Anahtarlarla yazma} $t=2$'de $t$ kapanır, $2$ açılır:
+$f=t+u_2(t)(2-t)=t-u_2(t)(t-2)$.
+
+\adim{Dönüşüm} İkinci terim $g(t)=t$'nin $2$ birim gecikmişidir: $\dfrac1{s^2}-\dfrac{e^{-2s}}{s^2}$.
+
+\begin{sonuc}
+$F(s)=\dfrac{1-e^{-2s}}{s^2}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''+y=u_\pi(t)$, $y(0)=0$, $y'(0)=1$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $s^2Y-1+Y=\dfrac{e^{-\pi s}}s$:
+$Y=\dfrac1{s^2+1}+e^{-\pi s}\dfrac1{s(s^2+1)}$.
+
+\adim{Ters dönüşüm} $\Lap^{-1}\Big\{\dfrac1{s(s^2+1)}\Big\}=1-\cos t$. Gecikme ile
+$u_\pi(t)\big[1-\cos(t-\pi)\big]=u_\pi(t)(1+\cos t)$.
+
+\adim{Düzgünlük} $y$ ve $y'$ süreklidir. $t=\pi$'de sağ taraf sıçradığı için $y''$ orada yoktur; denklem $t=\pi$ dışında
+sağlanır.
+
+\begin{sonuc}
+$y=\sin t+u_\pi(t)\,(1+\cos t)$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''+4y=\delta(t-1)$, $y(0)=y'(0)=0$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $(s^2+4)Y=e^{-s}$.
+
+\adim{Ters dönüşüm} $\Lap^{-1}\Big\{\dfrac1{s^2+4}\Big\}=\tfrac12\sin2t$; $1$ birim geciktirilir.
+
+\begin{notkutusu}
+$t=1$'de $y$ süreklidir, $y'$ ise $0$'dan $1$'e sıçrar: birim darbe, birim kütleye birim hız
+kazandırır.
+\end{notkutusu}
+
+\begin{sonuc}
+$y=\tfrac12u_1(t)\sin2(t-1)$.
+\end{sonuc}
+
+\begin{soru}{3}
+$f$, $2a$ periyotlu ve $[0,a)$'da $1$, $[a,2a)$'da $0$ olan kare dalga olsun.
+$\Lap\{f\}=\dfrac{1}{s(1+e^{-as})}$ olduğunu gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Bir periyot} $T=2a$: $\displaystyle\int_0^{2a}e^{-st}f\,dt=\int_0^ae^{-st}\,dt=\frac{1-e^{-as}}s$.
+
+\adim{Teorem~\dn{teo:periyodik}}
+\[
+  F(s)=\frac{1-e^{-as}}{s\,(1-e^{-2as})}=\frac{1-e^{-as}}{s\,(1-e^{-as})(1+e^{-as})} .
+\]
+
+\begin{sonuc}
+$F(s)=\dfrac1{s(1+e^{-as})}$.
+\end{sonuc}
+
+\kisim{Konvolüsyon}
+
+\begin{soru}{2}
+$\Lap^{-1}\Big\{\dfrac{1}{s^2(s^2+1)}\Big\}$ dönüşümünü konvolüsyonla bulunuz.
+\end{soru}
+
+\cozum
+\adim{Çarpanlar} $\dfrac1{s^2}\leftrightarrow t$, $\dfrac1{s^2+1}\leftrightarrow\sin t$.
+
+\adim{Konvolüsyon} Kısmi integrasyonla
+\[
+  \int_0^t(t-\tau)\sin\tau\,d\tau=\big[-(t-\tau)\cos\tau\big]_0^t-\int_0^t\cos\tau\,d\tau=t-\sin t .
+\]
+
+\saglama $\dfrac1{s^2}-\dfrac1{s^2+1}=\dfrac1{s^2(s^2+1)}$.
+
+\begin{sonuc}
+$t-\sin t$.
+\end{sonuc}
+
+\begin{soru}{3}
+$y(t)=t+\displaystyle\int_0^t\sin(t-\tau)\,y(\tau)\,d\tau$ integral denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} İntegral $\sin t*y$'dir: $Y=\dfrac1{s^2}+\dfrac{Y}{s^2+1}$.
+
+\adim{$Y$} $Y\cdot\dfrac{s^2}{s^2+1}=\dfrac1{s^2}$, $Y=\dfrac{s^2+1}{s^4}=\dfrac1{s^2}+\dfrac1{s^4}$.
+
+\adim{Ters dönüşüm} $\dfrac1{s^4}=\dfrac1{3!}\cdot\dfrac{3!}{s^4}\leftrightarrow\dfrac{t^3}6$.
+
+\begin{sonuc}
+$y=t+\tfrac16t^3$.
+\end{sonuc}

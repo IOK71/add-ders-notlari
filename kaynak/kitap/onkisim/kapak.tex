@@ -1,0 +1,65 @@
+% ------------------------------- KAPAK --------------------------------
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[adnmavi] (current page.south west) rectangle (current page.north east);
+  % dekoratif: y' = sin x - y denkleminin doğrultu alanı ve çözüm eğrileri
+  \node[anchor=center] at ([yshift=-2.2cm]current page.center) {%
+    \begin{tikzpicture}
+      \begin{axis}[width=19.5cm,height=17cm,axis lines=none,xmin=-1.2,xmax=7.2,ymin=-3,ymax=3,
+          clip=true]
+        \addplot[white,opacity=0.35,line width=0.7pt,variable=\i,samples=513,domain=0:512,
+            quiver={u={cos(atan(0.72*(sin(deg(x))-y)))},v={sin(atan(0.72*(sin(deg(x))-y)))/0.72},scale arrows=0.2}]
+            ({-1.1+mod(\i,27)*0.315},{-2.9+floor(\i/27)*0.322});
+        \pgfplotsinvokeforeach{-6,-2.5,-1,0,1,2.5,6,14,-14}{%
+          \addplot[white!85!adnmavi,line width=1.3pt,domain=-1.2:7.2,samples=140,
+            restrict y to domain=-3.2:3.2]{(sin(deg(x))-cos(deg(x)))/2+#1*exp(-x)};}
+        \addplot[orange!75!white,line width=2.4pt,domain=-1.2:7.2,samples=140]
+          {(sin(deg(x))-cos(deg(x)))/2};
+      \end{axis}
+    \end{tikzpicture}};
+  \node[anchor=north west,text width=13.5cm,align=left,text=white,font=\sffamily]
+    at ([xshift=1.6cm,yshift=-2.2cm]current page.north west)
+    {{\fontsize{34}{40}\selectfont\bfseries Adi\hspace{0.32em}Diferansiyel\\[2pt] Denklemler}\\[14pt]
+     {\Large Ders Notları}};
+  \node[anchor=south west,text=white,font=\sffamily,align=left]
+    at ([xshift=1.6cm,yshift=1.8cm]current page.south west)
+    {{\large\kitapyazari}\\[3pt]{\small\kitapkurumu}\\{\small\kitapbirimi}};
+  \node[anchor=south east,text=white,font=\sffamily\small]
+    at ([xshift=-1.6cm,yshift=1.8cm]current page.south east)
+    {\kitapyili};
+  \draw[white,line width=1.2pt] ([xshift=1.6cm,yshift=-6.4cm]current page.north west)
+    -- ++(4cm,0);
+\end{tikzpicture}
+\end{titlepage}
+
+% Kapak arkası boş
+\thispagestyle{empty}\null\cleardoublepage
+
+% ------------------------------- İÇ KAPAK -----------------------------
+\begin{titlepage}
+\centering\sffamily
+\vspace*{3cm}
+{\Huge\bfseries\color{adnmavi}\kitapbasligi\par}
+\vspace{0.6cm}
+{\Large\kitapaltbasligi\par}
+\vspace{0.4cm}
+{\color{adnmavi}\rule{5cm}{1pt}\par}
+\vspace{0.4cm}
+{\normalsize Lisans Matematik Öğrencileri İçin\par}
+\vfill
+{\Large\kitapyazari\par}
+\vspace{0.3cm}
+{\large\kitapkurumu\par}
+\vspace{0.1cm}
+{\normalsize\kitapbirimi\par}
+\vspace{2cm}
+{\large\kitapyili\par}
+\end{titlepage}
+
+% ------------------------------- KÜNYE --------------------------------
+\thispagestyle{empty}
+\null\vfill
+{\small\sffamily
+\noindent\textbf{\kitapbasligi} --- \kitapaltbasligi\\[4pt]
+\noindent\kitapyazari\\ \kitapkurumu, \kitapbirimi\par}
+\cleardoublepage

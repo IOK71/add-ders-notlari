@@ -1,0 +1,13 @@
+__pycache__/
+*.log
+*.toc
+*.lof
+*.lot
+*.idx
+*.ind
+*.ilg
+*.out
+*.pdf
+*.aux
+!kaynak/uygulama/ana-etiketler.aux
+_site/

@@ -1,0 +1,327 @@
+\chapter{Yüksek Basamaktan Lineer Homojen Denklemler}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Süperpozisyon ilkesi (Teorem~\dn{teo:super}) ve genel çözümün yapısı (Teorem~\dn{teo:genelhom}).
+\item Çözümlerin bağımsızlığı: $W\neq0$ (Teorem~\dn{teo:wronski}); Abel formülü (Teorem~\dn{teo:abel}).
+\item Basamak düşürme: $y_2=y_1\displaystyle\int\frac{e^{-\int p\,dx}}{y_1^2}\,dx$ \dneq{eq:ikinci}.
+\item Karakteristik köklerin katkıları (Tablo~\dn{tab:kokler}).
+\end{itemize}
+\end{kullanilan}
+
+\kisim{Operatörler ve Wronski determinantı}
+
+\begin{soru}{1}
+$L=D^2+3xD-7$ operatörü için $L(x^2)$ ve $L(e^{x})$ ifadelerini hesaplayınız.
+\end{soru}
+
+\cozum
+\adim{$L(x^2)$} $D^2x^2=2$, $3xDx^2=6x^2$: $L(x^2)=2+6x^2-7x^2$.
+
+\adim{$L(e^x)$} $L(e^x)=e^x+3xe^x-7e^x$.
+
+\begin{sonuc}
+$L(x^2)=2-x^2$, $L(e^x)=(3x-6)\,e^x$.
+\end{sonuc}
+
+\begin{soru}{1}
+Aşağıdaki fonksiyonların $\R$'de lineer bağımsız olup olmadığını belirleyiniz:
+(a) $x,\ x^2,\ x^3$;\quad (b) $e^x,\ e^{-x},\ \cosh x$;\quad (c) $1,\ \sin^2x,\ \cos^2x$.
+\end{soru}
+
+\cozum
+\adim{(a)}
+\[
+  W=\begin{vmatrix}x&x^2&x^3\\1&2x&3x^2\\0&2&6x\end{vmatrix}
+  =x(12x^2-6x^2)-(6x^3-2x^3)=2x^3 .
+\]
+$x=1$'de $W=2\ne0$; bağımsızdır. ($x=0$'da $W=0$ olması sorun değildir: bir noktada
+$W\ne0$ bağımsızlık için yeterlidir.)
+
+\adim{(b)} $\cosh x=\tfrac12e^x+\tfrac12e^{-x}$, yani $e^x+e^{-x}-2\cosh x=0$.
+
+\adim{(c)} $1-\sin^2x-\cos^2x=0$.
+
+\begin{sonuc}
+(a) bağımsız; (b) ve (c) bağımlı.
+\end{sonuc}
+
+\begin{soru}{2}
+$e^{3x}$, $e^{-x}$, $e^{4x}$ fonksiyonlarının $y'''-6y''+5y'+12y=0$ denkleminin temel
+çözüm kümesi olduğunu gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Çözüm olmaları} $e^{rx}$ için $r^3-6r^2+5r+12=(r-3)(r+1)(r-4)$; $3,-1,4$ köktür.
+
+\adim{Wronski determinantı}
+\[
+  W=e^{6x}\begin{vmatrix}1&1&1\\3&-1&4\\9&1&16\end{vmatrix}
+  =e^{6x}\big[(-16-4)-(48-36)+(3+9)\big]=-20\,e^{6x} .
+\]
+Hiçbir noktada sıfır değildir.
+
+\begin{sonuc}
+Üçü de çözümdür ve $W=-20e^{6x}\neq0$; temel çözüm kümesidir. Genel çözüm
+$y=c_1e^{3x}+c_2e^{-x}+c_3e^{4x}$.
+\end{sonuc}
+
+\begin{soru}{3}
+$f(x)=x^3$ ve $g(x)=\abs x^3$ için $\R$'de $W(f,g)\equiv0$ olduğunu, ama $f$ ile $g$'nin
+$\R$'de lineer bağımsız olduğunu gösteriniz. Teorem~\dn{teo:wronski} ile neden
+çelişmez?
+\end{soru}
+
+\cozum
+\adim{$W\equiv0$} $x\ge0$'da $g=x^3=f$, $x<0$'da $g=-x^3=-f$. Her iki yanda satırlar
+orantılıdır; $x=0$'da da $f(0)=g(0)=f'(0)=g'(0)=0$. Yani $W\equiv0$.
+
+\adim{Bağımsızlık} $c_1x^3+c_2\abs x^3=0$ her $x$ için sağlansın. $x=1$: $c_1+c_2=0$;
+$x=-1$: $-c_1+c_2=0$. Buradan $c_1=c_2=0$.
+
+\adim{Neden çelişki yok?} Teorem~\dn{teo:wronski}, fonksiyonların aynı lineer homojen
+denklemin çözümleri olduğunu varsayar. $f(0)=f'(0)=0$ ve $f\not\equiv0$ olduğundan $f$,
+$0$'ı içeren bir aralıkta $a_0\ne0$ olan ikinci basamaktan böyle bir denklemin çözümü
+olamaz (Teorem~\dn{teo:lineervarlik}).
+
+\begin{sonuc}
+$W\equiv0$, ama $f$ ve $g$ bağımsızdır. Teoremin varsayımı sağlanmadığından çelişki
+yoktur.
+\end{sonuc}
+
+\begin{soru}{2}
+$x>0$ için $x^2y''+x\,y'+\big(x^2-\tfrac14\big)y=0$ denkleminin iki çözümünün Wronski
+determinantını, çözümleri bulmadan belirleyiniz.
+\end{soru}
+
+\cozum
+\adim{Standart biçim} $y''+\dfrac1x\,y'+\Big(1-\dfrac{1}{4x^2}\Big)y=0$, $p=\dfrac1x$.
+
+\adim{Abel formülü} $W=c\,e^{-\ln x}=\dfrac cx$.
+
+\begin{notkutusu}
+Bu, $\nu=\tfrac12$ basamaktan Bessel denklemidir (Bölüm~\dn{bol:seri}). Çözümleri
+$\dfrac{\sin x}{\sqrt x}$ ve $\dfrac{\cos x}{\sqrt x}$ olup Wronski determinantları
+$-\dfrac1x$'tir.
+\end{notkutusu}
+
+\begin{sonuc}
+$W=\dfrac cx$.
+\end{sonuc}
+
+\kisim{Basamak düşürme}
+
+\begin{soru}{2}
+$x>0$ için $x^2y''-3x\,y'+4y=0$ denkleminin bir çözümü $y_1=x^2$'dir. Genel çözümü
+bulunuz.
+\end{soru}
+
+\cozum
+\adim{Standart biçim} $p=-\dfrac3x$, $e^{-\int p\,dx}=x^3$.
+
+\adim{İkinci çözüm} $y_2=x^2\displaystyle\int\frac{x^3}{x^4}\,dx=x^2\ln x$.
+
+\saglama $y_2'=2x\ln x+x$, $y_2''=2\ln x+3$:
+$x^2(2\ln x+3)-3x(2x\ln x+x)+4x^2\ln x=0$.
+
+\begin{sonuc}
+$y=c_1x^2+c_2x^2\ln x$.
+\end{sonuc}
+
+\begin{soru}{2}
+$x>0$ için $(x^2+1)y''-2x\,y'+2y=0$ denkleminin bir çözümü $y_1=x$'tir. Genel çözümü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Standart biçim} $p=-\dfrac{2x}{x^2+1}$, $e^{-\int p\,dx}=x^2+1$.
+
+\adim{İkinci çözüm}
+\[
+  y_2=x\int\frac{x^2+1}{x^2}\,dx=x\Big(x-\frac1x\Big)=x^2-1 .
+\]
+
+\saglama $(x^2+1)\cdot2-2x\cdot2x+2(x^2-1)=0$.
+
+\begin{notkutusu}
+\dneq{eq:ikinci} formülü $y_1=x\neq0$ olan aralıkta kullanıldı. Bulunan iki çözüm bütün $\R$'de denklemi sağlar ve
+$W=x^2+1\neq0$ olduğundan genel çözüm $\R$'de de geçerlidir.
+\end{notkutusu}
+
+\begin{sonuc}
+$y=c_1x+c_2(x^2-1)$.
+\end{sonuc}
+
+\begin{soru}{3}
+$x<1$ için $(1-x)y''+x\,y'-y=0$ denkleminin bir çözümü $y_1=e^x$'tir. Genel çözümü
+bulunuz.
+\end{soru}
+
+\cozum
+\adim{Standart biçim} $p=\dfrac{x}{1-x}=-1+\dfrac{1}{1-x}$,
+$-\displaystyle\int p\,dx=x+\ln(1-x)$ ve $e^{-\int p\,dx}=(1-x)e^x$.
+
+\adim{İkinci çözüm}
+\[
+  y_2=e^x\int\frac{(1-x)e^x}{e^{2x}}\,dx=e^x\int(1-x)e^{-x}\,dx=e^x\cdot x\,e^{-x}=x .
+\]
+
+\saglama $y=x$: $(1-x)\cdot0+x\cdot1-x=0$.
+
+\begin{sonuc}
+$y=c_1e^x+c_2x$.
+\end{sonuc}
+
+\begin{soru}{1}
+$x>0$ için $x\,y''+y'=4x$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{$u=y'$} $x\,u'+u=4x$, yani $(xu)'=4x$.
+
+\adim{İntegral} $xu=2x^2+c_1$, $y'=2x+\dfrac{c_1}x$ ve $y=x^2+c_1\ln x+c_2$.
+
+\begin{sonuc}
+$y=x^2+c_1\ln x+c_2$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y>0$ için $y\,y''=(y')^2$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{$x$ görünmüyor} $u=y'$, $y''=u\,\tur uy$: $y\,u\,\tur uy=u^2$.
+
+\adim{Çözüm} $u=0$ ise $y$ sabittir. Değilse $\dfrac{du}u=\dfrac{dy}y$, $u=c_1y$, yani
+$y'=c_1y$ ve $y=c_2e^{c_1x}$. Sabit çözümler $c_1=0$ ile içerilir.
+
+\begin{notkutusu}
+Başka bir yol: $y^2$ ile bölünce $\Big(\dfrac{y'}{y}\Big)'=0$ olur.
+\end{notkutusu}
+
+\begin{sonuc}
+$y=c_2e^{c_1x}$ ($c_2>0$).
+\end{sonuc}
+
+\kisim{Sabit katsayılı denklemler}
+
+\begin{soru}{1}
+$y''+2y'-3y=0$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Karakteristik denklem} $r^2+2r-3=(r-1)(r+3)=0$.
+
+\adim{Çözüm} Kökler $1$ ve $-3$ farklı ve reeldir.
+
+\begin{sonuc}
+$y=c_1e^x+c_2e^{-3x}$.
+\end{sonuc}
+
+\begin{soru}{1}
+$4y''+4y'+y=0$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Karakteristik denklem} $4r^2+4r+1=(2r+1)^2=0$, $r=-\tfrac12$ iki katlı.
+
+\begin{sonuc}
+$y=(c_1+c_2x)\,e^{-x/2}$.
+\end{sonuc}
+
+\begin{soru}{1}
+$y''-4y'+13y=0$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Karakteristik denklem} $r^2-4r+13=0$, $r=\dfrac{4\pm\sqrt{16-52}}2=2\pm3i$.
+
+\begin{sonuc}
+$y=e^{2x}(c_1\cos3x+c_2\sin3x)$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y'''-6y''+12y'-8y=0$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Karakteristik denklem} $r^3-6r^2+12r-8=(r-2)^3=0$, $r=2$ üç katlı.
+
+\begin{sonuc}
+$y=(c_1+c_2x+c_3x^2)\,e^{2x}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y^{(4)}+8y''+16y=0$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Karakteristik denklem} $r^4+8r^2+16=(r^2+4)^2=0$, $r=\pm2i$ iki katlı.
+
+\begin{sonuc}
+$y=(c_1+c_2x)\cos2x+(c_3+c_4x)\sin2x$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y'''-y=0$ denklemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Karakteristik denklem} $r^3-1=(r-1)(r^2+r+1)=0$.
+
+\adim{Kökler} $r=1$ ve $r=-\tfrac12\pm\tfrac{\sqrt3}2i$.
+
+\begin{sonuc}
+$y=c_1e^x+e^{-x/2}\big(c_2\cos\tfrac{\sqrt3}2x+c_3\sin\tfrac{\sqrt3}2x\big)$.
+\end{sonuc}
+
+\begin{soru}{1}
+$y''+4y'+4y=0$, $y(0)=3$, $y'(0)=7$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Genel çözüm} $(r+2)^2=0$: $y=(c_1+c_2x)\,e^{-2x}$.
+
+\adim{Koşullar} $y(0)=c_1=3$, $y'(0)=c_2-2c_1=7$, $c_2=13$.
+
+\begin{sonuc}
+$y=(3+13x)\,e^{-2x}$.
+\end{sonuc}
+
+\begin{soru}{2}
+Genel çözümü $y=(c_1+c_2x)\,e^{-2x}+e^{-x}(c_3\cos2x+c_4\sin2x)$ olan sabit katsayılı
+denklemi bulunuz.
+\end{soru}
+
+\cozum
+\adim{Kökler} $-2$ iki katlı, $-1\pm2i$ basit.
+
+\adim{Polinom} $(r+2)^2=r^2+4r+4$ ve $(r+1)^2+4=r^2+2r+5$. Çarpım
+\[
+  r^4+6r^3+(5+8+4)r^2+(20+8)r+20=r^4+6r^3+17r^2+28r+20 .
+\]
+
+\begin{sonuc}
+$y^{(4)}+6y'''+17y''+28y'+20y=0$.
+\end{sonuc}
+
+\begin{soru}{3}
+$a,b,c>0$ ise $a\,y''+b\,y'+c\,y=0$ denkleminin her çözümünün $x\to\infty$ iken $0$'a
+gittiğini gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Reel kökler} $b^2\ge4ac$ ise $r_1+r_2=-\dfrac ba<0$ ve $r_1r_2=\dfrac ca>0$. Çarpım
+pozitif olduğundan işaretler aynı, toplam negatif olduğundan ikisi de negatiftir.
+$e^{r_ix}\to0$; çift kökte $x\,e^{rx}\to0$ da doğrudur.
+
+\adim{Karmaşık kökler} $b^2<4ac$ ise $r=-\dfrac{b}{2a}\pm i\beta$ ve
+$\abs{y}\le(\abs{c_1}+\abs{c_2})\,e^{-bx/(2a)}\to0$.
+
+\begin{notkutusu}
+Fiziksel olarak $b>0$ sürtünmedir; sürtünmeli bir sistemde hareket sonunda söner
+(Şekil~\dn{fig:sonum}).
+\end{notkutusu}
+
+\begin{sonuc}
+Bütün köklerin reel kısmı negatif olduğundan her çözüm $x\to\infty$ iken $0$'a gider.
+\end{sonuc}

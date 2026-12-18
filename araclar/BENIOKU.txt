@@ -1,0 +1,23 @@
+ADİ DİFERANSİYEL DENKLEMLER — Ders Notları (I. ve II. Dönem), etkileşimli web sürümü
+=================================================================================
+
+Bu klasör kendi başına çalışan statik bir web sitesidir. İnternetten hiçbir şey
+yüklemez (MathJax ve JSXGraph assets/ klasöründedir).
+
+Siteye koymak için
+  Klasörün TÜM içeriğini (index.html, bolum01-10.html, assets/, sekiller/ ...)
+  web sunucusunda bir klasöre olduğu gibi yükleyin. Giriş sayfası index.html.
+
+Bilgisayarda açmak için
+  index.html dosyasını tarayıcıda açın. Bazı tarayıcılar yerel dosyalarda
+  yazı tiplerini kısıtlayabilir; en doğru görünüm bir web sunucusundadır.
+
+Sayfalar
+  index.html      Kapak, önsöz, bölüm listesi
+  bolum01..10     Bölümler (I. Dönem 1-6, II. Dönem 7-10)
+  simgeler.html   Simgeler ve kısaltmalar
+  kaynakca.html   Kaynakça
+  dizin.html      Dizin
+
+Kaynaklar: LaTeX kitabı (kitap/) ve Çözümlü Alıştırmalar (uygulama/), 18 Aralık 2026
+sürümü. Yeniden üretmek için ../araclar/build.py (README.md'ye bakın).

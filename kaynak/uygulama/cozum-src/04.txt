@@ -1,0 +1,169 @@
+@G
+\item $p=y'$. Çarpanlara ayrılan denklem: her çarpan ayrı çözülür (Kısım~\ref{sec:pcozulen}).
+\item Zarf ve tekil çözüm: $\phi=\phi_c=0$ ya da $F=F_p=0$ (Teorem~\ref{teo:zarf}); sonuç denetlenir.
+\item Clairaut denklemi (Teorem~\ref{teo:clairaut}) ve Lagrange denklemi \eqref{eq:lagrange}.
+\item $y=f(x,p)$ için $x$'e, $x=g(y,p)$ için $y$'ye göre türev: \eqref{eq:yturev}, \eqref{eq:xturev}.
+@A
+\adim{Çarpanlar} $(p-2)(p-3)=0$.
+
+\adim{Çözümler} $p=2$ için $y=2x+c$, $p=3$ için $y=3x+c$.
+@S
+$(y-2x-c)(y-3x-c)=0$.
+@A
+\adim{Çarpanlar} $p^3-y^2p=p\,(p-y)(p+y)=0$.
+
+\adim{Çözümler} $p=0$: $y=c$. $p=y$: $y=c\,e^x$. $p=-y$: $y=c\,e^{-x}$.
+@S
+$(y-c)(y-c\,e^x)(y-c\,e^{-x})=0$.
+@A
+\adim{Çarpanlar} $(xp+3y)(xp-2y)=x^2p^2+xyp-6y^2$.
+
+\adim{Birinci çarpan} $x\,y'=-3y$: $\ln\abs y=-3\ln x+c_1$, $y=c\,x^{-3}$.
+
+\adim{İkinci çarpan} $x\,y'=2y$: $y=c\,x^2$.
+@S
+$(x^3y-c)(y-cx^2)=0$.
+@A
+\adim{Genel çözüm} $p\to c$: $y=cx+c^2$.
+
+\adim{Tekil çözüm} $\psi=p^2$: $x=-2p$, $y=p^2-2p^2=-p^2=-\tfrac14x^2$.
+
+\saglama $y=-\tfrac14x^2$, $p=-\tfrac x2$: $xp+p^2=-\tfrac{x^2}{2}+\tfrac{x^2}4=y$.
+@S
+Genel: $y=cx+c^2$. Tekil: $y=-\tfrac14x^2$.
+@A
+\adim{Genel çözüm} $y=cx-\ln c$, $c>0$.
+
+\adim{Tekil çözüm} $\psi=-\ln p$: $x=\dfrac1p$, $y=-\ln p+1=1+\ln x$.
+
+\saglama $y=1+\ln x$, $p=\dfrac1x$: $xp-\ln p=1+\ln x$.
+@S
+Genel: $y=cx-\ln c$. Tekil: $y=1+\ln x$ ($x>0$).
+@A
+\adim{Genel çözüm} $y=cx+\sqrt{1+c^2}$.
+
+\adim{Tekil çözüm} $\psi'=\dfrac{p}{\sqrt{1+p^2}}$ olduğundan
+\[
+  x=-\frac{p}{\sqrt{1+p^2}},\qquad
+  y=\sqrt{1+p^2}-\frac{p^2}{\sqrt{1+p^2}}=\frac{1}{\sqrt{1+p^2}} .
+\]
+
+\adim{$p$'nin yok edilmesi} $x^2+y^2=\dfrac{p^2+1}{1+p^2}=1$ ve $y>0$.
+
+\begin{uyari}
+Alt yarı çember ($y<0$) denklemi sağlamaz; denklemdeki karekök pozitiftir.
+\end{uyari}
+@S
+Genel: $y=cx+\sqrt{1+c^2}$. Tekil: $y=\sqrt{1-x^2}$, $\abs x<1$ (birim çemberin üst yarısı).
+@A
+\adim{$c$-diskriminantı} $\phi=y-cx-c^3$, $\phi_c=-x-3c^2=0$, $x=-3c^2$ ve
+$y=cx+c^3=-2c^3$.
+
+\adim{$c$'nin yok edilmesi} $x^3=-27c^6$, $y^2=4c^6$: $4x^3+27y^2=0$ ($x\le0$).
+
+\adim{Denklem} Ailede $p=c$ olduğundan denklem $y=xp+p^3$'tür (Clairaut).
+
+\saglama Eğri üzerinde $\tur yx=\dfrac{-6c^2}{-6c}=c$; eğim değdiği doğrununkiyle aynıdır.
+@S
+Zarf: $4x^3+27y^2=0$. Denklem: $y=xp+p^3$.
+@A
+\adim{Teğetin eksenleri kesmesi} $(x,y)$ noktasındaki teğet $Y-y=p(X-x)$ eksenleri
+\[
+  Y_0=y-xp,\qquad X_0=x-\frac yp=-\frac{y-xp}{p}
+\]
+noktalarında keser. Birinci bölgede üçgen oluşması
+için $p<0$ ve $Y_0>0$ olmalıdır.
+
+\adim{Alan} $\tfrac12X_0Y_0=-\dfrac{(y-xp)^2}{2p}=2$, yani $(y-xp)^2=-4p$ ve
+$y=xp+2\sqrt{-p}$. Bu bir Clairaut denklemidir.
+
+\adim{Tekil çözüm} $\psi=2\sqrt{-p}$, $\psi'=-\dfrac1{\sqrt{-p}}$:
+\[
+  x=\frac1{\sqrt{-p}},\qquad y=2\sqrt{-p}+p\cdot\frac{1}{\sqrt{-p}}=\sqrt{-p} .
+\]
+
+\adim{Sonuç} $xy=1$. Genel çözüm olan doğrular bu hiperbolün teğetleridir.
+
+\begin{notkutusu}
+Soruda eğrinin hiçbir parçasının doğru olmaması istenmeseydi, hiperbol ile bir teğeti birleştirilerek başka
+çözümler de bulunurdu: $0<x\le1$ için $y=2-x$, $x\ge1$ için $y=\tfrac1x$ (Kısım~\ref{sec:birlestirme}).
+\end{notkutusu}
+
+\saglama $y=1/x$ eğrisinin $x=a$'daki teğeti eksenleri $(2a,0)$ ve $(0,2/a)$'da keser;
+alan $\tfrac12\cdot2a\cdot\tfrac2a=2$.
+@S
+$xy=1$ ($x>0$).
+@A
+\adim{Türev} $p=-p-x\,\tur px+2p\,\tur px$, yani $2p=(2p-x)\,\tur px$.
+
+\adim{Lineer denklem} $\tur xp+\dfrac{1}{2p}\,x=1$, $\mu=\sqrt p$:
+$(\sqrt p\,x)'=\sqrt p$, $\sqrt p\,x=\tfrac23p^{3/2}+c$.
+
+\adim{$y$} $x=\tfrac23p+\dfrac{c}{\sqrt p}$ ve $y=-xp+p^2=\tfrac13p^2-c\sqrt p$.
+
+\adim{Kaybolan çözüm} $\varphi(p)=-p=p$ yalnız $p=0$'da sağlanır. Soruda $p>0$ olduğundan buradan çözüm
+gelmez. ($y=0$, koşulsuz denklemin bir çözümüdür.)
+
+\saglama $\tur xp\neq0$ iken $\dfrac{dy/dp}{dx/dp}=\dfrac{\frac23p-\frac{c}{2\sqrt p}}{\frac23-\frac c2p^{-3/2}}=p$.
+
+\adim{Geçerli dallar} $\tur xp=\tfrac23-\tfrac c2p^{-3/2}$. $c\le0$ ise bu türev hep pozitiftir ve eğrinin tümü bir
+$y(x)$ tanımlar. $c>0$ ise $p_0=\big(\tfrac{3c}4\big)^{2/3}$'te sıfır olur; $0<p<p_0$ ve $p>p_0$ aralıkları iki ayrı $y(x)$
+dalı verir.
+@S
+$x=\tfrac23p+\dfrac c{\sqrt p}$, $y=\tfrac13p^2-c\sqrt p$ ($p>0$).
+@A
+\adim{Türev} $p=p^2+2(x+1)\,p\,\tur px$. $p=0$ ise $y=0$.
+
+\adim{$p\neq0$} $1-p=2(x+1)\,\tur px$. $u=1-p$ ile $\dfrac{du}{u}=-\dfrac{dx}{2(x+1)}$,
+$1-p=\dfrac{k}{\sqrt{x+1}}$.
+
+\adim{$p$'yi yok etme} $c=-k$ ile $p=\dfrac{\sqrt{x+1}+c}{\sqrt{x+1}}$ ve
+$y=(x+1)p^2=\big(\sqrt{x+1}+c\big)^2$.
+
+\adim{Tekil çözüm} $F=(x+1)p^2-y$, $F_p=2(x+1)p=0$, $p=0$, $y=0$. $y=0$ denklemi sağlar ve
+hiçbir $c$ ile elde edilmez. $c<0$ için aile eğrisi bu doğruya $x=c^2-1$'de teğettir; iki çözüm bu noktada
+birleştirilebilir (Kısım~\ref{sec:birlestirme}).
+
+\begin{notkutusu}
+$1-p=0$ durumu $c=0$'a, yani $y=x+1$'e karşılık gelir; kaybolmamıştır.
+\end{notkutusu}
+@S
+$y=\big(\sqrt{x+1}+c\big)^2$; tekil çözüm $y=0$.
+@A
+\adim{Türev} $p=\Big(2p+\dfrac2p\Big)\tur px$, yani $dx=\Big(2+\dfrac{2}{p^2}\Big)dp$.
+
+\adim{İntegral} $x=2p-\dfrac2p+c$. $p>0$ olduğundan bölmede kaybolan çözüm yoktur.
+
+\saglama $\dfrac{dy/dp}{dx/dp}=\dfrac{2p+2/p}{2+2/p^2}=p$.
+@S
+$x=2p-\dfrac2p+c$, $y=p^2+2\ln p$ ($p>0$).
+@A
+\adim{$y$'nin bulunması} $\tur xp=2p+1$ ve $dy=p\,dx$ olduğundan $\tur yp=p\,(2p+1)=2p^2+p$. Bu yolda $p$'ye
+bölünmediği için $p=0$ değeri dışlanmaz.
+
+\adim{İntegral} $y=\tfrac23p^3+\tfrac12p^2+c$.
+
+\adim{Geçerli dallar} $p=-\tfrac12$'de $\tur xp=0$'dır; $p<-\tfrac12$ ve $p>-\tfrac12$ aralıkları iki ayrı $y(x)$ dalı
+verir.
+@S
+$x=p^2+p$, $y=\tfrac23p^3+\tfrac12p^2+c$.
+@A
+\adim{Türev} $p=2p+(2x-2p)\,\tur px$. $p\ne0$ için $\tur xp+\dfrac2p\,x=2$.
+
+\adim{Lineer denklem} $\mu=p^2$: $(p^2x)'=2p^2$, $x=\tfrac23p+\dfrac{c}{p^2}$.
+
+\adim{$y$} $y=2xp-p^2=\tfrac13p^2+\dfrac{2c}p$. $p=0$ ayrıca $y=0$ verir.
+
+\adim{$p$-diskriminantı} $F=y-2xp+p^2$, $F_p=-2x+2p=0$, $p=x$ ve $y=2x^2-x^2=x^2$.
+
+\adim{Denetim} $y=x^2$ için $p=2x$ ve $2xp-p^2=4x^2-4x^2=0\ne x^2$. Çözüm değildir.
+
+\begin{notkutusu}
+Verilen $(x,y)$ için denklem $p$'ye göre ikinci derecedendir; $y=x^2$ üzerinde eğim için elde edilen iki kök
+çakışır. $c\neq0$ iken $\tur xp=0$ olan nokta bu parabolün orijin dışındaki bir noktasıdır ve orada çözüm
+eğrisinin sivri ucu bulunur. $c=0$ ise çözüm $y=\tfrac34x^2$'dir ve sivri ucu yoktur; orijinde $y=0$'a
+teğettir. $x<0$ için $0$, $x\ge0$ için $\tfrac34x^2$ alınırsa birleştirilmiş bir çözüm elde edilir
+(Kısım~\ref{sec:birlestirme}).
+\end{notkutusu}
+@S
+$x=\tfrac23p+\dfrac c{p^2}$, $y=\tfrac13p^2+\dfrac{2c}p$ ve $y=0$. $y=x^2$ bir çözüm değildir.

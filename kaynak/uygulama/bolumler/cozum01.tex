@@ -1,0 +1,436 @@
+\chapter{Temel Kavramlar}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Basamak, derece ve lineerlik tanımları (Tanım~\dn{tan:basamak}, Tanım~\dn{tan:lineer}).
+\item Açık ve kapalı çözüm (Tanım~\dn{tan:cozum}).
+\item Varlık ve teklik teoremi (Teorem~\dn{teo:varlik}).
+\item Eğri ailesinden diferansiyel denklem elde etme yöntemi (Kısım~\dn{sec:aile}).
+\end{itemize}
+\end{kullanilan}
+
+\kisim{Sınıflandırma}
+
+\begin{soru}{1}
+Aşağıdaki denklemlerin basamağını bulunuz ve lineer olup olmadıklarını
+belirleyiniz.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item $y'+x^2y=x\,e^x$
+  \item $y'''+3(y'')^5+2y=\sin x$
+  \item $y''-2\sin y=x^2$
+  \item $x\,y''=2y'$
+  \item $y^{(5)}+3x^2y'-2xy=x\sin x$
+  \item $y\,y''=1$
+\end{enumerate}
+\end{soru}
+
+\cozum
+Önce en yüksek basamaktan türeve bakılır; sonra $y$ ve türevlerinin yalnız
+birinci kuvvetten geçip geçmediği, çarpılıp çarpılmadığı ve başka bir fonksiyonun
+içinde bulunup bulunmadığı denetlenir.
+
+\adim{(a) ve (b)} (a)'da en yüksek türev $y'$'dür; $y$ ve $y'$ birinci kuvvetten
+geçer, katsayılar $1$ ve $x^2$'dir: 1.~basamaktan lineer. (b)'de en yüksek türev
+$y'''$'dür, ancak $(y'')^5$ terimi lineerliği bozar.
+
+\adim{(c) ve (d)} (c)'de $y$, sinüs fonksiyonunun içindedir: lineer değil. (d)
+$x\,y''-2y'=0$ biçiminde yazılır; 2.~basamaktan lineer ve homojendir.
+
+\adim{(e) ve (f)} (e)'de $y^{(5)}$, $y'$ ve $y$ birinci kuvvetten geçer;
+katsayılar yalnız $x$'e bağlıdır: 5.~basamaktan lineer. (f)'de $y$ ile $y''$
+çarpılmıştır: lineer değil.
+
+\begin{sonuc}
+(a) 1, lineer; (b) 3, lineer değil; (c) 2, lineer değil; (d) 2, lineer homojen;
+(e) 5, lineer; (f) 2, lineer değil.
+\end{sonuc}
+
+\begin{soru}{2}
+Aşağıdaki denklemlerin basamağını ve varsa derecesini bulunuz.
+\[
+  \text{(a) }y''=\big(1+(y')^2\big)^{3/2},\qquad
+  \text{(b) }\sqrt{y'''}+x\,y'=0,\qquad
+  \text{(c) }y''+e^{y''}=x
+\]
+\end{soru}
+
+\cozum
+\adim{(a)} En yüksek türev $y''$'dür. Kesirli kuvvetten kurtulmak için iki yanın
+karesini alırız: $(y'')^2=\big(1+(y')^2\big)^3$. (Verilen denklemde ayrıca $y''>0$'dır.) $y''$'nün kuvveti $2$'dir.
+
+\adim{(b)} $\sqrt{y'''}=-x\,y'$ eşitliğinin karesi $y'''=x^2(y')^2$ verir; verilen denklem
+$-x\,y'\ge0$ koşulunu da gerektirir. En yüksek türev $y'''$ ve kuvveti $1$'dir.
+
+\adim{(c)} En yüksek türev $y''$'dür; ama $e^{y''}$ terimi yüzünden denklem
+$y''$'ye göre polinom biçiminde yazılamaz.
+
+\begin{uyari}
+(a)'da $(y')^2$'nin üçüncü kuvveti derece değildir. Derece yalnız \emph{en yüksek
+basamaktan} türevin kuvvetidir.
+\end{uyari}
+
+\begin{sonuc}
+(a) basamak 2, derece 2; (b) basamak 3, derece 1; (c) basamak 2, derece tanımlı
+değil.
+\end{sonuc}
+
+\kisim{Çözüm kavramı}
+
+\begin{soru}{1}
+$f(x)=x+3e^{-x}$ fonksiyonunun $y'+y=x+1$ denkleminin bir çözümü olduğunu
+gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Türev} $f'(x)=1-3e^{-x}$.
+
+\adim{Yerine yazma}
+\[
+  f'(x)+f(x)=(1-3e^{-x})+(x+3e^{-x})=x+1 .
+\]
+Eşitlik her $x\in\R$ için sağlanır.
+
+\begin{sonuc}
+$f'+f=x+1$ olduğundan $f(x)=x+3e^{-x}$, $\R$ üzerinde bir (özel) çözümdür.
+\end{sonuc}
+
+\begin{soru}{1}
+$y=x^m$ hangi $m$ değerleri için $x>0$'da $x^2y''-4x\,y'+6y=0$ denkleminin
+çözümüdür?
+\end{soru}
+
+\cozum
+\adim{Türevler} $y'=mx^{m-1}$, $y''=m(m-1)x^{m-2}$.
+
+\adim{Yerine yazma}
+\[
+  x^m\big[m(m-1)-4m+6\big]=x^m\,(m^2-5m+6)=0 .
+\]
+
+\adim{$m$'nin bulunması} $x>0$ için $x^m\ne0$ olduğundan
+$m^2-5m+6=(m-2)(m-3)=0$ olmalıdır.
+
+\saglama $y=x^2$ için $x^2\cdot2-4x\cdot2x+6x^2=0$; $y=x^3$ için
+$x^2\cdot6x-4x\cdot3x^2+6x^3=0$.
+
+\begin{sonuc}
+$m=2$ ve $m=3$; yani $x^2$ ve $x^3$ birer çözümdür.
+\end{sonuc}
+
+\begin{soru}{2}
+$y=e^{rx}$ hangi $r$ değerleri için $y'''-3y''-4y'+12y=0$ denkleminin
+çözümüdür?
+\end{soru}
+
+\cozum
+\adim{Yerine yazma} $y'=re^{rx}$, $y''=r^2e^{rx}$, $y'''=r^3e^{rx}$ olduğundan
+\[
+  e^{rx}\,(r^3-3r^2-4r+12)=0 .
+\]
+
+\adim{Çarpanlara ayırma} $e^{rx}\neq0$'dır. Gruplayarak
+\[
+  r^3-3r^2-4r+12=r^2(r-3)-4(r-3)=(r-3)(r-2)(r+2)
+\]
+bulunur.
+
+\begin{notkutusu}
+Bu yöntem Bölüm~\dn{bol:lineerhomojen}'te sabit katsayılı denklemlerin genel
+çözüm yöntemine dönüşecek; buradaki polinoma \emph{karakteristik polinom}
+denecektir.
+\end{notkutusu}
+
+\begin{sonuc}
+$r=2$, $r=-2$ ve $r=3$.
+\end{sonuc}
+
+\begin{soru}{2}
+$x^3+3xy^2=1$ bağıntısının $(0,1)$ aralığında $2xy\,y'+x^2+y^2=0$ denkleminin
+kapalı çözümü olduğunu gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Bağıntı fonksiyon tanımlıyor mu?} $x\in(0,1)$ için $1-x^3>0$ ve $3x>0$
+olduğundan
+\[
+  y^2=\frac{1-x^3}{3x}>0,\qquad y=\pm\sqrt{\frac{1-x^3}{3x}}
+\]
+iki reel, türevlenebilir fonksiyon verir.
+
+\adim{Kapalı türev} $x^3+3xy^2=1$ eşitliğinin türevi
+\[
+  3x^2+3y^2+6xy\,y'=0
+\]
+olur. $3$'e bölersek $2xy\,y'+x^2+y^2=0$ elde edilir. Bu, verilen denklemdir.
+
+\begin{sonuc}
+Bağıntı $(0,1)$'de türevlenebilir fonksiyonlar tanımlar ve türevi verilen denklemi
+verir; dolayısıyla kapalı bir çözümdür.
+\end{sonuc}
+
+\begin{soru}{2}
+$y'=x+y$ denkleminin eş eğim eğrilerini bulunuz. Hangi eş eğim eğrisi aynı
+zamanda bir çözümdür?
+\end{soru}
+
+\cozum
+\adim{Eş eğim eğrileri} $x+y=m$ eşitliğinden $y=-x+m$ doğruları bulunur. Bu doğru
+üzerinde çözümlerin eğimi $m$'dir.
+
+\adim{Çözüm olan doğru} Doğrunun kendi eğimi $-1$'dir. Çözüm olması için bu eğim,
+üzerindeki doğrultuların eğimi $m$'ye eşit olmalıdır: $m=-1$, yani $y=-x-1$.
+
+\saglama $y=-x-1$ için $y'=-1$ ve $x+y=-1$'dir.
+
+\begin{sonuc}
+Eş eğim eğrileri $y=-x+m$ doğrularıdır; $y=-x-1$ aynı zamanda bir çözümdür.
+\end{sonuc}
+
+\kisim{Başlangıç ve sınır değer problemleri}
+
+\begin{soru}{1}
+$y''+y'-6y=0$ denkleminin genel çözümü $y=c_1e^{2x}+c_2e^{-3x}$'tir. $y(0)=6$,
+$y'(0)=2$ koşullarını sağlayan çözümü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Koşullar} $y'=2c_1e^{2x}-3c_2e^{-3x}$ olduğundan
+\[
+  y(0)=c_1+c_2=6,\qquad y'(0)=2c_1-3c_2=2 .
+\]
+
+\adim{Sistemin çözümü} Birinciden $c_2=6-c_1$. İkincide $2c_1-18+3c_1=2$, yani
+$c_1=4$ ve $c_2=2$.
+
+\saglama $y(0)=4+2=6$, $y'(0)=8-6=2$.
+
+\begin{sonuc}
+$y=4e^{2x}+2e^{-3x}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''+4y=0$ denkleminin genel çözümü $y=c_1\cos2x+c_2\sin2x$'tir. $y(0)=1$
+koşuluna ek olarak (a) $y(\tfrac\pi4)=3$, (b) $y(\pi)=2$, (c) $y(\pi)=1$
+verilirse çözümleri bulunuz.
+\end{soru}
+
+\cozum
+\adim{Ortak koşul} $y(0)=c_1=1$ olduğundan $y=\cos2x+c_2\sin2x$.
+
+\adim{(a)} $y(\tfrac\pi4)=\cos\tfrac\pi2+c_2\sin\tfrac\pi2=c_2=3$: tek çözüm.
+
+\adim{(b)} $y(\pi)=\cos2\pi+c_2\sin2\pi=1$ olur; $c_2$ ne olursa olsun $2$ elde
+edilemez: çözüm yoktur.
+
+\adim{(c)} $y(\pi)=1$ her $c_2$ için sağlanır: sonsuz çoklukta çözüm vardır.
+
+\begin{sonuc}
+(a) $y=\cos2x+3\sin2x$; (b) çözüm yok; (c) $y=\cos2x+c_2\sin2x$, $c_2$ keyfi.
+\end{sonuc}
+
+\kisim{Varlık ve teklik}
+
+\begin{soru}{2}
+$y'=\sqrt{y-x}$ denklemi için Teorem~\dn{teo:varlik} hangi $(x_0,y_0)$
+noktalarında tek çözüm garanti eder? $(1,2)$ ve $(1,1)$ noktalarını
+inceleyiniz.
+\end{soru}
+
+\cozum
+\adim{$f$'nin tanım kümesi} $f(x,y)=\sqrt{y-x}$, $y\ge x$ için tanımlı ve süreklidir.
+
+\adim{Kısmi türev} $\pd fy=\dfrac{1}{2\sqrt{y-x}}$ yalnızca $y>x$ için tanımlı ve
+süreklidir.
+
+\adim{Sonuç} Teorem, $R=\{(x,y):y>x\}$ açık bölgesinin her noktasında uygulanır.
+$(1,2)$ için $2>1$ olduğundan bu noktadan bir ve yalnız bir çözüm geçer.
+$(1,1)$ noktası ise bölgenin sınırındadır; teorem orada bir şey söylemez.
+
+\begin{uyari}
+Yalnız bu teoremden hareketle $(1,1)$ için ``çözüm yoktur'' ya da ``çözüm tek değildir'' sonucu
+çıkarılamaz. Doğrudan inceleme, $1$'i içeren bir açık aralıkta çözüm bulunmadığını gösterir: $u=y-x$ alınırsa
+$u\ge0$ ve $u(1)=0$ olduğundan $u$'nun $1$'de yerel minimumu vardır, yani $u'(1)=0$ olmalıdır. Oysa denklem
+$u'(1)=\sqrt{u(1)}-1=-1$ verir.
+\end{uyari}
+
+\begin{sonuc}
+$y_0>x_0$ olan bütün noktalarda. $(1,2)$'de tek çözüm garantidir; $(1,1)$'de
+teorem uygulanamaz.
+\end{sonuc}
+
+\begin{soru}{2}
+$y'=y^{1/3}$, $y(0)=0$ probleminin $x\ge0$'da en az üç çözümünü bulunuz. Bu
+durum Teorem~\dn{teo:varlik} ile çelişir mi?
+\end{soru}
+
+\cozum
+\adim{Sıfır çözüm} $y\equiv0$ için iki yan da $0$'dır.
+
+\adim{Sıfır olmayan çözümler} $y=k\,x^{3/2}$ biçiminde arayalım ($x\ge0$):
+\[
+  \tfrac32kx^{1/2}=k^{1/3}x^{1/2}\ \Longrightarrow\ k^{2/3}=\tfrac23
+  \ \Longrightarrow\ k=\pm\big(\tfrac23\big)^{3/2} .
+\]
+Böylece $y=\pm\big(\tfrac{2x}{3}\big)^{3/2}$ bulunur ve $y(0)=0$'dır.
+
+\adim{Teoremle ilişki} $f=y^{1/3}$ süreklidir, ama $\pd fy=\tfrac13y^{-2/3}$
+$y=0$'da tanımsızdır. $(0,0)$'ı içeren hiçbir açık bölgede teoremin varsayımları
+sağlanmaz; çelişki yoktur.
+
+\begin{sonuc}
+$y=0$ ve $y=\pm\big(\tfrac{2x}{3}\big)^{3/2}$ ($x\ge0$). Teoremin varsayımı
+$(0,0)$'da sağlanmadığından çelişki yoktur.
+\end{sonuc}
+
+\begin{soru}{2}
+$x\,y'=2y$ denkleminin çözümleri arasında $y=cx^2$ ailesi vardır. $y(0)=b$
+koşulu verilirse $b=0$ ve $b\ne0$ için çözümlerin sayısını tartışınız.
+\end{soru}
+
+\cozum
+\adim{$b\neq0$} Bir çözüm $x=0$'ı içeren bir aralıkta türevlenebilir olmalıdır.
+Denklemde $x=0$ yazılırsa $0=2y(0)$, yani $y(0)=0$ çıkar. Demek ki $b\neq0$ ise
+çözüm yoktur.
+
+\adim{$b=0$} $y=cx^2$ için $x\,y'=2cx^2=2y$ ve $y(0)=0$ olur. Her $c$ ayrı bir
+çözüm verdiğinden sonsuz çoklukta çözüm vardır. $x<0$ ve $x\ge0$ için farklı $c$ değerleri alınırsa,
+iki parça $x=0$'da aynı değere ve aynı eğime ($0$) sahip olduğundan yine bir çözüm bulunur.
+
+\adim{Yorum} Denklem $y'=2y/x$ biçiminde yazılırsa $f(x,y)=2y/x$, $x=0$
+doğrusunda tanımsızdır; Teorem~\dn{teo:varlik} orada uygulanamaz.
+
+\begin{sonuc}
+$b=0$ için sonsuz çoklukta çözüm vardır; $b\ne0$ için çözüm yoktur.
+\end{sonuc}
+
+\begin{soru}{3}
+$y=x\abs x$ fonksiyonunun bütün $\R$ üzerinde $y'=2\sqrt{\abs y}$ denkleminin
+bir çözümü olduğunu gösteriniz. $y(0)=0$ koşulunu sağlayan başka bir çözüm
+bulunuz.
+\end{soru}
+
+\cozum
+\adim{Türev} $x>0$ için $y=x^2$, $y'=2x$; $x<0$ için $y=-x^2$, $y'=-2x$. $x=0$'da
+\[
+  y'(0)=\lim_{h\to0}\frac{h\abs h}{h}=\lim_{h\to0}\abs h=0 .
+\]
+Üçü birlikte $y'=2\abs x$ biçiminde yazılır.
+
+\adim{Denklem} $\abs y=x^2$ olduğundan $2\sqrt{\abs y}=2\abs x=y'$.
+
+\adim{Başka çözüm} $y\equiv0$ da denklemi ve $y(0)=0$ koşulunu sağlar.
+$2\sqrt{\abs y}$'nin $y$'ye göre türevi $y=0$'da bulunmadığından teklik
+garantisi zaten yoktur.
+
+\begin{sonuc}
+$y'=2\abs x=2\sqrt{\abs y}$; $y=x\abs x$ bir çözümdür. Aynı koşulu $y\equiv0$ da
+sağlar.
+\end{sonuc}
+
+\kisim{Eğri aileleri}
+
+\begin{soru}{1}
+$y=x+c\,e^{-2x}$ ailesinin diferansiyel denklemini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Türev} Tek sabit olduğundan bir türev yeter: $y'=1-2c\,e^{-2x}$.
+
+\adim{$c$'yi yok etme} Aileden $c\,e^{-2x}=y-x$. Yerine yazılırsa
+$y'=1-2(y-x)$.
+
+\saglama $y=x+ce^{-2x}$ için $y'+2y=1-2ce^{-2x}+2x+2ce^{-2x}=2x+1$.
+
+\begin{sonuc}
+$y'+2y=2x+1$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y=c_1e^x+c_2e^{-2x}$ ailesinin diferansiyel denklemini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Türevler}
+\[
+  y'=c_1e^x-2c_2e^{-2x},\qquad y''=c_1e^x+4c_2e^{-2x} .
+\]
+
+\adim{Sabitleri yok etme} $y'-y=-3c_2e^{-2x}$ ve $y''-y'=6c_2e^{-2x}$ olur.
+Buradan $y''-y'=-2(y'-y)$, yani $y''+y'-2y=0$.
+
+\saglama $r^2+r-2=(r-1)(r+2)$ polinomunun kökleri ailedeki $1$ ve $-2$ üsleridir.
+
+\begin{sonuc}
+$y''+y'-2y=0$.
+\end{sonuc}
+
+\begin{soru}{2}
+Merkezi $x$ ekseni üzerinde olan ve orijinden geçen çemberlerin diferansiyel
+denklemini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Ailenin denklemi} Merkez $(c,0)$, yarıçap $\abs c$:
+$(x-c)^2+y^2=c^2$, yani $x^2+y^2=2cx$.
+
+\adim{Türev} $2x+2y\,y'=2c$.
+
+\adim{$c$'yi yok etme} $2c$ değeri aile denkleminde yerine konur:
+\[
+  x^2+y^2=x\,(2x+2y\,y')=2x^2+2xy\,y'\ \Longrightarrow\ 2xy\,y'=y^2-x^2 .
+\]
+
+\begin{sonuc}
+$2xy\,y'=y^2-x^2$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y=\dfrac{2}{1-c\,e^x}$ ailesinin diferansiyel denklemini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Sabitli ifadeyi çekme} $1-ce^x=2/y$, yani $ce^x=1-\dfrac2y$.
+
+\adim{Türev} Bu eşitliğin türevini alırsak $ce^x=\dfrac{2}{y^2}\,y'$.
+
+\adim{Eşitleme}
+\[
+  \frac{2}{y^2}\,y'=1-\frac2y\ \Longrightarrow\ y'=\frac{y^2}{2}-y=\tfrac12\,y(y-2) .
+\]
+
+\begin{notkutusu}
+$y\equiv0$ ve $y\equiv2$ de bu denklemi sağlar. $y\equiv2$ ailede $c=0$ ile elde
+edilir; $y\equiv0$ ise hiçbir $c$ için elde edilemez.
+\end{notkutusu}
+
+\begin{sonuc}
+$y'=\tfrac12\,y(y-2)$.
+\end{sonuc}
+
+\begin{soru}{3}
+Düzlemdeki yarıçapı $1$ olan bütün çemberlerin diferansiyel denklemini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Ailenin denklemi} $(x-a)^2+(y-b)^2=1$; iki sabit olduğundan iki türev alınır.
+
+\adim{Türevler}
+\[
+  (x-a)+(y-b)\,y'=0,\qquad 1+(y')^2+(y-b)\,y''=0 .
+\]
+
+\adim{Sabitleri yok etme} İkinciden $y-b=-\dfrac{1+(y')^2}{y''}$, birinciden
+$x-a=-(y-b)\,y'$. Aile denkleminde yerine yazarsak
+\[
+  (y-b)^2\big(1+(y')^2\big)=1\ \Longrightarrow\
+  \frac{\big(1+(y')^2\big)^3}{(y'')^2}=1 .
+\]
+
+\begin{notkutusu}
+$\dfrac{\abs{y''}}{(1+(y')^2)^{3/2}}$ eğriliktir. Denklem, eğriliğin her noktada
+$1$ olduğunu söyler; bu da yarıçapı $1$ olan çemberlerin belirleyici özelliğidir.
+\end{notkutusu}
+
+\begin{sonuc}
+$(y'')^2=\big(1+(y')^2\big)^3$.
+\end{sonuc}

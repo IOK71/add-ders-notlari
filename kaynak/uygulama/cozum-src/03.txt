@@ -1,0 +1,124 @@
+@G
+\item Dik yörüngeler: $y'=f$ yerine $y'=-1/f$ (Kısım~\ref{sec:dik}). Önce $c$ yok edilir.
+\item Eğik yörüngeler: $y'=\dfrac{f+\tan\alpha}{1-f\tan\alpha}$ (Teorem~\ref{teo:egik}).
+\item Kutupsal koordinatlar: $\dfrac1r\tur r\theta=h$ yerine $-\dfrac1h$ (Teorem~\ref{teo:kutupsal}).
+@A
+\adim{Ailenin denklemi} $y'=3cx^2$ ve $c=y/x^3$: $y'=\dfrac{3y}{x}$.
+
+\adim{Dik yörüngeler} $y'=-\dfrac{x}{3y}$, yani $3y\,dy+x\,dx=0$.
+
+\adim{İntegral} $\tfrac32y^2+\tfrac12x^2=c_1$.
+@S
+$x^2+3y^2=k$ (elipsler).
+@A
+\adim{Ailenin denklemi} $y'=-c\,e^{-x}=-y$.
+
+\adim{Dik yörüngeler} $y'=\dfrac1y$, $y\,dy=dx$, $\tfrac12y^2=x+c_1$.
+@S
+$y^2=2x+k$ (paraboller).
+@A
+\adim{Ailenin denklemi} $y+x\,y'=0$, $y'=-\dfrac yx$.
+
+\adim{Dik yörüngeler} $y'=\dfrac xy$, $y\,dy=x\,dx$, $y^2-x^2=k$.
+@S
+$y^2-x^2=k$ (hiperboller; $k=0$ için $y=\pm x$).
+@A
+\adim{Ailenin denklemi} $2cx+2y\,y'=0$ ve $c=\dfrac{1-y^2}{x^2}$:
+$y'=-\dfrac{1-y^2}{xy}$.
+
+\adim{Dik yörüngeler} $y'=\dfrac{xy}{1-y^2}$, yani $\Big(\dfrac1y-y\Big)dy=x\,dx$.
+
+\adim{İntegral} $\ln\abs y-\tfrac12y^2=\tfrac12x^2+c_1$; $-2$ ile çarpılır. Ayırmada
+kaybolan $y=0$ doğrusu da bir dik yörüngedir.
+@S
+$x^2+y^2-2\ln\abs y=k$ (ve $y=0$).
+@A
+\adim{Ailenin denklemi} $y'=1-c\,e^{-x}$ ve $c\,e^{-x}=y-x+1$: $y'=x-y$.
+
+\adim{Dik yörüngeler} $y'=\dfrac{1}{y-x}$. $x$'i $y$'nin fonksiyonu sayalım:
+$\tur xy+x=y$.
+
+\adim{Lineer denklem} $\mu=e^y$: $(e^yx)'=y\,e^y$, $e^yx=(y-1)e^y+k$.
+@S
+$x=y-1+k\,e^{-y}$. (Verilen ailede $x$ ile $y$ yer değiştirmiştir.)
+@A
+\adim{Ailenin denklemi} $2yy'=4c$, $c=\tfrac12yy'$. Yerine yazılırsa
+\[
+  y^2=2yy'\big(x+\tfrac12yy'\big)\ \Longrightarrow\ y\,(y')^2+2x\,y'-y=0\qquad(y\ne0) .
+\]
+
+\adim{Dik yörüngeler} $y'$ yerine $-1/y'$ yazalım:
+$\dfrac{y}{(y')^2}-\dfrac{2x}{y'}-y=0$. $-(y')^2$ ile çarparsak
+\[
+  y\,(y')^2+2x\,y'-y=0 .
+\]
+
+\adim{Sonuç} Aynı denklem çıktığından dik yörünge ailesi ailenin kendisidir.
+
+\begin{notkutusu}
+$(x,y)$'den, $y\ne0$ ise, aileden iki parabol geçer ($y'$ için ikinci dereceden
+denklem). Köklerin çarpımı $-1$ olduğundan bu iki parabol dik kesişir; biri $c>0$,
+öteki $c<0$'a karşılık gelir.
+\end{notkutusu}
+@S
+Ailenin denklemi $y(y')^2+2xy'-y=0$, $y'\to-1/y'$ altında değişmez; aile kendine diktir.
+@A
+\adim{Denklem} $f=y$, $\tan\alpha=1$: $y'=\dfrac{y+1}{1-y}$.
+
+\adim{Ayırma} $y\neq-1$ için $dx=\dfrac{1-y}{1+y}\,dy=\Big(\dfrac{2}{1+y}-1\Big)dy$.
+
+\adim{İntegral} $x=2\ln\abs{1+y}-y+k$.
+
+\adim{Kaybolan çözüm} $y=-1$ için $y'=0$ ve sağ taraf $0$'dır; $y=-1$ de çözümdür.
+@S
+$x=2\ln\abs{1+y}-y+k$ ve $y=-1$.
+@A
+\adim{Geometri} Orijinden geçen doğrular kutupsal yarıçap doğrularıdır. Aranan eğrinin
+teğeti ile yarıçap vektörü arasındaki açı $\psi=\alpha$ olmalıdır.
+
+\adim{Denklem} \eqref{eq:psi}'den $\dfrac{r}{r'}=m$, yani $\dfrac{dr}{r}=\dfrac{d\theta}{m}$.
+
+\adim{Çözüm} $\ln r=\dfrac\theta m+c_1$.
+
+\saglama $m=1$ için $r=k\,e^\theta$; Örnek~\ref{orn:egik1} ile aynı.
+@S
+$r=k\,e^{\theta/m}$.
+@A
+\adim{Ailenin denklemi} $1+y'=2cx$ ve $c=\dfrac{x+y}{x^2}$: $y'=\dfrac{x+2y}{x}=f$.
+
+\adim{Eğik yörüngeler}
+\[
+  y'=\frac{f+2}{1-2f}=\frac{3x+2y}{-x-4y}=-\frac{3x+2y}{x+4y} .
+\]
+
+\adim{$y=vx$}
+\[
+  x\,v'=-\frac{3+2v}{1+4v}-v=-\frac{4v^2+3v+3}{1+4v} .
+\]
+
+\adim{Ayırma} $1+4v=\tfrac12(8v+3)-\tfrac12$ yazılırsa
+\[
+  \frac12\int\frac{8v+3}{4v^2+3v+3}\,dv-\frac12\int\frac{dv}{4v^2+3v+3}=-\ln\abs x+c_1 .
+\]
+$4v^2+3v+3=\dfrac{(8v+3)^2+39}{16}$ olduğundan ikinci integral
+$\dfrac{2}{\sqrt{39}}\arctan\dfrac{8v+3}{\sqrt{39}}$'dur.
+
+\adim{Geri dönüş} $2$ ile çarpıp $\ln x^2+\ln(4v^2+3v+3)=\ln(4y^2+3xy+3x^2)$ kullanılır.
+@S
+$\ln(3x^2+3xy+4y^2)-\dfrac{2}{\sqrt{39}}\arctan\dfrac{3x+8y}{\sqrt{39}\,x}=k$.
+@A
+\adim{Ailenin denklemi} $\dfrac1r\tur r\theta=\dfrac{c\cos\theta}{c\sin\theta}=\cot\theta$.
+
+\adim{Dik yörüngeler} $\dfrac1r\tur r\theta=-\tan\theta$, $\ln r=\ln\abs{\cos\theta}+c_1$.
+
+\adim{Karşılaştırma} $r=c\sin\theta$, $r$ ile çarpılırsa $x^2+y^2=cy$; $r=k\cos\theta$ ise
+$x^2+y^2=kx$ olur.
+@S
+$r=k\cos\theta$. Bunlar Örnek~\ref{orn:dik3}'te bulunan çemberlerdir.
+@A
+\adim{Ailenin denklemi} $2r\,r'=2c\cos2\theta$ ve $c=\dfrac{r^2}{\sin2\theta}$:
+$\dfrac{r'}{r}=\cot2\theta$.
+
+\adim{Dik yörüngeler} $\dfrac{r'}r=-\tan2\theta$ ve $\ln r=\tfrac12\ln\abs{\cos2\theta}+c_1$.
+@S
+$r^2=k\cos2\theta$. Bunlar, verilen lemniskatların $45^\circ$ döndürülmüşleridir.

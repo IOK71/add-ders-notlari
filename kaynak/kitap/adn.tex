@@ -1,0 +1,54 @@
+% =====================================================================
+%  ADİ DİFERANSİYEL DENKLEMLER — Ders Notları (I. ve II. Dönem)
+%  Ana dosya. Derlemek için:   latexmk adn.tex
+%  Bölümler bolumler/ klasöründe; yeni bölüm eklemek için aşağıdaki
+%  \include satırının başındaki % işaretini kaldırmak yeterlidir.
+% =====================================================================
+\documentclass[12pt,twoside,openright]{book}
+\usepackage{adn-stil}
+
+% --- Kitap bilgileri (kapakta ve iç kapakta kullanılır) ---------------
+\newcommand{\kitapbasligi}{Adi Diferansiyel Denklemler}
+\newcommand{\kitapaltbasligi}{Ders Notları \textbullet\ I. ve II. Dönem}
+\newcommand{\kitapyazari}{Prof.\ Dr.\ İ.\ Onur Kıymaz}
+\newcommand{\kitapkurumu}{Kırşehir Ahi Evran Üniversitesi}
+\newcommand{\kitapbirimi}{Fen Edebiyat Fakültesi, Matematik Bölümü}
+\newcommand{\kitapyili}{2026}
+
+% Yalnızca belirli bölümleri derlemek için (hızlı taslak):
+% \includeonly{bolumler/bolum01}
+
+\begin{document}
+
+% ------------------------------- ÖN KISIM ------------------------------
+\frontmatter
+\include{onkisim/kapak}
+\include{onkisim/onsoz}
+\tableofcontents
+\listoffigures
+\listoftables
+\include{onkisim/simgeler}
+
+% ------------------------------- ANA METİN -----------------------------
+\mainmatter
+\include{bolumler/donem1}
+\include{bolumler/bolum01}
+\include{bolumler/bolum02}
+\include{bolumler/bolum03}
+\include{bolumler/bolum04}
+\include{bolumler/bolum05}
+\include{bolumler/bolum06}
+\include{bolumler/donem2}
+\include{bolumler/bolum07}
+\include{bolumler/bolum08}
+\include{bolumler/bolum09}
+\include{bolumler/bolum10}
+
+
+% ------------------------------- ARKA KISIM ----------------------------
+\backmatter
+\include{arkakisim/cevaplar}
+\include{arkakisim/kaynakca}
+\printindex
+
+\end{document}

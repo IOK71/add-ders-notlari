@@ -1,0 +1,166 @@
+@G
+\item $y''+\lambda y=0$ için $\lambda<0$, $\lambda=0$, $\lambda>0$ durumları ayrı ayrı incelenir (Örnek~\ref{orn:sl1}).
+\item Sturm--Liouville biçimi: $p=\exp\displaystyle\int\frac{a_1}{a_0}\,dx$; ağırlık $r$ (Kısım~\ref{sec:sturm}).
+\item Diklik \eqref{eq:diklik} ve açılım katsayıları \eqref{eq:katsayi}.
+\item Fourier serisi \eqref{eq:fourier}, sinüs ve kosinüs serileri \eqref{eq:sinusseri}, \eqref{eq:kosinusseri}.
+@A
+\adim{$\lambda=-\mu^2<0$} $y=c_2\sinh\mu x$ ($y(0)=0$); $y'(\pi)=c_2\mu\cosh\mu\pi=0$ ise $c_2=0$.
+
+\adim{$\lambda=0$} $y=c_2x$, $y'(\pi)=c_2=0$.
+
+\adim{$\lambda=\mu^2>0$} $y=c_2\sin\mu x$, $c_2\mu\cos\mu\pi=0$: $\mu\pi=\dfrac{(2n-1)\pi}2$.
+@S
+$\lambda_n=\Big(\dfrac{2n-1}2\Big)^2$, $y_n=\sin\dfrac{(2n-1)x}2$, $n=1,2,\dots$
+@A
+\adim{$\lambda=-\mu^2<0$} $y'(0)=0$: $y=c_1\cosh\mu x$; $y'(L)=c_1\mu\sinh\mu L=0$ ise $c_1=0$.
+
+\adim{$\lambda=0$} $y=c_1+c_2x$; iki koşul da $c_2=0$ verir. $y=c_1$ kalır: $\lambda_0=0$ özdeğerdir.
+
+\adim{$\lambda=\mu^2>0$} $y=c_1\cos\mu x$, $\sin\mu L=0$: $\mu=\dfrac{n\pi}L$.
+@S
+$\lambda_n=\Big(\dfrac{n\pi}L\Big)^2$, $y_n=\cos\dfrac{n\pi x}L$, $n=0,1,2,\dots$
+@A
+\adim{$\lambda=-\mu^2<0$} $y=c_1\cosh\mu x+c_2\sinh\mu x$. $y(\pi)-y(-\pi)=2c_2\sinh\mu\pi=0$ ve
+$y'(\pi)-y'(-\pi)=2c_1\mu\sinh\mu\pi=0$: $c_1=c_2=0$.
+
+\adim{$\lambda=0$} $y=c_1+c_2x$: $2\pi c_2=0$. $y=1$.
+
+\adim{$\lambda=\mu^2>0$} $y(\pi)-y(-\pi)=2c_2\sin\mu\pi=0$ ve $y'(\pi)-y'(-\pi)=-2c_1\mu\sin\mu\pi=0$ bulunur. $\mu=n$ ise ikisi de
+kendiliğinden sağlanır; $c_1,c_2$ serbesttir.
+@S
+$\lambda_0=0$, $y=1$; $\lambda_n=n^2$ ($n\ge1$) için iki bağımsız özfonksiyon: $\cos nx$, $\sin nx$.
+@A
+\adim{Cauchy--Euler} $t=\ln x$ ile $\turk yt2+\lambda y=0$, $y=0$ ($t=0$ ve $t=1$).
+
+\adim{Özdeğerler} Örnek~\ref{orn:sl1}'de $L=1$: $\lambda_n=n^2\pi^2$, $y_n=\sin n\pi t$.
+
+\adim{Ağırlık} $p=\exp\displaystyle\int\frac{dx}x=x$; denklem $p/a_0=1/x$ ile çarpılır:
+$(xy')'+\dfrac\lambda xy=0$. $r=\dfrac1x$ ve
+\[
+  \int_1^e\frac1x\sin(m\pi\ln x)\sin(n\pi\ln x)\,dx=0,\qquad m\neq n .
+\]
+@S
+$\lambda_n=n^2\pi^2$, $y_n=\sin(n\pi\ln x)$, $n\ge1$; ağırlık $r=\dfrac1x$.
+@A
+\adim{Kökler} $r^2+2r+\lambda=0$, $r=-1\pm\sqrt{1-\lambda}$.
+
+\adim{$\lambda<1$} $y=e^{-x}(c_1\cosh\mu x+c_2\sinh\mu x)$, $\mu=\sqrt{1-\lambda}$; koşullar $c_1=c_2=0$ verir.
+
+\adim{$\lambda=1$} $y=e^{-x}(c_1+c_2x)$; yine yalnız sıfır çözüm.
+
+\adim{$\lambda>1$} $\mu=\sqrt{\lambda-1}$: $y=c_2e^{-x}\sin\mu x$, $\sin\mu\pi=0$, $\mu=n$.
+
+\adim{Biçim} $p=e^{2x}$: $(e^{2x}y')'+\lambda e^{2x}y=0$; ağırlık $e^{2x}$.
+@S
+$\lambda_n=1+n^2$, $y_n=e^{-x}\sin nx$, $n\ge1$.
+@A
+\adim{(a)} $p=\exp\displaystyle\int(-2x)\,dx=e^{-x^2}$, $a_0=1$: $(e^{-x^2}y')'+\lambda e^{-x^2}y=0$.
+
+\adim{(b)} $\displaystyle\int\frac{-2x}{1-x^2}\,dx=\ln(1-x^2)$, $p=1-x^2$, $p/a_0=1$: denklem zaten bu
+biçimdedir.
+
+\adim{(c)} $\displaystyle\int\frac{1-x}x\,dx=\ln x-x$, $p=xe^{-x}$, $p/a_0=e^{-x}$.
+
+\begin{notkutusu}
+Bunlar sırasıyla Hermite, Legendre ve Laguerre denklemleridir.
+\end{notkutusu}
+@S
+(a) $(e^{-x^2}y')'+\lambda e^{-x^2}y=0$; (b) $\big((1-x^2)y'\big)'+\lambda y=0$;
+(c) $(xe^{-x}y')'+\lambda e^{-x}y=0$.
+@A
+\adim{$m\neq n$} Çarpım formülüyle
+\[
+  \frac12\int_0^L\Big[\cos\frac{(m-n)\pi x}L-\cos\frac{(m+n)\pi x}L\Big]dx
+  =\frac L{2\pi}\Big[\frac{\sin(m-n)\pi}{m-n}-\frac{\sin(m+n)\pi}{m+n}\Big]=0 .
+\]
+
+\adim{$m=n$} $\displaystyle\frac12\int_0^L\Big[1-\cos\frac{2n\pi x}L\Big]dx=\frac L2$.
+@S
+$m\neq n$ için $0$, $m=n$ için $\dfrac L2$.
+@A
+\adim{Katsayılar} $b_n=\dfrac2\pi\displaystyle\int_0^\pi\sin nx\,dx=\frac{2[1-(-1)^n]}{n\pi}$; yalnız tek $n$'ler
+kalır, $b_{2k-1}=\dfrac4{(2k-1)\pi}$.
+
+\adim{$x=0$} Bütün terimler $0$'dır. Tek genişlemede sıçrama $-1$'den $1$'e olduğundan ortalama da
+$0$'dır.
+@S
+$1=\dfrac4\pi\displaystyle\sum_{k=1}^\infty\frac{\sin(2k-1)x}{2k-1}$, $0<x<\pi$; $x=0$'da toplam $0$.
+@A
+\adim{Katsayılar} $f$ çift: $b_n=0$. $a_0=\dfrac2\pi\cdot\dfrac{\pi^3}3=\dfrac{2\pi^2}3$ ve iki kez kısmi
+integrasyonla
+\[
+  a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac2\pi\Big[\frac{2x\cos nx}{n^2}\Big]_0^\pi=\frac{4(-1)^n}{n^2} .
+\]
+
+\adim{Toplam} $x=\pi$'de periyodik genişleme süreklidir:
+$\pi^2=\dfrac{\pi^2}3+4\displaystyle\sum\frac1{n^2}$.
+@S
+$x^2=\dfrac{\pi^2}3+4\displaystyle\sum_{n\ge1}\frac{(-1)^n}{n^2}\cos nx$ ve
+$\displaystyle\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
+@A
+\adim{Kısa yol} $f=\tfrac12+\tfrac12g$; $g$, Örnek~\ref{orn:kare}'deki kare dalgadır.
+
+\adim{Seri} $g$'nin serisi yerine yazılır.
+
+\adim{$x=0$} Sinüsler $0$ olduğundan toplam $\tfrac12=\tfrac12(0+1)$.
+@S
+$\dfrac12+\dfrac2\pi\displaystyle\sum_{k\ge1}\frac{\sin(2k-1)x}{2k-1}$; $x=0$'da $\dfrac12$.
+@A
+\adim{Katsayılar} $a_0=\dfrac2\pi\cdot\dfrac{\pi^2}2=\pi$ ve
+\[
+  a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac2\pi\Big[\frac{\cos nx}{n^2}\Big]_0^\pi
+  =\frac{2[(-1)^n-1]}{\pi n^2} .
+\]
+Tek $n$ için $-\dfrac4{\pi n^2}$, çift $n\ge2$ için $0$.
+
+\adim{Toplam} $x=0$: $0=\dfrac\pi2-\dfrac4\pi\displaystyle\sum\frac1{(2k-1)^2}$.
+@S
+$x=\dfrac\pi2-\dfrac4\pi\displaystyle\sum_{k\ge1}\frac{\cos(2k-1)x}{(2k-1)^2}$; toplam $\dfrac{\pi^2}8$.
+@A
+\adim{Katsayılar} $L=1$, $f$ tek: $a_n=0$ ve
+\[
+  b_n=2\int_0^1x\sin n\pi x\,dx=2\Big[-\frac{x\cos n\pi x}{n\pi}\Big]_0^1=\frac{2(-1)^{n+1}}{n\pi} .
+\]
+(Kalan $\int_0^1\cos n\pi x\,dx$ integrali sıfırdır.)
+@S
+$x=\dfrac2\pi\displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}}n\sin n\pi x$, $-1<x<1$.
+@A
+\adim{Sol taraf} $\dfrac1\pi\displaystyle\int_{-\pi}^\pi x^4\,dx=\frac{2\pi^4}5$.
+
+\adim{Sağ taraf} $a_0=\dfrac{2\pi^2}3$, $a_n=\dfrac{4(-1)^n}{n^2}$:
+$\dfrac{a_0^2}2+\displaystyle\sum a_n^2=\frac{2\pi^4}9+16\sum\frac1{n^4}$.
+
+\adim{Çekme} $16\displaystyle\sum\frac1{n^4}=2\pi^4\Big(\frac15-\frac19\Big)=\frac{8\pi^4}{45}$.
+@S
+$\displaystyle\sum_{n=1}^\infty\frac1{n^4}=\frac{\pi^4}{90}$.
+@A
+\adim{Açılım} $y=\sum c_n\sin nx$ ve $x=\sum\gamma_n\sin nx$, $\gamma_n=\dfrac{2(-1)^{n+1}}n$
+(Örnek~\ref{orn:sinus1}).
+
+\adim{Katsayılar} Denklem $\sin nx$ ile çarpılıp $(0,\pi)$'de integrallenir. $y(0)=y(\pi)=0$ olduğundan iki kez kısmi
+integrasyon
+\[
+  \int_0^\pi y''\sin nx\,dx=-n\int_0^\pi y'\cos nx\,dx=-n^2\int_0^\pi y\sin nx\,dx
+\]
+verir. Buradan $-(n^2+1)\displaystyle\int_0^\pi y\sin nx\,dx=-\int_0^\pi x\sin nx\,dx$, yani $(n^2+1)\,c_n=\gamma_n$ olur. Seri terim
+terim türevlenmemiştir.
+
+\adim{Doğrudan} $y_p=x$, $y=c_1\cosh x+c_2\sinh x+x$; $y(0)=0$: $c_1=0$; $y(\pi)=0$:
+$c_2=-\dfrac\pi{\sinh\pi}$.
+
+\begin{notkutusu}
+Seri, $q=-1$ alınmış problemin özdeğerleri $\lambda_n=n^2+1$ ile \eqref{eq:sdpcozum}'un aynısıdır.
+$x-\pi\sinh x/\sinh\pi$ fonksiyonunun sinüs serisi bulunarak da aynı katsayılar elde edilir.
+\end{notkutusu}
+@S
+$y=2\displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}}{n(n^2+1)}\sin nx=x-\pi\,\frac{\sinh x}{\sinh\pi}$.
+@A
+\adim{Koşul} Denklem $0$'dan $\pi$'ye integrallenirse $y'(\pi)-y'(0)=\displaystyle\int_0^\pi\cos x\,dx$, yani
+$0=0$. Engel yoktur.
+
+\adim{Çözüm} $y'=\sin x+c_1$; $y'(0)=0$: $c_1=0$; $y'(\pi)=0$ kendiliğinden sağlanır.
+$y=-\cos x+c$.
+
+\adim{$y''=1$} $0=\displaystyle\int_0^\pi1\,dx=\pi$ çelişkisi çıkar.
+@S
+$y=-\cos x+c$ ($c$ keyfî); $y''=1$ için çözüm yoktur.

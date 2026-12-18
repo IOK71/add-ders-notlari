@@ -1,0 +1,320 @@
+% =====================================================================
+%  adn-stil.sty  —  "Adi Diferansiyel Denklemler" ders kitabı stil dosyası
+%  Derleme: LuaLaTeX (latexmk ile; bkz. latexmkrc ve BENIOKU.md)
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{adn-stil}[2026/12/06 ADD kitap stili]
+
+% ---------------------------------------------------------------------
+%  Dil ve yazı tipleri
+% ---------------------------------------------------------------------
+\RequirePackage[turkish,shorthands=off]{babel}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
+\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+\setmathfont{TeX Gyre Pagella Math}
+\linespread{1.08}
+
+% ---------------------------------------------------------------------
+%  Sayfa düzeni: A4, arkalı önlü (twoside) baskı
+% ---------------------------------------------------------------------
+\RequirePackage[a4paper,inner=2.8cm,outer=2.3cm,top=2.5cm,bottom=2.5cm,
+  headsep=0.7cm,footskip=1.1cm,marginparwidth=1.2cm]{geometry}
+
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,array,tabularx,multirow}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{pifont}
+\RequirePackage{emptypage}          % boş sol sayfalarda başlık basma
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+
+% ---------------------------------------------------------------------
+%  Satır içi formüller bölünmesin; sayfa altları dolu kalsın
+% ---------------------------------------------------------------------
+\AtBeginDocument{\binoppenalty=9000 \relpenalty=2000}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=5000
+\RequirePackage{flafter}   % şekil ve tablolar metindeki yerlerinden önce gelmesin
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% ---------------------------------------------------------------------
+%  Renkler (baskıda gri tonlamada da ayırt edilebilir koyulukta)
+% ---------------------------------------------------------------------
+\definecolor{adnmavi}{HTML}{1F4E79}
+\definecolor{adnacikmavi}{HTML}{E8F0F8}
+\definecolor{adnyesil}{HTML}{2E6B3A}
+\definecolor{adnacikyesil}{HTML}{EAF4EC}
+\definecolor{adnturuncu}{HTML}{B35C00}
+\definecolor{adnacikturuncu}{HTML}{FDF1E3}
+\definecolor{adnkirmizi}{HTML}{9E2A2B}
+\definecolor{adnacikkirmizi}{HTML}{FBECEC}
+\definecolor{adngri}{HTML}{555555}
+\definecolor{adnacikgri}{HTML}{F3F3F3}
+\definecolor{adnmor}{HTML}{5B3F8C}
+\definecolor{adnacikmor}{HTML}{F1EDF8}
+
+% ---------------------------------------------------------------------
+%  Şekiller: TikZ ve pgfplots
+% ---------------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,
+  decorations.pathreplacing,patterns,3d,fit,backgrounds}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{
+  adn/.style={
+    axis lines=middle, every axis plot/.append style={thick},
+    label style={font=\small}, tick label style={font=\footnotesize},
+    colormap={adn}{rgb255=(31,78,121) rgb255=(120,170,210) rgb255=(253,241,227) rgb255=(179,92,0)},
+  },
+  adn3d/.style={
+    adn, axis lines=center, view={125}{25},
+    xlabel=$x$, ylabel=$y$, zlabel=$z$,
+    ticks=none, enlargelimits=0.12,
+    every axis x label/.style={at={(axis cs:\pgfkeysvalueof{/pgfplots/xmax},0,0)},anchor=north east},
+  },
+}
+
+% ---------------------------------------------------------------------
+%  Başlık biçimleri
+% ---------------------------------------------------------------------
+\RequirePackage[explicit]{titlesec}
+\newcommand*{\adnbolumadi}{}
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[adnmavi] (current page.north west) rectangle
+       ([yshift=-6.0cm]current page.north east);
+   \end{tikzpicture}%
+   \color{white}\large\MakeUppercase{\chaptertitlename}\hspace{0.4em}%
+   {\fontsize{40}{40}\selectfont\bfseries\thechapter}}
+  {0.5cm}
+  {\gdef\adnbolumadi{#1}\color{white}\Huge\bfseries\raggedright\hyphenpenalty=10000 #1}
+  [\vspace{1.4cm}]
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\sffamily}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[adnmavi] (current page.north west) rectangle
+       ([yshift=-4.2cm]current page.north east);
+   \end{tikzpicture}}
+  {0pt}
+  {\gdef\adnbolumadi{#1}\color{white}\Huge\bfseries #1}
+\titlespacing*{\chapter}{0pt}{-1.2cm}{1.0cm}
+\titlespacing*{name=\chapter,numberless}{0pt}{-1.2cm}{0.9cm}
+
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries\color{adnmavi}}
+  {\thesection}{0.8em}{#1}
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries\color{adnmavi}}
+  {\thesubsection}{0.8em}{#1}
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\normalsize\bfseries}
+  {}{0em}{#1}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------------------------------------------------------------------
+%  Üst ve alt bilgi (çift sayfa: bölüm, tek sayfa: kısım)
+% ---------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\if@mainmatter\ifnum\value{chapter}>0 \thechapter.\ \fi\fi #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyhead[LE]{\sffamily\small\thepage\quad\leftmark}
+\fancyhead[RO]{\sffamily\small\rightmark\quad\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\sffamily\small\thepage}}
+
+% ---------------------------------------------------------------------
+%  Numaralandırma
+% ---------------------------------------------------------------------
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\captionsetup{font=small,labelfont={bf,sf,color=adnmavi},labelsep=period,margin=0.5cm}
+% Yan yana iki panelli şekillerde dar sütun: kenar payı yok, sağ kenar serbest
+\newcommand{\panelaltyazi}{\captionsetup{margin=0pt,justification=raggedright}}
+
+% ---------------------------------------------------------------------
+%  Kutular (tcolorbox)
+% ---------------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+% Kutudan önce: başlıktan hemen sonra geliyorsa sayfa bölünmez; değilse yer yoksa yeni sayfaya geçilir.
+\newcommand{\kutuoncesi}[2]{\par\if@nobreak\else\needspace{#1\baselineskip}\fi\addvspace{#2}\noindent}
+\AddToHook{cmd/section/before}{\par\needspace{11\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\needspace{8\baselineskip}}
+\tcbset{
+  % Kısa, bölünmeyen kutular (Tanım, Teorem, Dikkat, Not)
+  adntemel/.style={enhanced,breakable,lines before break=3,sharp corners=south,arc=2mm,
+    boxrule=0.6pt,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+    fonttitle=\sffamily\bfseries,before skip=10pt plus 4pt minus 2pt,after skip=10pt plus 4pt minus 2pt},
+  % Uzun, sayfalar arasında bölünebilen öğeler (Örnek, Yöntem, Hatırlatma):
+  % çerçeve yok; yalnızca renkli şerit başlık ve en sonda ince bir çizgi.
+  adnserit/.style={enhanced,breakable,frame hidden,boxrule=0pt,sharp corners,
+    colback=white,colbacktitle=#1,coltitle=white,
+    fonttitle=\sffamily\bfseries,toptitle=1.2mm,bottomtitle=1.2mm,
+    lefttitle=2.5mm,left=0pt,right=0pt,top=2mm,bottom=2mm,
+    before skip=12pt plus 5pt minus 2pt,after skip=12pt plus 5pt minus 2pt,
+    before={\kutuoncesi{7}{12pt plus 5pt minus 2pt}},
+    overlay unbroken and last={\draw[#1,line width=0.9pt]
+      (frame.south west)--(frame.south east);}},
+}
+% Örnek, Tanım ve Teorem tek bir sayaçla, bölüm içinde numaralanır (1.1, 1.2, ...)
+% Kullanım: \begin{ornek}[başlık][etiket] ... \end{ornek}  (ikisi de isteğe bağlı)
+% Not: \label kutunun İÇİNE yazılırsa yanlış numara verir; etiketi 2. argümanla verin.
+\NewTColorBox[auto counter,number within=chapter]{ornek}{O{}o}{adnserit=adnyesil,
+  IfValueT={#2}{label={#2}},
+  title={Örnek~\thetcbcounter\ifx\relax#1\relax\else\ \textendash\ #1\fi}}
+% Köprü (hyperref) hedefleri bölümler arasında çakışmasın:
+\providecommand{\theHtcb@cnt@ornek}{}
+\renewcommand{\theHtcb@cnt@ornek}{\thechapter.\arabic{tcb@cnt@ornek}}
+\newcommand{\cozum}{\par\smallskip\noindent{\sffamily\bfseries\color{adnyesil}Çözüm.}\ }
+% Çözüm sonu işareti: satır sonuna yaslanır, tek başına yeni satıra düşmez
+\newcommand{\cozumbitti}{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak
+  \hfil{\color{adnyesil}$\blacktriangleleft$}\parfillskip=0pt\finalhyphendemerits=0\par}
+% Çözüm ortalanmış bir formülle bitiyorsa formülün içinde (\[ ... \]) kullanılır.
+\newcommand{\formulbitti}{\tag*{\color{adnyesil}$\blacktriangleleft$}}
+% Tanım
+\NewTColorBox[use counter from=ornek]{tanim}{O{}o}{adntemel,IfValueT={#2}{label={#2}},
+  colback=adnacikmavi,colframe=adnmavi,
+  title={Tanım~\thetcbcounter\ifx\relax#1\relax\else\ (#1)\fi}}
+% Teorem / Önerme
+\NewTColorBox[use counter from=ornek]{teorem}{O{}o}{adntemel,IfValueT={#2}{label={#2}},
+  colback=adnacikmor,colframe=adnmor,
+  title={Teorem~\thetcbcounter\ifx\relax#1\relax\else\ (#1)\fi}}
+% Yöntem (adım adım)
+\newtcolorbox{yontem}[1][]{adnserit=adnyesil,
+  title={\ding{43}~Yöntem\ifx\relax#1\relax\else: #1\fi}}
+% Uyarı / Dikkat
+\newtcolorbox{uyari}[1][Dikkat]{adntemel,colback=adnacikkirmizi,colframe=adnkirmizi,
+  title={\ding{110}~#1}}
+% Not (yan bilgi, tarihçe, terminoloji)
+\newtcolorbox{notkutusu}[1][Not]{adntemel,colback=adnacikgri,colframe=adngri,
+  title={#1}}
+% Ön bilgi hatırlatması (bölüm girişleri)
+\newtcolorbox{hatirlatma}[1][Ön Bilgi Hatırlatması]{adnserit=adnturuncu,
+  title={\ding{46}~#1}}
+% Bölüm hedefleri
+\newtcolorbox{hedefler}{adntemel,colback=adnacikmavi,colframe=adnmavi,
+  title={Bu bölümün sonunda şunları yapabileceksiniz}}
+% Bölüm özeti
+\newtcolorbox{ozet}{enhanced,breakable,frame hidden,boxrule=0pt,sharp corners,
+  colback=white,left=0pt,right=0pt,top=3mm,bottom=3mm,
+  before skip=10pt plus 4pt,after skip=12pt plus 4pt,
+  borderline north={0.9pt}{0pt}{adnmavi},borderline south={0.9pt}{0pt}{adnmavi}}
+
+% ---------------------------------------------------------------------
+%  Alıştırmalar: zorluk düzeyi (1, 2, 3 yıldız) ve otomatik cevap anahtarı
+%  Kullanım:  \begin{alistirma}{2} soru ... \cevap{cevap metni} \end{alistirma}
+% ---------------------------------------------------------------------
+\newcommand{\zorluk}[1]{{\color{adnturuncu}%
+  \ifcase#1\or\ding{72}\or\ding{72}\ding{72}\or\ding{72}\ding{72}\ding{72}\fi}}
+\newcommand{\zorlukaciklama}{%
+  \zorluk{1}~Temel \quad \zorluk{2}~Orta \quad \zorluk{3}~İleri}
+\newcounter{alistirma}[chapter]
+\renewcommand{\thealistirma}{\thechapter.\arabic{alistirma}}
+\newcommand*{\adnaktifzorluk}{1}
+% Liste tabanlı: uzun alıştırmalar sayfa sonunda bölünebilir, boşluk kalmaz
+\newenvironment{alistirma}[1]{%
+  \refstepcounter{alistirma}\gdef\adnaktifzorluk{#1}%
+  \begin{list}{}{\setlength{\leftmargin}{1.95cm}\setlength{\labelwidth}{1.85cm}%
+    \setlength{\labelsep}{0.1cm}\setlength{\topsep}{7pt plus 3pt minus 2pt}}%
+  % Numara ve yıldızlar aynı satırda: tek satırlık sorularda üst üste binme olmaz
+  \item[{\makebox[1.85cm][l]{\sffamily\bfseries\color{adnmavi}\thealistirma\,%
+    {\scriptsize\zorluk{#1}}}}]\ignorespaces}
+ {\end{list}}
+
+\ExplSyntaxOn
+\seq_new:N \g_adn_cevap_seq
+\tl_new:N \g_adn_cevap_son_bolum_tl
+\NewDocumentCommand{\cevap}{+m}{
+  \tl_set:Nx \l_tmpa_tl {\thechapter}
+  \tl_if_eq:NNF \g_adn_cevap_son_bolum_tl \l_tmpa_tl
+    {
+      \seq_gput_right:Nx \g_adn_cevap_seq
+        { \exp_not:N \adncevapbolumbasligi {\thechapter} {\exp_not:o{\adnbolumadi}} }
+      \tl_gset:Nx \g_adn_cevap_son_bolum_tl {\thechapter}
+    }
+  \seq_gput_right:Nx \g_adn_cevap_seq
+    { \exp_not:N \adncevapsatiri {\thealistirma} {\adnaktifzorluk} {\exp_not:n{#1}} }
+}
+\NewDocumentCommand{\cevaplariyazdir}{}{ \seq_map_inline:Nn \g_adn_cevap_seq {##1} }
+\ExplSyntaxOff
+\newcommand{\adncevapbolumbasligi}[2]{%
+  \section*{Bölüm~#1: #2}\addcontentsline{toc}{section}{Bölüm~#1: #2}}
+\newcommand{\adncevapsatiri}[3]{%
+  \par\smallskip\noindent\hangindent=1.95cm\hangafter=1
+  \makebox[1.95cm][l]{\sffamily\bfseries\color{adnmavi}#1\,{\scriptsize\zorluk{#2}}}%
+  #3\par}
+
+% ---------------------------------------------------------------------
+%  Bölüm sonu kaynakları (web ve video)
+% ---------------------------------------------------------------------
+% Tıklanabilir bağlantılar: içindekiler, atıflar, denklem numaraları, kaynaklar.
+% Metin içindeki atıflar koyu mavi (kaynak atıfları yeşil) görünür; baskıda da
+% okunaklı kalır. İçindekiler ve listeler siyah kalır ama yine tıklanabilir.
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=adnmavi,citecolor=adnyesil,
+  urlcolor=adnmavi,filecolor=adnmavi,bookmarksnumbered=true,linktoc=all,
+  pdfcreator={LuaLaTeX}}
+\AtBeginDocument{%
+  \let\adn@toc\tableofcontents
+  \renewcommand{\tableofcontents}{\begingroup\hypersetup{linkcolor=black}\adn@toc\endgroup}%
+  \let\adn@lof\listoffigures
+  \renewcommand{\listoffigures}{\begingroup\hypersetup{linkcolor=black}\adn@lof\endgroup}%
+  \let\adn@lot\listoftables
+  \renewcommand{\listoftables}{\begingroup\hypersetup{linkcolor=black}\adn@lot\endgroup}}
+\RequirePackage{bookmark}
+\RequirePackage{xurl}
+\newenvironment{kaynaklar}{\sloppy%
+  \section*{Ek Kaynaklar: Web ve Video}%
+  \addcontentsline{toc}{section}{Ek Kaynaklar: Web ve Video}%
+  \begin{itemize}[leftmargin=1.4em,itemsep=4pt]}
+ {\end{itemize}}
+\newcommand{\webkaynak}[3]{\item[{\color{adnmavi}\ding{224}}]%
+  \textbf{#1}\\{\small #3}\\{\footnotesize\color{adnmavi}\url{#2}}}
+\newcommand{\videokaynak}[3]{\item[{\color{adnkirmizi}\ding{226}}]%
+  \textbf{#1}\\{\small #3}\\{\footnotesize\color{adnmavi}\url{#2}}}
+
+% ---------------------------------------------------------------------
+%  Dizin
+% ---------------------------------------------------------------------
+\RequirePackage[noautomatic]{imakeidx}
+\makeindex[intoc,columns=2,columnsep=1cm,title=Dizin]
+\newcommand{\dizinharfi}[1]{\par\bigskip{\sffamily\bfseries\large\color{adnmavi}#1}\par\nopagebreak\smallskip}
+% Metinde kalın yazıp dizine ekler:  \terim{yarı lineer}
+% İsteğe bağlı argüman dizindeki yalın biçimdir:  \terim[ilk integral]{ilk integrali}
+\newcommand{\terim}[2][]{\textbf{#2}\if\relax\detokenize{#1}\relax\index{#2}\else\index{#1}\fi}
+
+% ---------------------------------------------------------------------
+%  Matematik kısaltmaları
+% ---------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdk}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\tur}[2]{\frac{d#1}{d#2}}
+\newcommand{\turk}[3]{\frac{d^{#3}#1}{d#2^{#3}}}
+\newcommand{\Lap}{\mathcal{L}}
+\newcommand{\vek}[1]{\mathbf{#1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\endinput

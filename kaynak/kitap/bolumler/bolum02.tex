@@ -1,0 +1,995 @@
+% =====================================================================
+%  BÖLÜM 2 — Birinci Basamaktan Diferansiyel Denklemler
+% =====================================================================
+\chapter{Birinci Basamaktan Denklemler}
+\label{bol:birinci}
+
+Birinci basamaktan bütün denklemleri çözen tek bir yöntem yoktur. Buna karşılık
+sık karşılaşılan birkaç tipin her biri için kesin bir yol vardır. Bu bölümde bu
+tipleri en kolayından başlayarak inceleyeceğiz. Asıl beceri, verilen bir
+denklemin hangi tipe girdiğini görebilmektir; bu yüzden bölümün sonunda bir
+karar şeması verilmiştir.
+
+Bölüm boyunca katsayı fonksiyonlarının sürekli olduğu varsayılacak; çözümler, paydaların sıfır
+olmadığı ve geçen ifadelerin tanımlı olduğu aralıklarda düşünülecektir. $u(x,y)=c$ biçimindeki
+bir kapalı çözüm, $u_y\neq0$ olan noktaların yakınında türevlenebilir bir $y(x)$ tanımlar.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Değişkenlerine ayrılabilir, homojen, tam ve lineer denklemleri tanımak
+        ve çözmek,
+  \item Tam olmayan bir denkleme integral çarpanı bulmak,
+  \item Bernoulli ve Riccati denklemlerini lineer denkleme dönüştürmek,
+  \item Uygun bir değişken değiştirmeyle denklemi bilinen bir tipe indirgemek,
+  \item Çözüm sırasında kaybolabilecek çözümleri fark etmek.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{İki yazım.} $y'=f(x,y)$ denklemi $M(x,y)\,dx+N(x,y)\,dy=0$
+        biçiminde de yazılır; $N\neq0$ iken $y'=-M/N$'dir.
+  \item \textbf{Sık kullanılan integraller.}
+        $\displaystyle\int\frac{dx}{x}=\ln\abs x+c$,\quad
+        $\displaystyle\int\frac{dx}{1+x^2}=\arctan x+c$,\quad
+        $\displaystyle\int\frac{f'(x)}{f(x)}\,dx=\ln\abs{f(x)}+c$,\quad
+        $\displaystyle\int\frac{dx}{\sqrt{1+x^2}}=\ln\big(x+\sqrt{1+x^2}\,\big)+c$.
+  \item \textbf{Toplam diferansiyel.} $u=u(x,y)$ ise
+        $du=\pd ux\,dx+\pd uy\,dy$. Kısmi türevler kısaca $u_x=\pd ux$, $u_y=\pd uy$
+        biçiminde de yazılır.
+  \item \textbf{Karışık türevler.} İkinci kısmi türevler sürekliyse
+        $\dfrac{\partial^2u}{\partial y\,\partial x}=\dfrac{\partial^2u}{\partial x\,\partial y}$.
+  \item \textbf{Üstel ve logaritma.} $e^{\ln a+b}=a\,e^b$ ($a>0$).
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Değişkenlerine Ayrılabilir Denklemler}
+\label{sec:ayrilabilir}
+
+\begin{tanim}[Ayrılabilir denklem][tan:ayrilabilir]
+$y'=g(x)\,h(y)$ ya da, $f(x)g(y)\neq0$ olan bölgede buna denk olarak,
+\begin{equation}\label{eq:ayrilabilir}
+  F(x)G(y)\,dx+f(x)g(y)\,dy=0
+\end{equation}
+biçiminde yazılabilen denkleme \terim{değişkenlerine ayrılabilir denklem} denir.
+\end{tanim}
+
+Amaç, $dx$'in önünde yalnız $x$, $dy$'nin önünde yalnız $y$ bırakmaktır.
+\eqref{eq:ayrilabilir} denklemi $f(x)G(y)\neq0$ ile bölünürse
+\[
+  \frac{F(x)}{f(x)}\,dx+\frac{g(y)}{G(y)}\,dy=0
+  \quad\Longrightarrow\quad
+  \int\frac{F(x)}{f(x)}\,dx+\int\frac{g(y)}{G(y)}\,dy=c
+\]
+genel çözümü bulunur.
+
+\begin{uyari}[Dikkat (Kaybolan çözümler)]
+$G(y)$ ile bölerken $G(y)\ne0$ varsayılır. $G(y_0)=0$ ise $y\equiv y_0$ sabit
+fonksiyonu da bir çözümdür; bölme sırasında kaybolur. Bu çözümler, bölünmüş denklemde değil
+\emph{verilen} denklemde denetlenmelidir.
+\end{uyari}
+
+\begin{ornek}[Ayrılabilir mi?][orn:ayr0]
+(a) $x\sin y\,dx+y\cos x\,dy=0$, (b) $\cos(xy^2)\,dx+\sin(x^2y)\,dy=0$ denklemleri
+ayrılabilir mi?
+
+\cozum (a) $\sin y\cos x$ ile bölünürse $\dfrac{x}{\cos x}\,dx+\dfrac{y}{\sin y}\,dy=0$
+olur: ayrılabilir. (b) $y'=-\dfrac{\cos(xy^2)}{\sin(x^2y)}$ denkleminin sağ tarafı,
+$x$'in bir fonksiyonu ile $y$'nin bir fonksiyonunun çarpımı olarak yazılamaz: ayrılabilir
+değil. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[İlk örnek][orn:ayr1]
+$y'=-\dfrac xy$ ($y\neq0$) denklemini çözünüz.
+
+\cozum $y\,dy=-x\,dx$ yazılır. İntegral alınırsa $\tfrac12y^2=-\tfrac12x^2+c_1$,
+yani $2c_1=c$ ile
+\[
+  x^2+y^2=c\qquad(c>0)\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Başlangıç koşuluyla][orn:ayr2]
+$y'=2x(1+y)$, $y(0)=2$ problemini çözünüz.
+
+\cozum $y\neq-1$ için $\dfrac{dy}{1+y}=2x\,dx$, buradan $\ln\abs{1+y}=x^2+c_1$ ve
+$1+y=c\,e^{x^2}$ ($c=\pm e^{c_1}\neq0$) bulunur. Bölme sırasında kaybolan $y\equiv-1$
+çözümü $c=0$'a karşılık gelir; böylece $y=c\,e^{x^2}-1$ her $c$ için çözümdür.
+$y(0)=c-1=2$ koşulu $c=3$ verir:
+\[
+  y=3e^{x^2}-1\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Kapalı çözüm][orn:ayr3]
+$(x^2y-2y)\,dx-3(xy^2+x)\,dy=0$ denklemini çözünüz ($x>0$).
+
+\cozum $y(x^2-2)\,dx-3x(y^2+1)\,dy=0$ biçiminde yazıp $xy$ ile bölelim:
+\[
+  \Big(x-\frac2x\Big)dx-3\Big(y+\frac1y\Big)dy=0 .
+\]
+İntegral alınırsa
+\[
+  \frac{x^2}{2}-2\ln x-\frac{3y^2}{2}-3\ln\abs y=c
+\]
+olur. $y$ buradan temel fonksiyonlarla açık olarak yazılamaz; çözüm kapalı bırakılır.
+Ayrıca bölme sırasında kaybolan $y\equiv0$ da bir çözümdür. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Homojen Denklemler}
+\label{sec:homojen}
+
+\begin{tanim}[Homojen fonksiyon][tan:homfonk]
+$F$'nin tanım kümesi, $(x,y)$ ile birlikte her $t>0$ için $(tx,ty)$'yi de içersin. Her $t>0$
+için $F(tx,ty)=t^nF(x,y)$ eşitliğini sağlayan $F$'ye $n$.~dereceden \terim{homojen fonksiyon} denir.
+\end{tanim}
+
+Örneğin $x^2+3xy$ ikinci, $x-\sqrt{xy}$ ($x,y>0$) birinci, $\dfrac{x+3y}{x}$ ise
+sıfırıncı dereceden homojendir. $x^2+y$ homojen değildir, çünkü $t^2x^2+ty$
+ifadesinden $t$'nin ortak bir kuvveti çekilemez.
+
+\begin{tanim}[Homojen denklem][tan:homdenk]
+$y'=g\!\left(\dfrac yx\right)$ biçiminde yazılabilen denkleme
+\terim{homojen denklem} denir.
+\end{tanim}
+
+$M$ ve $N$ aynı $n$.~dereceden homojen fonksiyonlar ise $t=1/x$ alınarak ($x>0$)
+\[
+  y'=-\frac{M(x,y)}{N(x,y)}=-\frac{x^nM(1,y/x)}{x^nN(1,y/x)}
+\]
+bulunur; sağ taraf yalnız $y/x$'e bağlıdır. Demek ki $M\,dx+N\,dy=0$ denklemi
+homojendir. ($x<0$ için aynı sonuç $t=-1/x$ ile elde edilir.)
+
+\begin{uyari}
+``Homojen'' sözcüğünün iki ayrı anlamı vardır. Burada $y'=g(y/x)$ tipini
+anlatır. Lineer denklemlerde ise sağ tarafın sıfır olması demektir
+(Tanım~\ref{tan:lineer}). İkisini karıştırmayınız.
+\end{uyari}
+
+\begin{teorem}[Homojen denklemin çözümü][teo:homojen]
+$x\neq0$ olan bir aralıkta $y=vx$ dönüşümü, $y'=g(y/x)$ homojen denklemini $v$ ve $x$'e göre ayrılabilir
+\begin{equation}\label{eq:homdon}
+  x\,\tur vx=g(v)-v
+\end{equation}
+denklemine dönüştürür.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $y=vx$ ise $y'=v+x\,v'$ olur. Denklemde yerine yazılırsa
+$v+x\,v'=g(v)$, yani $x\,v'=g(v)-v$ bulunur. $g(v)\ne v$ iken
+$\dfrac{dv}{g(v)-v}=\dfrac{dx}{x}$ biçiminde ayrılır. \hfill$\square$
+
+$g(v_0)=v_0$ olan her $v_0$ için $y=v_0x$ doğrusu da bir çözümdür; $g(v)-v$ ile
+bölünürken kaybolabileceği için ayrıca denetlenir.
+
+\begin{ornek}[Homojen denklem][orn:hom1]
+$(x^2-3y^2)\,dx+2xy\,dy=0$ denklemini çözünüz.
+
+\cozum $M$ ve $N$ ikinci dereceden homojendir.
+$y'=\dfrac{3y^2-x^2}{2xy}$ denkleminde $y=vx$ yazılırsa
+\[
+  v+x\,v'=\frac{3v^2-1}{2v}\ \Longrightarrow\ x\,v'=\frac{v^2-1}{2v}
+  \ \Longrightarrow\ \frac{2v}{v^2-1}\,dv=\frac{dx}{x}
+\]
+olur. İntegral alınırsa $\ln\abs{v^2-1}=\ln\abs x+c_1$, yani $v^2-1=cx$ bulunur.
+$v=y/x$ yazılırsa
+\[
+  y^2=x^2(1+cx) .
+\]
+Bölme sırasında $v=\pm1$, yani $y=\pm x$ çözümleri dışarıda kalmıştı; bunlar
+$c=0$ ile formülün içindedir. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Kareköklü denklem][orn:hom2]
+$x>0$ için $\big(y+\sqrt{x^2+y^2}\,\big)\,dx-x\,dy=0$ denklemini çözünüz.
+
+\cozum $y'=\dfrac yx+\sqrt{1+(y/x)^2}$ ve $y=vx$ ile
+\[
+  x\,v'=\sqrt{1+v^2}\ \Longrightarrow\ \frac{dv}{\sqrt{1+v^2}}=\frac{dx}{x}
+  \ \Longrightarrow\ \ln\big(v+\sqrt{1+v^2}\,\big)=\ln x+\ln c .
+\]
+Buradan $v+\sqrt{1+v^2}=cx$ ve $v=y/x$ ile
+\[
+  y+\sqrt{x^2+y^2}=c\,x^2\qquad(c>0)\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Tam Diferansiyel Denklemler}
+\label{sec:tam}
+
+$x^2y=c$ eğri ailesinin toplam diferansiyeli $2xy\,dx+x^2\,dy=0$'dır. Tersine bu
+denklemi görünce sol tarafın $d(x^2y)$ olduğunu fark edersek çözümü hemen
+yazarız.
+
+\begin{tanim}[Tam diferansiyel denklem][tan:tam]
+$\pd ux=M$ ve $\pd uy=N$ olacak biçimde bir $u(x,y)$ fonksiyonu varsa
+\begin{equation}\label{eq:tam}
+  M(x,y)\,dx+N(x,y)\,dy=0
+\end{equation}
+denklemine \terim{tam diferansiyel denklem} denir.
+\end{tanim}
+
+Bu durumda denklem $du=0$ demektir ve genel çözüm $u(x,y)=c$'dir.
+
+\begin{teorem}[Tamlık testi][teo:tam]
+$M$ ve $N$, bir dikdörtgen bölgede sürekli kısmi türevlere sahip olsun.
+\eqref{eq:tam} denkleminin tam olması için gerek ve yeter koşul bölgede
+\[
+  \pd My=\pd Nx
+\]
+olmasıdır.
+\end{teorem}
+
+\noindent\textit{Kanıt.} ($\Rightarrow$) $u_x=M$, $u_y=N$ ise
+$M_y=u_{xy}$ ve $N_x=u_{yx}$ olur; karışık türevler sürekli olduğundan eşittir.
+
+\noindent($\Leftarrow$) $M_y=N_x$ olsun. $u_x=M$ koşulunu sağlamak için
+\[
+  u(x,y)=\int M(x,y)\,dx+\varphi(y)
+\]
+alalım. $u_y=N$ olması için $\varphi'(y)=N-\pd{}{y}\displaystyle\int M\,dx$ gerekir.
+Sağ taraf $x$'e bağlı değildir, çünkü
+\[
+  \pd{}{x}\Big[N-\pd{}{y}\int M\,dx\Big]=N_x-\pd{}{y}\,M=N_x-M_y=0 .
+\]
+O hâlde $\varphi$, $y$'ye göre integral alınarak bulunur ve $u$ elde edilir.
+\hfill$\square$
+
+Kanıtın ikinci yarısı aynı zamanda çözüm yöntemidir.
+
+\begin{yontem}[Tam denklemi çözme]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $M_y=N_x$ olduğu denetlenir.
+  \item $u=\displaystyle\int M\,dx+\varphi(y)$ yazılır ($y$ sabit tutulur).
+  \item $u_y=N$ eşitliğinden $\varphi'(y)$, oradan $\varphi(y)$ bulunur.
+  \item Genel çözüm $u(x,y)=c$'dir.
+\end{enumerate}
+\end{yontem}
+
+\begin{ornek}[Tam denklem][orn:tam1]
+$(3x^2+4xy)\,dx+(2x^2+2y)\,dy=0$ denklemini çözünüz.
+
+\cozum $M_y=4x=N_x$: denklem tamdır.
+\[
+  u=\int(3x^2+4xy)\,dx+\varphi(y)=x^3+2x^2y+\varphi(y),\qquad
+  u_y=2x^2+\varphi'(y)=2x^2+2y .
+\]
+Buradan $\varphi'(y)=2y$, $\varphi(y)=y^2$ ve
+\[
+  x^3+2x^2y+y^2=c\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Tam denklemle BDP][orn:tam2]
+$(2x\cos y+3x^2y)\,dx+(x^3-x^2\sin y-y)\,dy=0$, $y(0)=2$ problemini çözünüz.
+
+\cozum $M_y=-2x\sin y+3x^2=N_x$ olduğundan denklem tamdır.
+$u=x^2\cos y+x^3y+\varphi(y)$ ve
+\[
+  u_y=-x^2\sin y+x^3+\varphi'(y)=x^3-x^2\sin y-y
+\]
+eşitliğinden $\varphi(y)=-\tfrac12y^2$ bulunur. Genel çözüm
+$x^2\cos y+x^3y-\tfrac12y^2=c$'dir. $x=0$, $y=2$ yazılırsa $c=-2$:
+\[
+  x^2\cos y+x^3y-\tfrac12y^2+2=0\formulbitti
+\]
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=6cm,xmin=-2.3,xmax=2.3,ymin=-3.2,ymax=3.2,
+    xtick={-2,-1,1,2},ytick={-2,2},xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{0.6,1.5,3}{%
+    \addplot[adnmavi,domain=-2.2:2.2,samples=70]({x},{#1*exp(x*x*0.5)-1});
+    \addplot[adnmavi!50,domain=-2.2:2.2,samples=70]({x},{-#1*exp(x*x*0.5)-1});}
+  \addplot[adnkirmizi,line width=1.6pt,domain=-2.2:2.2,samples=2]{-1};
+\end{axis}
+\end{tikzpicture}
+\caption[Kaybolan sabit çözüm]{$y'=x(1+y)$ denkleminin çözümleri
+$y=c\,e^{x^2/2}-1$. Bölme sırasında kaybolan $y=-1$ kırmızıdır.}
+\label{fig:kayip}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=6cm,xmin=-3.1,xmax=2.1,ymin=-5.2,ymax=3.4,
+    xtick={-3,-2,-1,1,2},ytick={-4,-2,2},xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{0.5,2,5}{%
+    \addplot[adnmavi,domain=-3:2,samples=140,restrict y to domain=-5.3:3.5]{-x^2+sqrt(x^4-x^3+#1)};
+    \addplot[adnmavi,domain=-3:2,samples=140,restrict y to domain=-5.3:3.5]{-x^2-sqrt(x^4-x^3+#1)};}
+  \addplot[adnturuncu,domain=-3:0,samples=90,restrict y to domain=-5.3:3.5]{-x^2+sqrt(x^4-x^3)};
+  \addplot[adnturuncu,domain=-3:0,samples=90,restrict y to domain=-5.3:3.5]{-x^2-sqrt(x^4-x^3)};
+  \addplot[adnturuncu,domain=1:2,samples=90,restrict y to domain=-5.3:3.5]{-x^2+sqrt(x^4-x^3)};
+  \addplot[adnturuncu,domain=1:2,samples=90,restrict y to domain=-5.3:3.5]{-x^2-sqrt(x^4-x^3)};
+\end{axis}
+\end{tikzpicture}
+\caption[Tam denklemin çözüm eğrileri]{Örnek~\ref{orn:tam1}: çözümler
+$u(x,y)=x^3+2x^2y+y^2$ fonksiyonunun düzey eğrileridir (turuncu: $c=0$).}
+\label{fig:duzey}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{İntegral Çarpanları}
+\label{sec:intcarpan}
+
+$y\,dx+2x\,dy=0$ denklemi tam değildir ($M_y=1$, $N_x=2$). Ama denklemi $y$ ile
+çarparsak $y^2\,dx+2xy\,dy=0$, yani $d(xy^2)=0$ olur ve çözüm $xy^2=c$ hemen okunur.
+
+\begin{tanim}[İntegral çarpanı][tan:mu]
+$M\,dx+N\,dy=0$ tam olmayıp $\mu M\,dx+\mu N\,dy=0$ tam ise, incelenen bölgede sıfır olmayan
+$\mu(x,y)$ fonksiyonuna denklemin bir \terim{integral çarpanı} denir.
+\end{tanim}
+
+$\mu\neq0$ koşulu iki denklemin denk olmasını sağlar. $\mu$'nün sıfır ya da tanımsız olduğu eğriler
+üzerindeki çözümler, verilen denklemde ayrıca denetlenir.
+
+$\mu$'yü bulmak için tamlık koşulu $(\mu M)_y=(\mu N)_x$ yazılır:
+\begin{equation}\label{eq:mukosul}
+  N\,\mu_x-M\,\mu_y=\mu\,(M_y-N_x) .
+\end{equation}
+Bu bir KTD'dir ve genel hâliyle çözmesi kolay değildir. Ama $\mu$ yalnız $x$'e
+bağlıysa $\mu_y=0$ olur ve $\dfrac{\mu'}{\mu}=\dfrac{M_y-N_x}{N}$ kalır. Sol taraf
+yalnız $x$'e bağlı olduğundan sağ taraf da öyle olmalıdır. Aynı düşünce $y$ için de
+geçerlidir.
+
+\begin{teorem}[Tek değişkenli integral çarpanı][teo:mu]
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\dfrac{M_y-N_x}{N}=f(x)$ yalnız $x$'e bağlıysa
+        $\mu(x)=e^{\int f(x)\,dx}$,
+  \item $\dfrac{N_x-M_y}{M}=g(y)$ yalnız $y$'ye bağlıysa
+        $\mu(y)=e^{\int g(y)\,dy}$
+\end{enumerate}
+denklemin bir integral çarpanıdır.
+\end{teorem}
+
+\begin{ornek}[$\mu=\mu(x)$][orn:mu1]
+$(2x^2+y)\,dx+(x^2y-x)\,dy=0$ denklemini çözünüz ($x>0$).
+
+\cozum $M_y=1$, $N_x=2xy-1$; denklem tam değildir.
+\[
+  \frac{M_y-N_x}{N}=\frac{2-2xy}{x(xy-1)}=-\frac2x
+\]
+yalnız $x$'e bağlıdır: $\mu=e^{-2\ln x}=x^{-2}$. Denklemi bununla çarparsak
+\[
+  \Big(2+\frac{y}{x^2}\Big)dx+\Big(y-\frac1x\Big)dy=0
+\]
+tam denklemi elde edilir. $u=2x-\dfrac yx+\varphi(y)$ ve
+$u_y=-\dfrac1x+\varphi'(y)=y-\dfrac1x$ eşitliğinden $\varphi=\tfrac12y^2$ bulunur:
+\[
+  2x-\frac yx+\frac{y^2}{2}=c\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[$\mu=\mu(y)$][orn:mu2]
+$y\,dx+(y-x)\,dy=0$ denklemini çözünüz ($y>0$).
+
+\cozum $M_y=1$, $N_x=-1$ ve $\dfrac{N_x-M_y}{M}=-\dfrac2y$ yalnız $y$'ye bağlıdır:
+$\mu=y^{-2}$. Çarparsak $\dfrac1y\,dx+\Big(\dfrac1y-\dfrac{x}{y^2}\Big)dy=0$ olur. İlk
+terimden $u=\dfrac xy+\varphi(y)$, sonra $\varphi'(y)=\dfrac1y$ bulunur:
+\[
+  \frac xy+\ln y=c\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[İki değişkenli çarpan][orn:mu3]
+$y(1+x)\,dx+x(1-y)\,dy=0$ denkleminin $xy\neq0$ bölgesinde $\mu=\dfrac1{xy}$ integral çarpanına sahip
+olduğunu gösteriniz ve denklemi çözünüz.
+
+\cozum Teorem~\ref{teo:mu}'daki iki oran da hem $x$'e hem $y$'ye bağlıdır;
+teorem burada yardımcı olmaz. Ama $\dfrac1{xy}$ ile çarpınca
+\[
+  \Big(\frac1x+1\Big)dx+\Big(\frac1y-1\Big)dy=0
+\]
+olur. Bu denklem ayrılmıştır, dolayısıyla tamdır. Çözüm $\ln\abs{xy}+x-y=c$'dir. Çarpan $y=0$'da tanımsızdır; bu
+bölgenin dışında kalan $y\equiv0$ da verilen denklemi sağlar. \cozumbitti
+\end{ornek}
+
+\begin{notkutusu}
+Teorem~\ref{teo:mu}'nın koşulları sağlanmıyorsa ``integral çarpanı yoktur''
+denemez; yalnızca tek değişkenli bir çarpan yoktur. Böyle durumlarda
+$\mu=x^my^n$ biçiminde bir çarpan aranabilir; $m$ ve $n$ tamlık koşulundan bulunur.
+\end{notkutusu}
+
+\begin{ornek}[$\mu=x^my^n$ biçiminde çarpan][orn:mu4]
+$(2y+4x^2y^2)\,dx+(2x+3x^3y)\,dy=0$ denkleminin $x^my^n$ biçiminde bir integral çarpanını
+bulup denklemi çözünüz.
+
+\cozum $x^my^n$ ile çarpılan denklemde
+\begin{align*}
+  (\mu M)_y&=2(n+1)\,x^my^n+4(n+2)\,x^{m+2}y^{n+1},\\
+  (\mu N)_x&=2(m+1)\,x^my^n+3(m+3)\,x^{m+2}y^{n+1}
+\end{align*}
+olur. Katsayılar eşitlenirse $n+1=m+1$ ve $4(n+2)=3(m+3)$, yani $m=n=1$ ve $\mu=xy$ bulunur.
+Yeni denklem
+\[
+  (2xy^2+4x^3y^3)\,dx+(2x^2y+3x^4y^2)\,dy=0
+\]
+tamdır. $u=x^2y^2+x^4y^3+\varphi(y)$ ve $u_y=2x^2y+3x^4y^2$ olması için $\varphi'(y)=0$:
+\[
+  x^2y^2+x^4y^3=c
+\]
+bulunur. $\mu=xy$, $y=0$'da sıfırdır; $y\equiv0$ verilen denklemi sağlar ve $c=0$ ile formülün
+içindedir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Lineer Denklemler}
+\label{sec:lineer1}
+
+\begin{tanim}[Birinci basamaktan lineer denklem][tan:lineer1]
+\begin{equation}\label{eq:lineer1}
+  y'+P(x)\,y=Q(x)
+\end{equation}
+biçiminde yazılabilen denkleme birinci basamaktan lineer denklem denir.
+\end{tanim}
+
+Denklem $(Py-Q)\,dx+dy=0$ biçiminde yazılırsa $M_y-N_x=P(x)$ ve $N=1$ olur;
+Teorem~\ref{teo:mu}(a)'ya göre $\mu=e^{\int P\,dx}$ bir integral çarpanıdır.
+\eqref{eq:lineer1} bu çarpanla çarpılınca sol taraf tam bir türev olur:
+\[
+  e^{\int P\,dx}\,y'+P\,e^{\int P\,dx}\,y=\tur{}{x}\Big[e^{\int P\,dx}\,y\Big].
+\]
+
+\begin{teorem}[Lineer denklemin genel çözümü][teo:lineer1]
+$P$ ve $Q$ bir $I$ aralığında sürekli ve $\mu(x)=e^{\int P(x)\,dx}$ ise
+\eqref{eq:lineer1} denkleminin $I$ üzerindeki genel çözümü
+\begin{equation}\label{eq:lineercozum}
+  y=\frac{1}{\mu(x)}\left[\int\mu(x)\,Q(x)\,dx+c\right]
+\end{equation}
+olur. Ayrıca $x_0\in I$ için $y(x_0)=y_0$ koşulunu sağlayan tek bir çözüm vardır ve
+bu çözüm bütün $I$ aralığında tanımlıdır.
+\end{teorem}
+
+\begin{yontem}[Lineer denklemi çözme]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Denklem $y'$'nün katsayısı $1$ olacak biçimde yazılır; $P$ ve $Q$ okunur.
+  \item $\mu=e^{\int P\,dx}$ hesaplanır (integral sabiti alınmaz).
+  \item Denklem $(\mu y)'=\mu Q$ biçiminde yazılıp integrali alınır.
+\end{enumerate}
+$\displaystyle\int\mu Q\,dx$ temel fonksiyonlarla yazılamıyorsa çözüm
+$\displaystyle\int_{x_0}^x\mu(t)\,Q(t)\,dt$ integraliyle bırakılır.
+\end{yontem}
+
+\begin{ornek}[Sabit katsayılı][orn:lin1]
+$y'-3y=e^x$ denklemini çözünüz.
+
+\cozum $P=-3$, $\mu=e^{-3x}$. $\big(e^{-3x}y\big)'=e^{-3x}e^x=e^{-2x}$ olur.
+İntegral alınırsa $e^{-3x}y=-\tfrac12e^{-2x}+c$, yani
+\[
+  y=c\,e^{3x}-\tfrac12e^x\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Değişken katsayılı][orn:lin2]
+$x>0$ için $y'+\dfrac{2x+1}{x}\,y=e^{-2x}$ denklemini çözünüz.
+
+\cozum $\displaystyle\int\Big(2+\frac1x\Big)dx=2x+\ln x$ olduğundan $\mu=x\,e^{2x}$.
+$\big(x\,e^{2x}y\big)'=x$ olur ve
+\[
+  y=e^{-2x}\Big(\frac x2+\frac cx\Big)\formulbitti
+\]
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=11cm,height=6.2cm,xmin=-0.3,xmax=6.4,ymin=-2.6,ymax=3.4,
+    xlabel=$x$,ylabel=$y$,xtick={1,2,3,4,5,6},ytick={-2,-1,1,2,3}]
+  \pgfplotsinvokeforeach{-2.2,-1.2,0.8,2,3.4}{%
+    \addplot[adnmavi!70,domain=0:6.3,samples=90]{(sin(deg(x))-cos(deg(x)))/2+#1*exp(-x)};}
+  \addplot[adnkirmizi,line width=1.6pt,domain=0:6.3,samples=90]{(sin(deg(x))-cos(deg(x)))/2};
+\end{axis}
+\end{tikzpicture}
+\caption[Lineer bir denklemin çözümleri]{$y'+y=\sin x$ denkleminin çözümleri
+$y=\tfrac12(\sin x-\cos x)+c\,e^{-x}$. $c\,e^{-x}$ terimi söndüğü için bütün
+çözümler kırmızı özel çözüme yaklaşır.}
+\label{fig:lineer}
+\end{figure}
+
+\begin{ornek}[$x$'in fonksiyon sayılması][orn:lin3]
+$y>0$ için $\big(x+y^3\big)\,y'=y$ denklemini çözünüz.
+
+\cozum Denklem $y$'ye göre lineer değildir. $y>0$ olduğundan $y'\neq0$'dır; dolayısıyla $y(x)$ yerel
+olarak terslenebilir ve $x$, $y$'nin fonksiyonu sayılabilir:
+\[
+  \tur xy=\frac{x+y^3}{y}\quad\Longrightarrow\quad \tur xy-\frac1y\,x=y^2
+\]
+$x$'e göre lineer bir denklem olur. $\mu=e^{-\ln y}=1/y$ ile
+$\Big(\dfrac xy\Big)'=y$, yani
+\[
+  x=\frac{y^3}{2}+c\,y\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bernoulli Denklemi}
+\label{sec:bernoulli}
+
+\begin{tanim}[Bernoulli denklemi][tan:bernoulli]
+$n$ bir reel sayı olmak üzere
+\begin{equation}\label{eq:bernoulli}
+  y'+P(x)\,y=Q(x)\,y^n
+\end{equation}
+biçimindeki denkleme \terim{Bernoulli denklemi} denir.
+\end{tanim}
+
+$n=0$ ise denklem lineer, $n=1$ ise ayrılabilirdir. Diğer $n$ değerlerinde
+denklem lineer değildir, ama basit bir dönüşüm onu lineer yapar.
+
+\begin{teorem}[Bernoulli dönüşümü][teo:bernoulli]
+$n\ne0,1$ olsun. $y>0$ olan bir aralıkta ($n$ tam sayı ise $y\neq0$ yeterlidir) $v=y^{1-n}$ dönüşümü
+\eqref{eq:bernoulli} denklemini
+\begin{equation}\label{eq:bernlin}
+  v'+(1-n)P(x)\,v=(1-n)Q(x)
+\end{equation}
+lineer denklemine dönüştürür.
+\end{teorem}
+
+\noindent\textit{Kanıt.} \eqref{eq:bernoulli} denklemi $y^{-n}$ ile çarpılırsa
+$y^{-n}y'+P\,y^{1-n}=Q$ olur. $v'=(1-n)\,y^{-n}y'$ olduğundan
+$\dfrac{1}{1-n}\,v'+P\,v=Q$ bulunur. İki yan $1-n$ ile çarpılır. \hfill$\square$
+
+$n>0$ ise $y\equiv0$ da \eqref{eq:bernoulli}'nin bir çözümüdür ve ayrıca yazılır. $0<n<1$ ise öteki
+çözümler $y=0$ ile birleştirilebilir (Kısım~\ref{sec:birlestirme}); örneğin $x\le a$ için $0$, $x>a$ için
+$\tfrac14(x-a)^2$ fonksiyonu $y'=\sqrt y$ denkleminin bir çözümüdür.
+
+\begin{ornek}[$n=3$][orn:ber1]
+$y'+y=x\,y^3$ denklemini çözünüz.
+
+\cozum $n=3$, $v=y^{-2}$. \eqref{eq:bernlin}'den $v'-2v=-2x$. $\mu=e^{-2x}$ ile
+\[
+  \big(e^{-2x}v\big)'=-2x\,e^{-2x}\ \Longrightarrow\
+  e^{-2x}v=\big(x+\tfrac12\big)e^{-2x}+c .
+\]
+Buradan $\dfrac{1}{y^2}=x+\dfrac12+c\,e^{2x}$ bulunur. $y^{-n}$ ile çarparken ($n>0$)
+kaybolan $y\equiv0$ da bir çözümdür. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[$n=2$][orn:ber2]
+$x>0$ için $x\,y'-y=-y^2$ denklemini çözünüz.
+
+\cozum $y'-\dfrac1x\,y=-\dfrac1x\,y^2$ ve $v=y^{-1}$ ile $v'+\dfrac1x\,v=\dfrac1x$,
+yani $(xv)'=1$ olur. $xv=x+c$ ve
+\[
+  y=\frac{x}{x+c}
+\]
+bulunur; $y\equiv0$ da çözümdür. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Özel Dönüşümler}
+\label{sec:donusum}
+
+Bazı denklemler uygun bir değişken değiştirmeyle bilinen bir tipe dönüşür.
+
+\subsection{\texorpdfstring{$y'=f(ax+by+c)$}{y'=f(ax+by+c)} tipi}
+$b\neq0$ ise $z=ax+by+c$ alınır. $z'=a+b\,y'$ olduğundan $z'=a+b\,f(z)$
+ayrılabilir denklemi bulunur.
+
+\begin{ornek}[Doğrusal argüman][orn:don1]
+$y'=(x+y)^2$ denklemini çözünüz.
+
+\cozum $z=x+y$ ile $z'=1+z^2$, yani $\dfrac{dz}{1+z^2}=dx$ ve $z=\tan(x+c)$ olur.
+Buradan $y=\tan(x+c)-x$. \cozumbitti
+\end{ornek}
+
+\subsection{Doğrusal katsayılı denklemler}
+\begin{teorem}[Doğrusal katsayılı denklem][teo:dogrusal]
+$(a_1x+b_1y+c_1)\,dx+(a_2x+b_2y+c_2)\,dy=0$ denkleminde
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $a_1b_2-a_2b_1\ne0$ ise $(h,k)$, $a_1h+b_1k+c_1=0$, $a_2h+b_2k+c_2=0$
+        sisteminin çözümü olmak üzere $x=X+h$, $y=Y+k$ dönüşümü denklemi homojen yapar.
+  \item $a_1b_2-a_2b_1=0$ ve $b_1\neq0$ ise $z=a_1x+b_1y$ dönüşümü denklemi
+        ayrılabilir yapar.
+\end{enumerate}
+\end{teorem}
+
+Birinci durumda iki doğru $(h,k)$ noktasında kesişir; dönüşüm orijini bu
+noktaya taşır ve sabit terimler kaybolur. İkinci durumda doğrular paraleldir ya da çakışır;
+$a_2x+b_2y$, $a_1x+b_1y$'nin bir katıdır. $a_1b_2-a_2b_1=0$ ve $b_1=0$ ise ya $a_1=0$ ya da $b_2=0$'dır.
+$b_2=0$ ise denklem doğrudan ayrılabilir, $a_1=0$ ve $b_2\neq0$ ise $z=a_2x+b_2y$ alınır.
+
+\begin{ornek}[Paralel doğrular][orn:don2]
+$(x+2y+3)\,dx+(2x+4y-1)\,dy=0$ denklemini çözünüz.
+
+\cozum $1\cdot4-2\cdot2=0$: ikinci durum. $z=x+2y$ ile $dy=\tfrac12(dz-dx)$ ve
+\[
+  (z+3)\,dx+(2z-1)\,\tfrac12(dz-dx)=0\ \Longrightarrow\ 7\,dx+(2z-1)\,dz=0 .
+\]
+İntegral $7x+z^2-z=c$ verir. $z=x+2y$ yazılıp düzenlenirse
+\[
+  x^2+4xy+4y^2+6x-2y=c\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Kesişen doğrular][orn:don3]
+$(x-2y+1)\,dx+(4x-3y-6)\,dy=0$ denklemini çözünüz.
+
+\cozum $1\cdot(-3)-4\cdot(-2)=5\ne0$. $h-2k+1=0$, $4h-3k-6=0$ sisteminden $h=3$,
+$k=2$. $x=X+3$, $y=Y+2$ ile $(X-2Y)\,dX+(4X-3Y)\,dY=0$ homojen denklemi bulunur.
+$Y=vX$ yazılırsa
+\[
+  X\,\tur vX=\frac{2v-1}{4-3v}-v=\frac{3v^2-2v-1}{4-3v}
+  \ \Longrightarrow\ \frac{4-3v}{(3v+1)(v-1)}\,dv=\frac{dX}{X}
+\]
+olur. Basit kesirlere ayırırsak
+\[
+  \frac{4-3v}{(3v+1)(v-1)}=\frac{1}{4(v-1)}-\frac{15}{4(3v+1)} .
+\]
+İntegral alıp $4$ ile çarparsak
+$\ln\abs{v-1}-5\ln\abs{3v+1}=4\ln\abs X+c_1$, yani $v-1=c\,X^4(3v+1)^5$ bulunur.
+$v=Y/X$ yazıp $X$ ile çarparsak $Y-X=c\,(3Y+X)^5$ elde edilir. Eski değişkenlerle
+\[
+  y-x+1=c\,(x+3y-9)^5
+\]
+bulunur. Bölme sırasında kaybolan $v=1$ çözümü $c=0$ ile içerilir; $v=-\tfrac13$'ten gelen
+$x+3y-9=0$ doğrusu ise formülün dışında kalan bir çözümdür. \cozumbitti
+\end{ornek}
+
+\subsection{Denkleme özgü dönüşümler}
+Genel bir kural yoktur. Denklemde $h(y)$ ile türevi $h'(y)\,y'$ birlikte görünüyorsa $v=h(y)$
+dönüşümü denenir.
+
+\begin{ornek}[Türevi görünen fonksiyon][orn:don4]
+$x>0$ için $x\,y'\cos y+\sin y=x^2$ denklemini çözünüz.
+
+\cozum $(\sin y)'=y'\cos y$ olduğundan $v=\sin y$ alalım: $x\,v'+v=x^2$. Sol taraf
+$(xv)'$'dür; $xv=\tfrac13x^3+c$ ve
+\[
+  \sin y=\frac{x^2}{3}+\frac cx
+\]
+bulunur. Bu bağıntı, sağ tarafın mutlak değerinin $1$'den küçük olduğu aralıklarda reel çözüm
+verir; $y$ çekilirken başlangıç koşuluna uyan ters sinüs dalı seçilir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Riccati Denklemi}
+\label{sec:riccati}
+
+\begin{tanim}[Riccati denklemi][tan:riccati]
+\begin{equation}\label{eq:riccati}
+  y'=A(x)\,y^2+B(x)\,y+C(x)
+\end{equation}
+biçimindeki denkleme \terim{Riccati denklemi} denir.
+\end{tanim}
+
+$A\equiv0$ ise denklem lineer, $C\equiv0$ ise Bernoulli denklemidir. Genel
+durumda Riccati denkleminin çözümünü veren bir formül yoktur. Ama \emph{bir} özel
+çözüm biliniyorsa genel çözüm bulunabilir.
+
+\begin{teorem}[Bir özel çözümden genel çözüme][teo:riccati1]
+$y_1$, \eqref{eq:riccati} denkleminin bir çözümü ise $y=y_1+\dfrac1v$ dönüşümü
+denklemi
+\begin{equation}\label{eq:riclin}
+  v'+\big(2A\,y_1+B\big)v=-A
+\end{equation}
+lineer denklemine dönüştürür.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $y'=y_1'-\dfrac{v'}{v^2}$ yerine yazılırsa
+\[
+  y_1'-\frac{v'}{v^2}=A\Big(y_1^2+\frac{2y_1}{v}+\frac1{v^2}\Big)+B\Big(y_1+\frac1v\Big)+C .
+\]
+$y_1'=Ay_1^2+By_1+C$ olduğundan bu terimler sadeleşir:
+$-\dfrac{v'}{v^2}=\dfrac{2Ay_1+B}{v}+\dfrac{A}{v^2}$. İki yan $-v^2$ ile çarpılır.
+\hfill$\square$
+
+\begin{ornek}[Riccati denklemi][orn:ric1]
+$y_1=1$'in $y'=(1-x)y^2+(2x-1)y-x$ denkleminin bir çözümü olduğunu görüp genel
+çözümü bulunuz.
+
+\cozum $(1-x)+(2x-1)-x=0=y_1'$. $A=1-x$, $B=2x-1$ ile
+$2Ay_1+B=2-2x+2x-1=1$ olur ve \eqref{eq:riclin}
+\[
+  v'+v=x-1\ \Longrightarrow\ v=x-2+c\,e^{-x}
+\]
+verir. Genel çözüm $y=1+\dfrac{1}{x-2+c\,e^{-x}}$'tir; ayrıca $y=1$ de çözümdür. \cozumbitti
+\end{ornek}
+
+\begin{teorem}[İki özel çözümden genel çözüme][teo:riccati2]
+$y_1$ ve $y_2$, \eqref{eq:riccati} denkleminin iki farklı çözümü ise genel çözüm
+\begin{equation}\label{eq:ric2}
+  \frac{y-y_1}{y-y_2}=c\,\exp\Big(\int A(x)\,\big(y_1-y_2\big)\,dx\Big)
+\end{equation}
+bağıntısıyla verilir.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $y'-y_1'=A(y^2-y_1^2)+B(y-y_1)$ olduğundan
+$\dfrac{(y-y_1)'}{y-y_1}=A(y+y_1)+B$ olur. Aynı eşitlik $y_2$ için yazılıp taraf tarafa
+çıkarılırsa
+\[
+  \tur{}{x}\ln\left|\frac{y-y_1}{y-y_2}\right|=A\,(y_1-y_2)
+\]
+bulunur; integral alınır. $y_1$ çözümü $c=0$ ile içerilir, $y_2$ ayrıca yazılır. \hfill$\square$
+
+\begin{ornek}[Özel çözüm arama][orn:ric2]
+$x>0$ için $y'=\dfrac{y^2}{x^2}+\dfrac{5y}{x}+4$ denklemini çözünüz.
+
+\cozum $y=ax$ biçiminde bir çözüm arayalım: $a=a^2+5a+4$, yani $(a+2)^2=0$, $a=-2$.
+Bu biçimdeki tek çözüm $y_1=-2x$'tir. $A=1/x^2$, $B=5/x$ ile
+\[
+  2Ay_1+B=-\frac4x+\frac5x=\frac1x,\qquad v'+\frac1x\,v=-\frac1{x^2}
+\]
+olur. $(xv)'=-\dfrac1x$ ve $v=\dfrac{c-\ln x}{x}$ bulunur. O hâlde
+\[
+  y=-2x+\frac{x}{c-\ln x}
+\]
+ve ayrıca $y=-2x$. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[İki özel çözümle][orn:ric3]
+$x>0$ için $x^2y'+xy+4=x^2y^2$ denklemini çözünüz.
+
+\cozum $y'=y^2-\dfrac yx-\dfrac4{x^2}$. $y=a/x$ denersek
+$-\dfrac{a}{x^2}=\dfrac{a^2-a-4}{x^2}$, yani $a^2=4$: $y_1=-\dfrac2x$, $y_2=\dfrac2x$.
+$A=1$ ve $y_1-y_2=-\dfrac4x$ olduğundan \eqref{eq:ric2}
+\[
+  \frac{y+2/x}{y-2/x}=\frac{xy+2}{xy-2}=c\,x^{-4}
+\]
+verir; ayrıca $y=\dfrac2x$ de çözümdür. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Hangi Yöntem?}
+\label{sec:hangi}
+
+Bir denklem birden çok tipe girebilir; bu durumda en kolay yol seçilir.
+Şekil~\ref{fig:karar}'teki sıra çoğu zaman en kısa yolu verir.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+   soru/.style={draw=adnmavi,fill=adnacikmavi,rounded corners=2pt,align=center,
+             text width=6.3cm,minimum height=0.8cm},
+   yol/.style={draw=adnyesil,fill=adnacikyesil,rounded corners=2pt,align=center,
+             text width=4.9cm,minimum height=0.8cm}]
+  \node[soru] (a) {$x$'li ve $y$'li kısımlar ayrılıyor mu?};
+  \node[soru,below=0.42cm of a] (b) {$y'+P(x)y=Q(x)$ (ya da $x$'e göre) mi?};
+  \node[soru,below=0.42cm of b] (c) {Sağ tarafta $y^n$ mi var?};
+  \node[soru,below=0.42cm of c] (d) {$M$, $N$ aynı dereceden homojen mi?};
+  \node[soru,below=0.42cm of d] (e) {$M_y=N_x$ mi?};
+  \node[soru,below=0.42cm of e] (f) {Özel çözümü bilinen Riccati mi?};
+  \node[soru,below=0.42cm of f] (g) {Hiçbiri};
+  \node[yol,right=1.4cm of a] (A) {Ayır, integral al};
+  \node[yol,right=1.4cm of b] (B) {$\mu=e^{\int P\,dx}$};
+  \node[yol,right=1.4cm of c] (C) {Bernoulli: $v=y^{1-n}$};
+  \node[yol,right=1.4cm of d] (D) {$y=vx$};
+  \node[yol,right=1.4cm of e] (E) {$u_x=M$, $u_y=N$};
+  \node[yol,right=1.4cm of f] (F) {$y=y_1+1/v$};
+  \node[yol,right=1.4cm of g] (G) {İntegral çarpanı ya da dönüşüm ara};
+  \foreach \i/\j in {a/A,b/B,c/C,d/D,e/E,f/F}
+    \draw[->,adnyesil,thick] (\i) -- node[above,font=\scriptsize]{evet} (\j);
+  \draw[->,thick] (g) -- (G);
+  \foreach \i/\j in {a/b,b/c,c/d,d/e,e/f,f/g}
+    \draw[->,adnkirmizi,thick] (\i) -- node[right,font=\scriptsize]{hayır} (\j);
+\end{tikzpicture}
+\caption{Birinci basamaktan denklemler için karar şeması}
+\label{fig:karar}
+\end{figure}
+
+\begin{ornek}[Aynı denklem, iki yol][orn:ikiyol]
+$x>0$ için $(x-y)\,dx+x\,dy=0$ denklemini iki farklı yolla çözünüz.
+
+\cozum \emph{Lineer.} $y'-\dfrac1x\,y=-1$, $\mu=\dfrac1x$: $\Big(\dfrac yx\Big)'=-\dfrac1x$,
+yani $y=x(c-\ln x)$.
+
+\emph{Homojen.} $y'=\dfrac yx-1$ ve $y=vx$ ile $x\,v'=-1$, $v=c-\ln x$; aynı sonuç.
+\cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\needspace{24\baselineskip}
+\section{Bölüm Özeti}
+\label{sec:ozet2}
+
+\begin{ozet}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Birinci basamaktan denklem tipleri}
+\label{tab:birinci}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+  \toprule
+  Tip & Biçim & Yöntem \\
+  \midrule
+  Ayrılabilir & $y'=g(x)h(y)$ & Ayırıp integral alma; $h(y_0)=0$ çözümleri ayrıca \\
+  Homojen & $y'=g(y/x)$ & $y=vx$ \\
+  Tam & $M_y=N_x$ & $u_x=M$, $u_y=N$; $u=c$ \\
+  Tam değil & $M_y\ne N_x$ & $\mu(x)$, $\mu(y)$ ya da $x^my^n$ \\
+  Lineer & $y'+Py=Q$ & $\mu=e^{\int P\,dx}$, $(\mu y)'=\mu Q$ \\
+  Bernoulli & $y'+Py=Qy^n$ & $v=y^{1-n}$ \\
+  Doğrusal argüman & $y'=f(ax+by+c)$ & $z=ax+by+c$ \\
+  Riccati & $y'=Ay^2+By+C$ & $y=y_1+1/v$ \\
+  \bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma2}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Ayrılabilir denklemler}
+
+\begin{alistirma}{1}
+$(xy+2x+y+2)\,dx+(x^2+2x)\,dy=0$ denklemini çözünüz.
+\cevap{$(x^2+2x)(y+2)^2=c$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y'=2x(1+y^2)$, $y(0)=1$ problemini çözünüz.
+\cevap{$y=\tan\big(x^2+\tfrac\pi4\big)$, $\abs x<\tfrac{\sqrt\pi}2$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x\sin y\,dx+(x^2+1)\cos y\,dy=0$, $y(1)=\tfrac\pi4$ problemini çözünüz.
+\cevap{$(x^2+1)\sin^2y=1$; $y=\arctan\dfrac1x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x\,y'=y^2-1$ denkleminin bütün çözümlerini bulunuz. Ayırma sırasında hangi
+çözümler kaybolur?
+\cevap{$y=\dfrac{1+cx^2}{1-cx^2}$ ve $y=-1$. Kaybolanlar $y=\pm1$; $y=1$, $c=0$ ile
+geri gelir.}
+\end{alistirma}
+
+\subsection*{Homojen denklemler}
+
+\begin{alistirma}{1}
+$(x+y)\,dx-x\,dy=0$ denklemini çözünüz.
+\cevap{$y=x\ln\abs x+cx$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(x^2+3y^2)\,dx-2xy\,dy=0$, $y(1)=2$ problemini çözünüz.
+\cevap{$x^2+y^2=5x^3$; $y=x\sqrt{5x-1}$, $x>\tfrac15$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x\,y'=y+x\,e^{-y/x}$ denklemini çözünüz.
+\cevap{$y=x\ln(\ln x+c)$.}
+\end{alistirma}
+
+\subsection*{Tam denklemler}
+
+\begin{alistirma}{1}
+$(2xy+1)\,dx+(x^2+4y)\,dy=0$ denklemini çözünüz.
+\cevap{$x^2y+x+2y^2=c$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$(2xy-3)\,dx+(x^2+4y)\,dy=0$, $y(1)=2$ problemini çözünüz.
+\cevap{$x^2y-3x+2y^2=7$; $y=\tfrac14\big(-x^2+\sqrt{x^4+24x+56}\,\big)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(x^2+3xy)\,dx+(Ax^2+4y)\,dy=0$ denklemini tam yapan $A$ değerini bulup denklemi
+çözünüz.
+\cevap{$A=\tfrac32$; $\tfrac13x^3+\tfrac32x^2y+2y^2=c$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$(x^3+xy^2)\,dx+N(x,y)\,dy=0$ denklemini tam yapan bütün $N$ fonksiyonlarını
+bulunuz ve denklemi çözünüz.
+\cevap{$N=x^2y+\varphi(y)$; $\tfrac14x^4+\tfrac12x^2y^2+\int\varphi(y)\,dy=c$.}
+\end{alistirma}
+
+\subsection*{İntegral çarpanları}
+
+\begin{alistirma}{2}
+$(x^2+y^2+x)\,dx+y\,dy=0$ denklemini çözünüz.
+\cevap{$\mu=e^{2x}$; $(x^2+y^2)\,e^{2x}=c$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(2xy^2+y)\,dx+(2y^3-x)\,dy=0$ denklemini çözünüz.
+\cevap{$\mu=y^{-2}$; $x^2+\dfrac xy+y^2=c$. ($y=0$ da çözümdür.)}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(4x+3y^2)\,dx+2xy\,dy=0$ denkleminin $x^n$ biçiminde bir integral çarpanı
+bulup denklemi çözünüz.
+\cevap{$n=2$; $x^4+x^3y^2=c$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$(3y+4xy^2)\,dx+(2x+3x^2y)\,dy=0$ denkleminin $x^my^n$ biçiminde bir integral
+çarpanı bulup denklemi çözünüz.
+\cevap{$\mu=x^2y$; $x^3y^2+x^4y^3=c$.}
+\end{alistirma}
+
+\subsection*{Lineer denklemler}
+
+\begin{alistirma}{1}
+$x>0$ için $y'+\dfrac3x\,y=6x^2$ denklemini çözünüz.
+\cevap{$y=x^3+c\,x^{-3}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(x^2+1)\,y'+4xy=x$ denklemini çözünüz. $x\to\infty$ iken çözümler nereye gider?
+\cevap{$y=\tfrac14+\dfrac{c}{(x^2+1)^2}$; hepsi $\tfrac14$'e yaklaşır.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\tur xt-x=\sin2t$, $x(0)=0$ problemini çözünüz.
+\cevap{$x=\tfrac25e^t-\tfrac15\sin2t-\tfrac25\cos2t$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$y'=\dfrac{y^2}{1-3xy}$ denklemini, $x$'i $y$'nin fonksiyonu sayarak çözünüz.
+\cevap{$x=\dfrac{1}{2y}+\dfrac{c}{y^3}$. ($y=0$ da çözümdür.)}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$f$ ve $g$, $y'+P(x)y=Q(x)$ denkleminin iki çözümü ise $f-g$'nin $y'+P(x)y=0$
+denkleminin bir çözümü olduğunu gösteriniz. Buradan genel çözümün yapısı
+hakkında ne söylenebilir?
+\cevap{$(f-g)'+P(f-g)=Q-Q=0$. Genel çözüm, bir özel çözüm ile homojen denklemin
+genel çözümünün toplamıdır.}
+\end{alistirma}
+
+\subsection*{Bernoulli denklemi ve dönüşümler}
+
+\begin{alistirma}{2}
+$x>0$ için $x\,y'+y=-2x^6y^4$ denklemini çözünüz.
+\cevap{$y^{-3}=2x^6+cx^3$; ayrıca $y=0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y'+\dfrac{y}{2x}=\dfrac{x}{y^3}$, $y(1)=2$ problemini çözünüz.
+\cevap{$y=\Big(x^2+\dfrac{15}{x^2}\Big)^{1/4}$, $x>0$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y'=(x+y+1)^2$ denklemini çözünüz.
+\cevap{$y=\tan(x+c)-x-1$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(3x-y+1)\,dx-(6x-2y-3)\,dy=0$ denklemini çözünüz.
+\cevap{$x-2y+\ln\abs{3x-y-2}=c$; ayrıca $y=3x-2$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$(x-2y-3)\,dx+(2x+y-1)\,dy=0$ denklemini çözünüz.
+\cevap{$\ln\big[(x-1)^2+(y+1)^2\big]+4\arctan\dfrac{y+1}{x-1}=c$.}
+\end{alistirma}
+
+\subsection*{Riccati denklemi}
+
+\begin{alistirma}{2}
+$y_1=x$'in $y'=-y^2+xy+1$ denkleminin bir çözümü olduğunu gösterip genel çözümü
+bulunuz.
+\cevap{$y=x+\dfrac{e^{-x^2/2}}{c+\int_0^xe^{-t^2/2}\,dt}$ ve $y=x$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x>0$ için $x^2y'=y^2+xy-x^2$ denkleminin $y=ax$ biçimindeki özel çözümlerini
+bulup genel çözümü yazınız.
+\cevap{$y=\pm x$; $\dfrac{y-x}{y+x}=c\,x^2$ ve $y=-x$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Exact Equations''}
+  {https://tutorial.math.lamar.edu/classes/de/Exact.aspx}
+  {Tam denklemler ve çözüm aralıkları (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Linear Equations''}
+  {https://tutorial.math.lamar.edu/classes/de/Linear.aspx}
+  {İntegral çarpanıyla lineer denklem çözümü, çok sayıda örnek (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Substitutions''}
+  {https://tutorial.math.lamar.edu/classes/de/Substitutions.aspx}
+  {Homojen denklemler ve doğrusal argümanlı dönüşümler (İngilizce).}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Exercises, ``First-Order ODE's''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_1ex/}
+  {Çözümleriyle birlikte ek alıştırmalar (İngilizce).}
+\end{kaynaklar}

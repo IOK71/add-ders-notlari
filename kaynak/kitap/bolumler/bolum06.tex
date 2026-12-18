@@ -1,0 +1,751 @@
+% =====================================================================
+%  BÖLÜM 6 — Homojen Olmayan Lineer Denklemler
+% =====================================================================
+\chapter{Homojen Olmayan Lineer Denklemler}
+\label{bol:homolmayan}
+
+Bu bölümde $Ly=f(x)$ denklemlerinin
+bir özel çözümünü bulmak için dört yol göreceğiz: belirsiz katsayılar, parametrelerin
+değişimi, operatörün çarpanlara ayrılması ve ters operatöre dayanan kısa yöntem.
+Bölümün sonunda değişken katsayılı önemli bir tipi, Cauchy--Euler denklemini
+sabit katsayılı bir denkleme dönüştüreceğiz.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Genel çözümü $y=y_h+y_p$ biçiminde kurmak,
+  \item Belirsiz katsayılar yöntemini, çakışma (rezonans) durumu dahil uygulamak,
+  \item Parametrelerin değişimi yöntemini her türlü sağ taraf için kullanmak,
+  \item $\dfrac1{L(D)}$ ters operatörüyle özel çözümü kısa yoldan bulmak ve paydanın
+        sıfır olduğu durumları çözmek,
+  \item Cauchy--Euler denklemini $x=e^t$ dönüşümüyle çözmek.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Homojen çözüm.} Karakteristik köklerden yazılır (Tablo~\ref{tab:kokler}).
+  \item \textbf{Cramer kuralı.} $W=\begin{vmatrix}a&b\\c&d\end{vmatrix}\neq0$ ise
+        $ax+by=0$, $cx+dy=k$ sisteminin çözümü $x=-\dfrac{bk}{W}$, $y=\dfrac{ak}{W}$'dir.
+  \item \textbf{Kaydırma.} $(D-a)\big[e^{ax}v\big]=e^{ax}Dv$ \eqref{eq:kaydirma}.
+  \item \textbf{Geometrik seri.} $\abs u<1$ ise $\dfrac1{1-u}=1+u+u^2+\cdots$.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Genel Çözümün Yapısı}
+\label{sec:homolmayanyapi}
+
+\begin{equation}\label{eq:nonhom}
+  a_0(x)\,y^{(n)}+a_1(x)\,y^{(n-1)}+\dots+a_n(x)\,y=f(x)
+\end{equation}
+denklemini kısaca $Ly=f$ diye yazalım. Bölüm boyunca $a_0,\dots,a_n$ ve $f$ fonksiyonlarının
+incelenen aralıkta sürekli, $a_0(x)\neq0$ olduğu varsayılacaktır. $Ly=0$'a denklemin \emph{homojen kısmı} denir.
+
+\begin{teorem}[Genel çözümün yapısı][teo:yapi]
+$y_p$, $Ly=f$ denkleminin herhangi bir çözümü ve $y_h$, $Ly=0$ denkleminin genel
+çözümü ise $Ly=f$ denkleminin genel çözümü
+\[
+  y=y_h+y_p
+\]
+olur.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $L(y_h+y_p)=0+f=f$ olduğundan $y_h+y_p$ bir çözümdür. Tersine $y$
+herhangi bir çözüm ise $L(y-y_p)=f-f=0$; yani $y-y_p$, homojen denklemin bir
+çözümüdür ve $y_h$'nin içindedir. \hfill$\square$
+
+$y_p$'ye \terim{özel çözüm}, $y_h$'ye \terim{tamamlayıcı çözüm} denir. Ayrıca
+$Ly_1=f_1$ ve $Ly_2=f_2$ ise $L(y_1+y_2)=f_1+f_2$ olur: sağ tarafın her terimi için
+ayrı bir özel çözüm bulunup toplanabilir.
+
+\begin{ornek}[Yapının kullanımı][orn:yapi]
+$y''-5y'+6y=1$ denklemini çözünüz.
+
+\cozum $r^2-5r+6=(r-2)(r-3)$, $y_h=c_1e^{2x}+c_2e^{3x}$. Sabit bir çözüm denersek
+$6y_p=1$, $y_p=\tfrac16$ bulunur: $y=c_1e^{2x}+c_2e^{3x}+\tfrac16$. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Belirsiz Katsayılar Yöntemi}
+\label{sec:belirsiz}
+
+Bu yöntem, \emph{sabit katsayılı} denklemlerde ve sağ taraf $x^n$, $e^{ax}$,
+$\sin bx$, $\cos bx$ fonksiyonlarının sonlu toplam ve çarpımlarından oluşuyorsa kullanılır ($n$ doğal sayı).
+Bu fonksiyonların ortak özelliği, türevlerinin aynı türden sonlu sayıda fonksiyonun
+lineer birleşimi olmasıdır. Dolayısıyla özel çözüm de aynı türden aranır.
+
+\begin{tanim}[Türev kümesi][tan:uc]
+Bir $f$ fonksiyonunun kendisinde ve bütün türevlerinde (sabit çarpanlar atılarak)
+görülen lineer bağımsız fonksiyonların kümesine $f$'nin \terim{türev kümesi} denir.
+Bu küme sonluysa $f$, belirsiz katsayılar yöntemine uygundur.
+\end{tanim}
+
+Başka bir deyişle $f,f',f'',\dots$ fonksiyonlarının gerdiği uzay sonlu boyutludur ve türev kümesi bu
+uzayın bir tabanıdır. Türev bu uzayı kendi içine götürür. Uzayda $Ly=0$'ın sıfırdan farklı bir çözümü
+yoksa özel çözüm aynı uzayda bulunur. Varsa uzay genişletilmelidir: $Dy=1$ denkleminde sağ tarafın
+türev kümesi $\{1\}$'dir, ama özel çözüm $y_p=x$ bu uzayda değildir. Aşağıdaki yöntemde $x$ ile çarpma
+adımı bu genişletmeyi yapar.
+
+\begin{table}[htbp]
+\centering
+\caption{Bazı fonksiyonların türev kümeleri}
+\label{tab:turevkumesi}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \toprule
+  Fonksiyon & Türev kümesi \\
+  \midrule
+  $x^n$ ($n$ doğal sayı) & $\{x^n,x^{n-1},\dots,x,1\}$ \\
+  $e^{ax}$ & $\{e^{ax}\}$ \\
+  $\sin bx$ ya da $\cos bx$ & $\{\sin bx,\cos bx\}$ \\
+  $x^2e^{3x}$ & $\{x^2e^{3x},xe^{3x},e^{3x}\}$ \\
+  $e^{-x}\sin2x$ & $\{e^{-x}\sin2x,e^{-x}\cos2x\}$ \\
+  $x\cos3x$ & $\{x\cos3x,x\sin3x,\cos3x,\sin3x\}$ \\
+  $\tan x,\ \ln x,\ \tfrac1x$ & sonsuz; yöntem uygulanamaz \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{yontem}[Belirsiz katsayılar]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $y_h$ bulunur.
+  \item Sağ taraftaki her terimin türev kümesi yazılır; başka bir kümenin içinde
+        kalan küme atılır.
+  \item Bir kümenin bir elemanı $y_h$'de bulunuyorsa o kümenin \emph{bütün} elemanları
+        $x$ ile çarpılır. Çakışma bitene kadar bu işlem yinelenir.
+  \item $y_p$, kalan bütün elemanların belirsiz katsayılı toplamı olarak yazılır.
+  \item $Ly_p=f$ eşitliğinde benzer terimlerin katsayıları karşılaştırılır.
+\end{enumerate}
+\end{yontem}
+
+\begin{ornek}[Çakışma yok][orn:uc1]
+$y''-2y'-3y=2e^x-10\sin x$ denklemini çözünüz.
+
+\cozum $r^2-2r-3=(r+1)(r-3)$: $y_h=c_1e^{-x}+c_2e^{3x}$. Kümeler $\{e^x\}$ ve
+$\{\sin x,\cos x\}$; $y_h$ ile çakışma yoktur. $y_p=Ae^x+B\sin x+C\cos x$ için
+\[
+  Ly_p=-4A\,e^x+(-4B+2C)\sin x+(-4C-2B)\cos x=2e^x-10\sin x .
+\]
+$-4A=2$; $-4B+2C=-10$, $-4C-2B=0$. Buradan $A=-\tfrac12$, $B=2$, $C=-1$ ve
+\[
+  y=c_1e^{-x}+c_2e^{3x}-\tfrac12e^x+2\sin x-\cos x\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Çakışma var][orn:uc2]
+$y''-3y'+2y=2x^2+e^x+2x\,e^x+4e^{3x}$ denklemini çözünüz.
+
+\cozum $y_h=c_1e^x+c_2e^{2x}$. Kümeler $\{x^2,x,1\}$, $\{e^x\}$, $\{xe^x,e^x\}$,
+$\{e^{3x}\}$. İkinci küme üçüncünün içindedir, atılır. Üçüncü kümedeki $e^x$, $y_h$'de
+bulunduğundan küme $x$ ile çarpılır: $\{x^2e^x,xe^x\}$. Artık çakışma yoktur:
+\[
+  y_p=Ax^2+Bx+C+Ee^{3x}+Fx^2e^x+Gxe^x .
+\]
+Polinom kısmı: $2A-3(2Ax+B)+2(Ax^2+Bx+C)=2x^2$ eşitliğinden $A=1$, $B=3$, $C=\tfrac72$.
+$e^{3x}$ kısmı: $(9-9+2)E=4$, $E=2$. $e^x$ kısmı için $L(x^2e^x)=(2-2x)e^x$ ve
+$L(xe^x)=-e^x$ olduğundan
+\[
+  -2F=2,\qquad 2F-G=1\ \Longrightarrow\ F=-1,\ G=-3 .
+\]
+Genel çözüm
+$y=c_1e^x+c_2e^{2x}+x^2+3x+\tfrac72+2e^{3x}-x^2e^x-3xe^x$'tir. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Rezonans][orn:uc3]
+$y''+y=2\cos x$, $y(0)=y'(0)=0$ problemini çözünüz.
+
+\cozum $y_h=c_1\cos x+c_2\sin x$; $\{\cos x,\sin x\}$ kümesi çakışır. $y_p=x(A\cos x+B\sin x)$
+için $Ly_p=-2A\sin x+2B\cos x$, yani $A=0$, $B=1$ ve $y_p=x\sin x$. Koşullar
+$c_1=c_2=0$ verir:
+\[
+  y=x\sin x .
+\]
+Sönümsüz bir sistemde dış kuvvetin frekansı sistemin kendi frekansına eşit olduğunda genlik
+sınırsız büyür; bu olaya \terim{rezonans} denir (Şekil~\ref{fig:rezonans}). $y'$ terimi içeren sönümlü
+sistemlerde genlik sınırlı kalır. \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=12cm,height=5.8cm,xmin=-0.5,xmax=26,ymin=-27,ymax=27,
+    xlabel=$x$,ylabel=$y$,xtick={6.283,12.566,18.85,25.13},
+    xticklabels={$2\pi$,$4\pi$,$6\pi$,$8\pi$},ytick={-20,20}]
+  \addplot[adnmavi,line width=1.3pt,domain=0:25.5,samples=260]{x*sin(deg(x))};
+  \addplot[adnkirmizi,dashed,domain=0:25.5,samples=2]{x};
+  \addplot[adnkirmizi,dashed,domain=0:25.5,samples=2]{-x};
+\end{axis}
+\end{tikzpicture}
+\caption[Rezonans]{Rezonans: $y''+y=2\cos x$ denkleminin $y=x\sin x$ çözümü $y=\pm x$
+doğruları arasında büyüyerek salınır.}
+\label{fig:rezonans}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Parametrelerin Değişimi Yöntemi}
+\label{sec:parametre}
+
+Belirsiz katsayılar yöntemi $\tan x$ ya da $\ln x$ gibi sağ taraflarda işe yaramaz.
+Lagrange'ın fikri şudur: $y_h=c_1y_1+c_2y_2$'deki sabitlerin yerine fonksiyonlar
+koyalım:
+\[
+  y_p=v_1(x)\,y_1(x)+v_2(x)\,y_2(x) .
+\]
+$a_0y''+a_1y'+a_2y=f$ denklemini düşünelim. İki bilinmeyen fonksiyon ve tek bir koşul
+olduğundan, ikinci koşulu biz seçebiliriz. Türev
+$y_p'=v_1y_1'+v_2y_2'+(v_1'y_1+v_2'y_2)$'dir; işi kolaylaştırmak için
+\begin{equation}\label{eq:par1}
+  v_1'y_1+v_2'y_2=0
+\end{equation}
+isteyelim. O zaman $y_p''=v_1y_1''+v_2y_2''+v_1'y_1'+v_2'y_2'$ olur ve denklemde
+\[
+  v_1\underbrace{(a_0y_1''+a_1y_1'+a_2y_1)}_{0}+v_2\underbrace{(a_0y_2''+a_1y_2'+a_2y_2)}_{0}
+  +a_0(v_1'y_1'+v_2'y_2')=f
+\]
+kalır; yani
+\begin{equation}\label{eq:par2}
+  v_1'y_1'+v_2'y_2'=\frac{f}{a_0} .
+\end{equation}
+\eqref{eq:par1}--\eqref{eq:par2} sisteminin determinantı $W(y_1,y_2)\neq0$'dır; Cramer
+kuralı çözümü verir.
+
+\begin{teorem}[Parametrelerin değişimi][teo:parametre]
+$y_1,y_2$, $a_0y''+a_1y'+a_2y=0$ denkleminin bağımsız çözümleri ve $W=W(y_1,y_2)$
+ise
+\begin{equation}\label{eq:parformul}
+  y_p=-y_1\int\frac{y_2\,f}{a_0W}\,dx+y_2\int\frac{y_1\,f}{a_0W}\,dx
+\end{equation}
+$a_0y''+a_1y'+a_2y=f$ denkleminin bir özel çözümüdür.
+\end{teorem}
+
+$n$.~basamaktan denklemde $y_p=\sum v_iy_i$ alınır ve $v_i'$ türevleri
+\[
+  \sum_iv_i'y_i^{(k)}=0\ \ (k=0,\dots,n-2),\qquad \sum_iv_i'y_i^{(n-1)}=\frac f{a_0}
+\]
+sisteminden bulunur. İntegral sabitlerini yazmaya gerek yoktur; onlar $y_h$'ye katılır.
+
+\begin{ornek}[$\tan x$][orn:par1]
+$-\tfrac\pi2<x<\tfrac\pi2$ için $y''+y=\tan x$ denklemini çözünüz.
+
+\cozum $y_1=\sin x$, $y_2=\cos x$, $W=-\sin^2x-\cos^2x=-1$. Sistem
+\[
+  v_1'\sin x+v_2'\cos x=0,\qquad v_1'\cos x-v_2'\sin x=\tan x
+\]
+$v_1'=\sin x$ ve $v_2'=-\dfrac{\sin^2x}{\cos x}=\cos x-\sec x$ verir. Buradan
+$v_1=-\cos x$, $v_2=\sin x-\ln(\sec x+\tan x)$ ve
+\[
+  y_p=-\cos x\sin x+\sin x\cos x-\cos x\ln(\sec x+\tan x)=-\cos x\ln(\sec x+\tan x) .
+\]
+Genel çözüm $y=c_1\sin x+c_2\cos x-\cos x\ln(\sec x+\tan x)$'tir. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Değişken katsayılı][orn:par2]
+$(x^2+1)y''-2x\,y'+2y=6(x^2+1)^2$ denklemini, homojen kısmın çözümünün
+$y_h=c_1x+c_2(x^2-1)$ olduğunu kullanarak çözünüz.
+
+\cozum $\dfrac f{a_0}=6(x^2+1)$. Sistem
+\[
+  x\,v_1'+(x^2-1)\,v_2'=0,\qquad v_1'+2x\,v_2'=6(x^2+1) .
+\]
+İkinci denklem $x$ ile çarpılıp birinci çıkarılırsa $(x^2+1)v_2'=6x(x^2+1)$, $v_2'=6x$,
+$v_2=3x^2$. Birinciden $v_1'=-6(x^2-1)$, $v_1=-2x^3+6x$. O hâlde
+\[
+  y_p=x(6x-2x^3)+3x^2(x^2-1)=x^4+3x^2,\qquad
+  y=c_1x+c_2(x^2-1)+x^4+3x^2\formulbitti
+\]
+\end{ornek}
+
+\begin{uyari}
+Sistemin ikinci satırında $f$ değil $f/a_0$ bulunur. Baş katsayı $1$ değilse bunu
+unutmak en sık yapılan hatadır.
+\end{uyari}
+
+% ---------------------------------------------------------------------
+\section{Operatörlerin Çarpanlara Ayrılması}
+\label{sec:carpan}
+
+Sabit katsayılı operatörler polinomlar gibi çarpılır:
+$(D-a)(D-b)=D^2-(a+b)D+ab=(D-b)(D-a)$. Böylece $n$.~basamaktan denklem, art arda çözülen
+$n$ tane \emph{birinci} basamaktan lineer denkleme ayrılır.
+
+\begin{yontem}[Çarpanları sırayla çözme]
+$(D-r_1)(D-r_2)\cdots(D-r_n)\,y=f$ denkleminde $u=(D-r_2)\cdots(D-r_n)\,y$ alınır.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $(D-r_1)\,u=f$ çözülür: $u=e^{r_1x}\displaystyle\int e^{-r_1x}f\,dx$.
+  \item Aynı işlem $u$'nun tanımına uygulanarak bir sonraki çarpan çözülür.
+  \item Son çarpandan $y$ bulunur.
+\end{enumerate}
+İntegral sabitleri yazılırsa doğrudan genel çözüm elde edilir.
+\end{yontem}
+
+\begin{ornek}[Sırayla çözme][orn:carp1]
+$y''-3y'+2y=e^{3x}$ denklemini operatörü çarpanlarına ayırarak çözünüz.
+
+\cozum $(D-1)(D-2)\,y=e^{3x}$, $u=(D-2)y$. $u'-u=e^{3x}$ denkleminden
+$(e^{-x}u)'=e^{2x}$, $u=\tfrac12e^{3x}+c_1e^x$. Şimdi $y'-2y=\tfrac12e^{3x}+c_1e^x$ için
+\[
+  (e^{-2x}y)'=\tfrac12e^x+c_1e^{-x}\ \Longrightarrow\
+  y=\tfrac12e^{3x}-c_1e^x+c_2e^{2x} .
+\]
+$-c_1$ yerine $c_1$ yazılabilir: $y=c_1e^x+c_2e^{2x}+\tfrac12e^{3x}$. \cozumbitti
+\end{ornek}
+
+\begin{uyari}
+Katsayılar değişkense çarpanların sırası önemlidir. Örneğin
+\[
+  (D-x)(D+x)\,y=y''+(1-x^2)\,y,\qquad (D+x)(D-x)\,y=y''-(1+x^2)\,y
+\]
+olur; çünkü $D(xy)=xy'+y$'dir.
+\end{uyari}
+
+\begin{ornek}[Değişken katsayılı çarpanlama][orn:carp2]
+$(D-x)(D+x)\,y=0$, yani $y''+(1-x^2)y=0$ denkleminin bir çözümünü bulunuz.
+
+\cozum Sağdaki çarpanın çözümü bütün denklemin de çözümüdür: $(D+x)y=0$, $y'=-xy$,
+$y=e^{-x^2/2}$. Gerçekten $y''=(x^2-1)e^{-x^2/2}$. İkinci çözüm basamak düşürmeyle
+bulunur. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Kısa Yöntem: Ters Operatörler}
+\label{sec:kisayontem}
+
+$L(D)\,y=f$ denkleminde, $L(D)$ sabit katsayılı bir operatör polinomu olsun. Bir özel
+çözümü
+\[
+  y_p=\frac{1}{L(D)}\,f(x)
+\]
+diye gösterelim. $\dfrac1{L(D)}f$, $L(D)$ uygulandığında $f$'yi veren \emph{herhangi}
+bir fonksiyondur; $y_h$'de bulunan terimler atılabilir. Bu bakımdan $\dfrac1{L(D)}$ gerçek anlamda
+bir ters fonksiyon değil, bir özel çözüm seçimini gösteren kısa bir yazımdır. En basit ters operatör integraldir:
+$\dfrac1Df=\displaystyle\int f\,dx$. Daha genel olarak
+\[
+  \frac{1}{D-a}\,f=e^{ax}\int e^{-ax}f\,dx .
+\]
+Bu kısımda sık karşılaşılan sağ taraflar için $y_p$'yi birkaç satırda veren kuralları
+göreceğiz. Her kuralın \emph{paydanın sıfır olduğu} bir hâli vardır; bu hâl, önceki
+kısımlardaki çakışma durumunun karşılığıdır.
+
+\subsection{\texorpdfstring{$f(x)=e^{ax}$}{f(x)=e\textasciicircum ax}}
+$D^ke^{ax}=a^ke^{ax}$ olduğundan $L(D)\,e^{ax}=L(a)\,e^{ax}$'tir. $L(a)\neq0$ ise iki yan
+$L(a)$'ya bölünür.
+
+\begin{teorem}[Üstel sağ taraf][teo:kisaustel]
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+  \item $L(a)\neq0$ ise $\dfrac{1}{L(D)}\,e^{ax}=\dfrac{e^{ax}}{L(a)}$.
+  \item $L(D)=(D-a)^k\,\varphi(D)$ ve $\varphi(a)\neq0$ ise
+        \[
+          \frac1{L(D)}\,e^{ax}=\frac{x^k}{k!}\,\frac{e^{ax}}{\varphi(a)}
+          =\frac{x^k\,e^{ax}}{L^{(k)}(a)} .
+        \]
+\end{enumerate}
+\end{teorem}
+
+\noindent\textit{Kanıt.} (a) yukarıda gösterildi. (b) \eqref{eq:kaydirma}'ten
+$(D-a)^k\Big[\dfrac{x^k}{k!}e^{ax}\Big]=e^{ax}D^k\dfrac{x^k}{k!}=e^{ax}$ bulunur. Operatörler yer
+değiştirebildiğinden
+\[
+  L(D)\Big[\frac{x^k}{k!}\frac{e^{ax}}{\varphi(a)}\Big]
+  =\varphi(D)\Big[\frac{e^{ax}}{\varphi(a)}\Big]=e^{ax} .
+\]
+$L(r)=(r-a)^k\varphi(r)$'nin $r=a$'daki $k$.~türevi $k!\,\varphi(a)$ olduğundan ikinci yazım
+da doğrudur. \hfill$\square$
+
+\begin{notkutusu}[Not (Payda sıfırsa)]
+$L(a)=0$ ise pay $x$ ile çarpılır, paydanın $D$'ye göre türevi alınıp yeniden $D=a$ yazılır;
+payda yine sıfırsa işlem yinelenir. $L(a)=L'(a)=\dots=L^{(k-1)}(a)=0$ ve $L^{(k)}(a)\neq0$ ise
+\[
+  \frac{1}{L(D)}\,e^{ax}=x^k\,\frac{e^{ax}}{L^{(k)}(a)}
+\]
+bulunur. Teorem~\ref{teo:kisaustel}'deki $a$ karmaşık bir sayı da olabilir.
+\end{notkutusu}
+
+\begin{ornek}[Üstel sağ taraf][orn:kisa1]
+Özel çözümleri bulunuz: (a) $(D^2-2D-3)y=e^{4x}$, (b) $(D^2-5D+6)y=e^{2x}$,
+(c) $(D-1)^2(D+3)\,y=8e^x$.
+
+\cozum (a) $L(4)=16-8-3=5$: $y_p=\tfrac15e^{4x}$.
+
+(b) $L(2)=0$, $L'(D)=2D-5$, $L'(2)=-1$: $y_p=\dfrac{x\,e^{2x}}{-1}=-x\,e^{2x}$.
+
+(c) $k=2$, $\varphi(D)=D+3$, $\varphi(1)=4$: $y_p=8\cdot\dfrac{x^2}{2!}\cdot\dfrac{e^x}{4}=x^2e^x$.
+\cozumbitti
+\end{ornek}
+
+\subsection{\texorpdfstring{$f(x)=\sin bx$}{f(x)=sin bx} ya da \texorpdfstring{$\cos bx$}{cos bx}}
+$D^2\sin bx=-b^2\sin bx$ ve $D^2\cos bx=-b^2\cos bx$ olduğundan, $L$'de yalnız $D^2$'nin
+kuvvetleri varsa $D^2$ yerine $-b^2$ yazılır.
+
+\begin{teorem}[Sinüs ve kosinüs][teo:kisasin]
+$b\neq0$ olsun. $\varphi(-b^2)\neq0$ ise
+\[
+  \frac{1}{\varphi(D^2)}\sin bx=\frac{\sin bx}{\varphi(-b^2)},\qquad
+  \frac{1}{\varphi(D^2)}\cos bx=\frac{\cos bx}{\varphi(-b^2)} .
+\]
+Payda sıfır olduğunda
+\[
+  \frac{1}{D^2+b^2}\,\sin bx=-\frac{x}{2b}\cos bx,\qquad
+  \frac{1}{D^2+b^2}\,\cos bx=\frac{x}{2b}\sin bx .
+\]
+\end{teorem}
+
+\noindent\textit{Kanıt.} İlk iki eşitlik açıktır. Son ikisi için $e^{ibx}=\cos bx+i\sin bx$'i
+kullanalım. $L(D)=D^2+b^2$, $L(ib)=0$, $L'(ib)=2ib$ olduğundan
+Teorem~\ref{teo:kisaustel}(b)
+\[
+  \frac{1}{D^2+b^2}e^{ibx}=\frac{x\,e^{ibx}}{2ib}
+  =\frac{x}{2b}\sin bx-i\,\frac{x}{2b}\cos bx
+\]
+verir. Reel kısım $\cos bx$'e, sanal kısım $\sin bx$'e karşılık gelir. \hfill$\square$
+
+$L$'de $D$'nin tek kuvvetleri de varsa önce $D^2\to-b^2$ yazılır; geriye kalan $mD+n$
+paydası, eşleniğiyle genişletilir:
+\[
+  \frac{1}{mD+n}=\frac{mD-n}{m^2D^2-n^2} .
+\]
+
+\begin{ornek}[Trigonometrik sağ taraf][orn:kisa2]
+Özel çözümleri bulunuz: (a) $(D^2+9)\,y=\cos2x$, (b) $(D^2+2D+2)\,y=\sin x$,
+(c) $(D^2+4)\,y=\sin2x$, (d) $(D^3+D)\,y=\cos x$.
+
+\cozum (a) $D^2\to-4$: $y_p=\tfrac15\cos2x$.
+
+(b) $D^2\to-1$:
+\[
+  y_p=\frac{1}{2D+1}\sin x=\frac{2D-1}{4D^2-1}\sin x=\frac{2\cos x-\sin x}{-5}
+  =\tfrac15(\sin x-2\cos x) .
+\]
+
+(c) $-4+4=0$; $b=2$ ile $y_p=-\dfrac x4\cos2x$.
+
+(d) $D(D^2+1)$: önce $\dfrac1D\cos x=\sin x$, sonra
+$\dfrac{1}{D^2+1}\sin x=-\dfrac x2\cos x$. \cozumbitti
+\end{ornek}
+
+\subsection{\texorpdfstring{$f(x)$}{f(x)} polinom}
+Polinomun yeterince yüksek türevleri sıfırdır. Bu yüzden $\dfrac1{L(D)}$, $D$'nin artan
+kuvvetlerine göre seriye açılıp yalnız gereken terimler alınabilir. Buradaki açılım biçimseldir;
+polinoma uygulandığında yalnız sonlu sayıda terim kaldığı için yakınsaklık sorunu yoktur.
+
+\begin{teorem}[Polinom sağ taraf][teo:kisapol]
+$L(0)\ne0$ ve $f$, $m$.~dereceden bir polinom olsun.
+$\dfrac1{L(D)}=b_0+b_1D+b_2D^2+\cdots$ açılımının ilk $m+1$ terimi alınarak
+\[
+  y_p=(b_0+b_1D+\dots+b_mD^m)\,f(x)
+\]
+bulunur. $L(0)=0$, yani $L(D)=D^k\varphi(D)$, $\varphi(0)\neq0$ ise önce
+$\dfrac1{\varphi(D)}f$ hesaplanır, sonra $k$ kez integral alınır.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $L(D)\,(b_0+\dots+b_mD^m)=1+D^{m+1}(\cdots)$ biçimindedir ve
+$D^{m+1}f=0$'dır. İkinci durumda $D^ky=\dfrac1{\varphi(D)}f$ olur. \hfill$\square$
+
+\begin{ornek}[Polinom sağ taraf][orn:kisa3]
+Özel çözümleri bulunuz: (a) $(D^2-3D+2)\,y=4x^2$, (b) $(D^3-D^2)\,y=x^2$.
+
+\cozum (a) $\dfrac{1}{2-3D+D^2}=\dfrac12\cdot\dfrac{1}{1-u}$, $u=\tfrac32D-\tfrac12D^2$.
+$1+u+u^2=1+\tfrac32D+\big(\tfrac94-\tfrac12\big)D^2+\cdots$ olduğundan
+\[
+  y_p=\tfrac12\Big(1+\tfrac32D+\tfrac74D^2\Big)4x^2=2x^2+6x+7 .
+\]
+
+(b) $L(0)=0$: $D^2(D-1)$. Önce
+\[
+  \frac{1}{D-1}x^2=-(1+D+D^2)\,x^2=-(x^2+2x+2) .
+\]
+İki kez integral alınırsa $y_p=-\Big(\dfrac{x^4}{12}+\dfrac{x^3}{3}+x^2\Big)$ bulunur.
+\cozumbitti
+\end{ornek}
+
+\subsection{\texorpdfstring{$f(x)=e^{ax}V(x)$}{f(x)=e\textasciicircum ax V(x)}}
+\begin{teorem}[Kaydırma kuralı][teo:kaydir]
+\[
+  \frac{1}{L(D)}\big[e^{ax}V(x)\big]=e^{ax}\,\frac{1}{L(D+a)}\,V(x) .
+\]
+\end{teorem}
+
+\noindent\textit{Kanıt.} $D\big[e^{ax}w\big]=e^{ax}(D+a)w$ olduğundan
+$L(D)\big[e^{ax}w\big]=e^{ax}L(D+a)w$. $w=\dfrac{1}{L(D+a)}V$ seçilirse sağ taraf $e^{ax}V$ olur.
+\hfill$\square$
+
+\begin{ornek}[Kaydırma kuralı][orn:kisa4]
+Özel çözümleri bulunuz: (a) $(D^2-4D+3)\,y=x\,e^{2x}$, (b) $(D-1)^2\,y=x^2e^x$,
+(c) $(D^2-2D+5)\,y=e^x\cos2x$.
+
+\cozum (a) $L(D+2)=(D+2)^2-4(D+2)+3=D^2-1$ ve $\dfrac{1}{D^2-1}x=-(1+D^2+\cdots)x=-x$:
+$y_p=-x\,e^{2x}$.
+
+(b) $L(D+1)=D^2$; payda $D=0$'da sıfırdır, iki kez integral alınır: $y_p=\tfrac1{12}x^4e^x$.
+
+(c) $L(D+1)=(D+1)^2-2(D+1)+5=D^2+4$ ve $\dfrac1{D^2+4}\cos2x=\dfrac x4\sin2x$ (payda sıfır):
+$y_p=\tfrac14x\,e^x\sin2x$. \cozumbitti
+\end{ornek}
+
+\begin{table}[htbp]
+\centering
+\caption{Kısa yöntemin kuralları}
+\label{tab:kisa}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+  \toprule
+  $f(x)$ & Payda sıfır değilse & Payda sıfırsa \\
+  \midrule
+  $e^{ax}$ & $\dfrac{e^{ax}}{L(a)}$ & $\dfrac{x^ke^{ax}}{L^{(k)}(a)}$ ($a$, $k$ katlı kök) \\[9pt]
+  $\sin bx$ & $D^2\to-b^2$ & $\dfrac{1}{D^2+b^2}\sin bx=-\dfrac{x}{2b}\cos bx$ \\[9pt]
+  $\cos bx$ & $D^2\to-b^2$ & $\dfrac{1}{D^2+b^2}\cos bx=\dfrac{x}{2b}\sin bx$ \\[9pt]
+  polinom & $\dfrac1{L(D)}$ seriye açılır & $D^k$ ayrılır, $k$ kez integral alınır \\[6pt]
+  $e^{ax}V(x)$ & $e^{ax}\dfrac{1}{L(D+a)}V$ & $V$ için yukarıdaki satırlar kullanılır \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{uyari}
+Kısa yöntem yalnız \emph{sabit katsayılı} denklemlerde geçerlidir ve yalnız bir özel
+çözüm verir. Genel çözüm için $y_h$ ayrıca eklenmelidir.
+\end{uyari}
+
+% ---------------------------------------------------------------------
+\section{Cauchy--Euler Denklemi}
+\label{sec:cauchyeuler}
+
+\begin{tanim}[Cauchy--Euler denklemi][tan:cauchyeuler]
+$a_0,\dots,a_n$ sabitler, $a_0\neq0$ olmak üzere
+\begin{equation}\label{eq:cauchyeuler}
+  a_0x^ny^{(n)}+a_1x^{n-1}y^{(n-1)}+\dots+a_{n-1}x\,y'+a_ny=f(x)
+\end{equation}
+denklemine \terim{Cauchy--Euler denklemi} denir. Her terimde $x$'in kuvveti türevin
+basamağına eşittir.
+\end{tanim}
+
+$x>0$ için $x=e^t$, $t=\ln x$ alalım ve $t$'ye göre türevi $\vartheta=\tur{}{t}$ ile
+gösterelim. Zincir kuralından $\tur yx=\dfrac1x\,\tur yt$, yani $x\,y'=\vartheta y$. Bir kez
+daha türev alınırsa
+\[
+  y''=-\frac1{x^2}\,\vartheta y+\frac1{x^2}\,\vartheta^2y
+  \quad\Longrightarrow\quad x^2y''=\vartheta(\vartheta-1)\,y .
+\]
+
+\begin{teorem}[Cauchy--Euler dönüşümü][teo:cauchyeuler]
+$x=e^t$ dönüşümüyle $x^ky^{(k)}=\vartheta(\vartheta-1)\cdots(\vartheta-k+1)\,y$ olur ve
+\eqref{eq:cauchyeuler}, $t$'ye göre sabit katsayılı bir denkleme dönüşür.
+\end{teorem}
+
+$x<0$ ise $t=\ln\abs x$ alınarak aynı bağıntılar elde edilir.
+
+Homojen denklemde doğrudan $y=x^m$ denemek de aynı sonucu verir, çünkü $x^m=e^{mt}$'dir.
+İkinci basamaktan $x^2y''+bx\,y'+cy=0$ için $m(m-1)+bm+c=0$ bulunur:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item farklı reel kökler: $y=c_1x^{m_1}+c_2x^{m_2}$,
+  \item çift kök: $y=(c_1+c_2\ln x)\,x^m$,
+  \item $\alpha\pm i\beta$: $y=x^\alpha\big[c_1\cos(\beta\ln x)+c_2\sin(\beta\ln x)\big]$.
+\end{itemize}
+
+\begin{ornek}[Homojen Cauchy--Euler][orn:ce1]
+$x>0$ için (a) $x^2y''-2x\,y'-4y=0$, (b) $x^2y''+5x\,y'+4y=0$, (c) $x^2y''+x\,y'+y=0$
+denklemlerini çözünüz.
+
+\cozum (a) $m^2-3m-4=0$, $m=4,-1$: $y=c_1x^4+c_2x^{-1}$.
+
+(b) $m^2+4m+4=0$, $m=-2$ çift: $y=(c_1+c_2\ln x)\,x^{-2}$.
+
+(c) $m^2+1=0$, $m=\pm i$: $y=c_1\cos(\ln x)+c_2\sin(\ln x)$. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Homojen olmayan][orn:ce2]
+$x>0$ için $x^2y''-2x\,y'+2y=x^3+x\ln x$ denklemini çözünüz.
+
+\cozum $x=e^t$ ile $(\vartheta^2-3\vartheta+2)\,y=e^{3t}+t\,e^t$. Karakteristik kökler $1$ ve
+$2$'dir. Kısa yöntemle $\dfrac{e^{3t}}{9-9+2}=\tfrac12e^{3t}$ ve
+\[
+  \frac{1}{(\vartheta-1)(\vartheta-2)}\,t\,e^t=e^t\frac{1}{\vartheta(\vartheta-1)}\,t
+  =e^t\,\frac1\vartheta\,(-t-1)=-e^t\Big(\frac{t^2}2+t\Big) .
+\]
+$t=\ln x$ yazılırsa
+\[
+  y=c_1x+c_2x^2+\tfrac12x^3-x\Big(\tfrac12(\ln x)^2+\ln x\Big)\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Hangi Yöntem?}
+\label{sec:hangi6}
+
+\begin{table}[htbp]
+\centering
+\caption{Özel çözüm yöntemlerinin karşılaştırılması}
+\label{tab:ozelyontem}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+  \toprule
+  Yöntem & Ne zaman? & Not \\
+  \midrule
+  Belirsiz katsayılar & Sabit katsayı; $x^n$, $e^{ax}$, $\sin$, $\cos$ & İntegral gerekmez,
+  bilinmeyen çok olabilir \\
+  Kısa yöntem & Aynı & En hızlısı; payda sıfırsa özel kural \\
+  Çarpanlara ayırma & Sabit katsayı, her $f$ & Art arda integral \\
+  Parametrelerin değişimi & Her lineer denklem, her $f$ & $y_h$ bilinmelidir; integraller zor
+  olabilir \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet6}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item $Ly=f$ denkleminin genel çözümü $y=y_h+y_p$'dir.
+  \item Belirsiz katsayılarda, $y_h$ ile çakışan küme çakışma bitene kadar $x$ ile çarpılır.
+  \item Parametrelerin değişiminde $v_1'y_1+v_2'y_2=0$, $v_1'y_1'+v_2'y_2'=f/a_0$
+        sistemi çözülür.
+  \item Kısa yöntemde $e^{ax}$ için $D\to a$, $\sin bx$ ve $\cos bx$ için $D^2\to-b^2$
+        yazılır. Payda sıfırsa Tablo~\ref{tab:kisa}'nin son sütunu kullanılır.
+  \item Cauchy--Euler denklemi $x=e^t$ ile sabit katsayılı olur.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma6}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Belirsiz katsayılar}
+
+\begin{alistirma}{1}
+$y''-3y'+2y=4x^2$ denklemini belirsiz katsayılar yöntemiyle çözünüz.
+\cevap{$y=c_1e^x+c_2e^{2x}+2x^2+6x+7$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y''-2y'-8y=4e^{2x}-21e^{-3x}$ denklemini çözünüz.
+\cevap{$y=c_1e^{4x}+c_2e^{-2x}-\tfrac12e^{2x}-3e^{-3x}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+2y'+5y=6\sin2x+7\cos2x$ denklemini çözünüz.
+\cevap{$y=e^{-x}(c_1\cos2x+c_2\sin2x)+2\sin2x-\cos2x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+y'-6y=10e^{2x}-18e^{3x}-6x-11$ denklemini çözünüz.
+\cevap{$y=c_1e^{2x}+c_2e^{-3x}+2x\,e^{2x}-3e^{3x}+x+2$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+y=3x^2-4\sin x$, $y(0)=0$, $y'(0)=1$ problemini çözünüz.
+\cevap{$y=6\cos x-\sin x+3x^2-6+2x\cos x$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$(D-1)^3(D^2+1)\,y=x^2e^x+3e^{2x}+x\sin x$ denkleminin özel çözümünün belirsiz katsayılı
+\emph{biçimini} yazınız (katsayıları hesaplamayınız).
+\cevap{$y_p=(Ax^5+Bx^4+Cx^3)e^x+E\,e^{2x}+(Fx^2+Gx)\cos x+(Hx^2+Kx)\sin x$.}
+\end{alistirma}
+
+\subsection*{Parametrelerin değişimi}
+
+\begin{alistirma}{2}
+$-\tfrac\pi2<x<\tfrac\pi2$ için $y''+y=\sec x$ denklemini çözünüz.
+\cevap{$y=c_1\cos x+c_2\sin x+\cos x\ln(\cos x)+x\sin x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$0<x<\pi$ için $y''+y=\cot x$ denklemini çözünüz.
+\cevap{$y=c_1\cos x+c_2\sin x+\sin x\ln(\csc x-\cot x)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $y''-2y'+y=e^x\ln x$ denklemini çözünüz.
+\cevap{$y=(c_1+c_2x)e^x+x^2e^x\big(\tfrac12\ln x-\tfrac34\big)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$y''+3y'+2y=\dfrac{1}{1+e^x}$ denklemini çözünüz.
+\cevap{$y=c_1e^{-x}+c_2e^{-2x}+(e^{-x}+e^{-2x})\ln(1+e^x)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x>0$ için $x^2y''-2x\,y'+2y=x^3\cos x$ denklemini çözünüz. (Homojen kısmın çözümleri
+$x$ ve $x^2$'dir.)
+\cevap{$y=c_1x+c_2x^2-x\cos x$.}
+\end{alistirma}
+
+\subsection*{Operatör yöntemleri}
+
+\begin{alistirma}{2}
+$(D-1)(D+2)\,y=e^x$ denklemini çarpanları sırayla çözerek çözünüz.
+\cevap{$y=c_1e^x+c_2e^{-2x}+\tfrac13x\,e^x$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+Kısa yöntemle birer özel çözüm bulunuz: (a) $(D^2-5D+6)y=e^{5x}$, (b) $(D^2+4)y=\sin3x$.
+\cevap{(a) $\tfrac16e^{5x}$; (b) $-\tfrac15\sin3x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Kısa yöntemle birer özel çözüm bulunuz (payda sıfırdır): (a) $(D-2)^3y=e^{2x}$,
+(b) $(D^2-D-6)y=e^{3x}$, (c) $(D^2+4)y=\cos2x$.
+\cevap{(a) $\tfrac16x^3e^{2x}$; (b) $\tfrac15x\,e^{3x}$; (c) $\tfrac14x\sin2x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Kısa yöntemle birer özel çözüm bulunuz: (a) $(D^2+D+1)y=x^2$, (b) $(D^3+D^2)y=x$.
+\cevap{(a) $x^2-2x$; (b) $\tfrac16x^3-\tfrac12x^2$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(D^2+3D+2)\,y=\cos x$ denkleminin bir özel çözümünü kısa yöntemle bulunuz.
+\cevap{$\tfrac1{10}(\cos x+3\sin x)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Kaydırma kuralıyla birer özel çözüm bulunuz: (a) $(D^2-4D+5)y=e^{2x}\cos x$,
+(b) $(D^2-1)y=x\,e^x$.
+\cevap{(a) $\tfrac12x\,e^{2x}\sin x$; (b) $\tfrac14(x^2-x)\,e^x$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$(D^2+b^2)^2y=\cos bx$ ($b\ne0$) denkleminin bir özel çözümünü $e^{ibx}$ yardımıyla
+bulunuz.
+\cevap{$y_p=-\dfrac{x^2}{8b^2}\cos bx$.}
+\end{alistirma}
+
+\subsection*{Cauchy--Euler denklemi}
+
+\begin{alistirma}{1}
+$x>0$ için $x^2y''+x\,y'-9y=0$ denklemini çözünüz.
+\cevap{$y=c_1x^3+c_2x^{-3}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x^2y''+3x\,y'+5y=0$ denklemini çözünüz.
+\cevap{$y=x^{-1}\big[c_1\cos(2\ln x)+c_2\sin(2\ln x)\big]$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x^2y''-3x\,y'+4y=x^2$ denklemini çözünüz.
+\cevap{$y=(c_1+c_2\ln x)\,x^2+\tfrac12x^2(\ln x)^2$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x>0$ için $x^3y'''-3x^2y''+6x\,y'-6y=x^4+x$ denklemini çözünüz.
+\cevap{$y=c_1x+c_2x^2+c_3x^3+\tfrac16x^4+\tfrac12x\ln x$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Undetermined Coefficients''}
+  {https://tutorial.math.lamar.edu/classes/de/UndeterminedCoefficients.aspx}
+  {Belirsiz katsayılar yöntemi, çok sayıda örnek (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Variation of Parameters''}
+  {https://tutorial.math.lamar.edu/classes/de/VariationofParameters.aspx}
+  {Parametrelerin değişimi yöntemi (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Euler Equations''}
+  {https://tutorial.math.lamar.edu/classes/de/EulerEquations.aspx}
+  {Cauchy--Euler denklemleri (İngilizce).}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Notes, ``Linear Differential Operators''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_o/}
+  {Kaydırma kuralı ve operatörlerle özel çözüm bulma (İngilizce).}
+\end{kaynaklar}

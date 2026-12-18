@@ -1,0 +1,598 @@
+% =====================================================================
+%  BÖLÜM 5 — Yüksek Basamaktan Lineer Homojen Denklemler
+% =====================================================================
+\chapter{Yüksek Basamaktan Lineer Homojen Denklemler}
+\label{bol:lineerhomojen}
+
+Lineer homojen denklemlerin çözümleri toplanıp sabitlerle çarpılınca yine çözüm elde
+edilir. Bu bölümde önce bu yapıyı kuracak, sonra basamak düşürme yöntemini ve sabit
+katsayılı denklemlerin eksiksiz çözümünü göreceğiz. Sağ tarafı sıfır olmayan
+denklemler bir sonraki bölümün konusudur.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Lineer denklemleri $D$ operatörüyle yazmak,
+  \item Fonksiyonların lineer bağımsızlığını Wronski determinantıyla incelemek,
+  \item $n$ bağımsız çözümden genel çözümü kurmak,
+  \item Bilinen bir çözümden ikincisini elde etmek (basamak düşürme),
+  \item Sabit katsayılı homojen denklemleri karakteristik denklemle çözmek.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Determinant.} $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$. $n$ bilinmeyenli
+        $n$ denklemden oluşan homojen bir lineer sistemin sıfırdan farklı çözümü olması için gerek ve
+        yeter koşul katsayılar determinantının sıfır olmasıdır.
+  \item \textbf{Euler formülü.} $e^{i\theta}=\cos\theta+i\sin\theta$.
+  \item \textbf{Polinom kökleri.} Reel katsayılı bir polinomun karmaşık kökleri
+        $a\pm ib$ eşlenik çiftler hâlinde bulunur. Tam sayı katsayılı, baş katsayısı $1$
+        olan bir polinomun rasyonel kökleri sabit terimin bölenleridir.
+  \item \textbf{Birinci basamaktan denklem.} $u'+P(x)u=0$ ise $u=c\,e^{-\int P\,dx}$.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Lineer Operatörler}
+\label{sec:operator}
+
+Türev almayı bir \emph{işlem} olarak düşünüp $D$ ile gösterelim: $Dy=y'$, $D^2y=y''$,
+\dots, $D^ny=y^{(n)}$. $a_0,\dots,a_n$ bir $I$ aralığında sürekli ve
+$a_0(x)\ne0$ olmak üzere
+\[
+  L=a_0(x)D^n+a_1(x)D^{n-1}+\dots+a_{n-1}(x)D+a_n(x)
+\]
+ifadesine $n$.~basamaktan \terim{lineer diferansiyel operatör} denir. Böylece
+\begin{equation}\label{eq:homn}
+  a_0(x)\,y^{(n)}+a_1(x)\,y^{(n-1)}+\dots+a_{n-1}(x)\,y'+a_n(x)\,y=0
+\end{equation}
+homojen denklemi kısaca $Ly=0$ biçiminde yazılır. Örneğin $y''+3x\,y'-7y=0$,
+$(D^2+3xD-7)\,y=0$ demektir.
+
+Toplamın türevi türevlerin toplamı olduğundan her $c_1,c_2$ sabiti için
+\[
+  L(c_1y_1+c_2y_2)=c_1\,Ly_1+c_2\,Ly_2
+\]
+eşitliği sağlanır. Bunun doğrudan sonucu şudur:
+
+\begin{teorem}[Süperpozisyon ilkesi][teo:super]
+$y_1,y_2,\dots,y_k$ fonksiyonları $Ly=0$ denkleminin çözümleri ise
+$c_1y_1+c_2y_2+\dots+c_ky_k$ lineer birleşimi de her $c_1,\dots,c_k$ için bir
+çözümdür.
+\end{teorem}
+
+\begin{ornek}[Süperpozisyon][orn:super]
+$x$, $x^2$ ve $x^4$ fonksiyonları $x>0$'da $x^3y'''-4x^2y''+8x\,y'-8y=0$ denkleminin
+çözümleridir. $y=c_1x+c_2x^2+c_3x^4$'ün de çözüm olduğunu doğrudan gösteriniz.
+
+\cozum $y'=c_1+2c_2x+4c_3x^3$, $y''=2c_2+12c_3x^2$, $y'''=24c_3x$ yerine yazılırsa
+\[
+  c_1x\,(8-8)+c_2x^2\,(-8+16-8)+c_3x^4\,(24-48+32-8)=0\formulbitti
+\]
+\end{ornek}
+
+\begin{uyari}
+Süperpozisyon ilkesi yalnızca \emph{lineer ve homojen} denklemler için geçerlidir.
+$y_1=e^x$ ve $y_2=1$, lineer olmayan $y\,y''-(y')^2=0$ denkleminin çözümleridir, ama
+$y=e^x+1$ değildir: $(e^x+1)e^x-e^{2x}=e^x\ne0$.
+\end{uyari}
+
+\begin{teorem}[Lineer BDP için varlık ve teklik][teo:lineervarlik]
+$a_0,\dots,a_n$ ve $b$ fonksiyonları $I$'da sürekli, $I$ üzerinde $a_0(x)\neq0$ ve
+$x_0\in I$ olsun. Her $k_0,\dots,k_{n-1}$ için
+\[
+  Ly=b(x),\qquad y(x_0)=k_0,\ y'(x_0)=k_1,\ \dots,\ y^{(n-1)}(x_0)=k_{n-1}
+\]
+probleminin \emph{bütün $I$ aralığında} tanımlı bir ve yalnız bir çözümü vardır.
+\end{teorem}
+
+Özel olarak $Ly=0$ denkleminin, bir noktada kendisi ve ilk $n-1$ türevi sıfır olan tek
+çözümü $y\equiv0$'dır. Kanıt için \cite{coddington} kaynağına bakılabilir.
+
+% ---------------------------------------------------------------------
+\section{Lineer Bağımsızlık ve Wronski Determinantı}
+\label{sec:wronski}
+
+$y''-y=0$ denkleminin $e^x$, $2e^x$ ve $e^{-x}$ çözümlerini düşünelim. $2e^x$, $e^x$'in
+yanında yeni bir bilgi taşımaz. Hangi çözümlerin gerçekten ``farklı'' olduğunu
+aşağıdaki kavram belirler.
+
+\begin{tanim}[Lineer bağımsızlık][tan:bagimsiz]
+$f_1,\dots,f_n$ fonksiyonları $I$'da tanımlı olsun. Hepsi birden sıfır olmayan
+$c_1,\dots,c_n$ sabitleri için, her $x\in I$'da
+\[
+  c_1f_1(x)+c_2f_2(x)+\dots+c_nf_n(x)=0
+\]
+oluyorsa bu fonksiyonlar $I$'da \terim{lineer bağımlı}dır. Eşitlik yalnızca
+$c_1=\dots=c_n=0$ için sağlanıyorsa \terim{lineer bağımsız}dır.
+\end{tanim}
+
+İki fonksiyonun lineer bağımlı olması, birinin ötekinin sabit bir katı olması
+demektir.
+
+\begin{tanim}[Wronski determinantı][tan:wronski]
+$(n-1)$ kez türevlenebilen $f_1,\dots,f_n$ için
+\[
+  W(f_1,\dots,f_n)=
+  \begin{vmatrix}
+    f_1 & f_2 & \cdots & f_n\\
+    f_1' & f_2' & \cdots & f_n'\\
+    \vdots & \vdots & & \vdots\\
+    f_1^{(n-1)} & f_2^{(n-1)} & \cdots & f_n^{(n-1)}
+  \end{vmatrix}
+\]
+determinantına \terim{Wronski determinantı} (Wronskiyen) denir.
+\end{tanim}
+
+\begin{teorem}[Çözümlerin bağımsızlığı][teo:wronski]
+$y_1,\dots,y_n$, \eqref{eq:homn} denkleminin $I$ aralığındaki çözümleri olsun. O zaman
+$W(y_1,\dots,y_n)$ ya $I$'da özdeş olarak sıfırdır ya da $I$'nın hiçbir noktasında
+sıfır olmaz. Çözümler birinci durumda lineer bağımlı, ikinci durumda lineer
+bağımsızdır.
+\end{teorem}
+
+\noindent\textit{Kanıt.} Çözümler bağımlıysa $c_1y_1+\dots+c_ny_n=0$ eşitliğinin ilk
+$n-1$ türevi alınır. Her $x$'te, sıfırdan farklı bir $(c_1,\dots,c_n)$ çözümü olan homojen
+bir sistem elde edilir; determinantı $W(x)=0$'dır. Tersine bir $x_0$ noktasında
+$W(x_0)=0$ olsun. O zaman
+\[
+  c_1y_1^{(k)}(x_0)+\dots+c_ny_n^{(k)}(x_0)=0,\qquad k=0,1,\dots,n-1
+\]
+sisteminin sıfırdan farklı bir $(c_1,\dots,c_n)$ çözümü vardır. $y=c_1y_1+\dots+c_ny_n$
+bir çözümdür ve $x_0$'da ilk $n-1$ türeviyle birlikte sıfırdır. Teorem~\ref{teo:lineervarlik}'e
+göre $y\equiv0$; yani çözümler bağımlıdır ve $W\equiv0$'dır. \hfill$\square$
+
+\begin{ornek}[Wronski determinantı][orn:wron1]
+(a) $e^x,e^{2x}$ ve (b) $\sin x,2\sin x$ çiftlerini inceleyiniz.
+
+\cozum
+\[
+  \text{(a)}\ \begin{vmatrix}e^x&e^{2x}\\e^x&2e^{2x}\end{vmatrix}=e^{3x}\neq0,\qquad
+  \text{(b)}\ \begin{vmatrix}\sin x&2\sin x\\\cos x&2\cos x\end{vmatrix}=0 .
+\]
+(a)'dakiler $y''-3y'+2y=0$ denkleminin bağımsız çözümleridir; (b)'dekiler bağımlıdır.
+\cozumbitti
+\end{ornek}
+
+\begin{uyari}
+``$W\equiv0$ ise fonksiyonlar bağımlıdır'' sonucu, fonksiyonlar \emph{aynı lineer
+homojen denklemin çözümleri değilse} yanlış olabilir (Alıştırma~\ref{alis:kup}). Buna
+karşılık $W(x_0)\neq0$ olan tek bir nokta bile her durumda bağımsızlığı gösterir.
+\end{uyari}
+
+\begin{teorem}[Abel formülü][teo:abel]
+$y_1$ ve $y_2$, $p$ ve $q$ sürekli olmak üzere $y''+p(x)y'+q(x)y=0$ denkleminin iki
+çözümü ise
+\[
+  W(y_1,y_2)(x)=c\,e^{-\int p(x)\,dx} .
+\]
+\end{teorem}
+
+\noindent\textit{Kanıt.} $W=y_1y_2'-y_1'y_2$ ise $W'=y_1y_2''-y_1''y_2$ olur. Denklemden
+$y_i''=-py_i'-qy_i$ yazılırsa $W'=-p\,(y_1y_2'-y_1'y_2)=-p\,W$ bulunur. Bu birinci basamaktan
+denklemin çözümü istenen formüldür. \hfill$\square$
+
+Abel formülü, çözümler bilinmeden Wronski determinantını (sabit çarpan farkıyla)
+verir ve $W$'nin ya hep sıfır ya da hiç sıfır olmadığını yeniden gösterir.
+
+% ---------------------------------------------------------------------
+\section{Genel Çözümün Yapısı}
+\label{sec:yapi}
+
+\begin{teorem}[Genel çözüm][teo:genelhom]
+\eqref{eq:homn} denkleminin $I$'da $n$ tane lineer bağımsız çözümü vardır.
+$y_1,\dots,y_n$ böyle çözümlerse \emph{her} çözüm
+\[
+  y=c_1y_1+c_2y_2+\dots+c_ny_n
+\]
+biçiminde yazılır.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $x_0\in I$ seçelim. Teorem~\ref{teo:lineervarlik}, $x_0$'da
+$(1,0,\dots,0)$, $(0,1,\dots,0)$, \dots, $(0,\dots,0,1)$ değerlerini alan $n$ çözüm verir;
+$W(x_0)=1$ olduğundan bunlar bağımsızdır. $y$ herhangi bir çözüm, $y_1,\dots,y_n$ bağımsız
+çözümler olsun. $W(x_0)\ne0$ olduğundan
+$\sum_jc_jy_j^{(k)}(x_0)=y^{(k)}(x_0)$, $k=0,\dots,n-1$ sisteminin tek bir $(c_1,\dots,c_n)$
+çözümü vardır. $y$ ile $\sum c_jy_j$ aynı başlangıç değerlerine sahiptir; teklikten
+eşittirler. \hfill$\square$
+
+Böyle $n$ bağımsız çözümün kümesine \terim{temel çözüm kümesi} denir. O hâlde genel çözümü
+yazmak için $n$ bağımsız çözüm bulmak yeterlidir.
+
+\begin{ornek}[Üçüncü basamaktan denklem][orn:temel3]
+$e^x$, $e^{2x}$, $e^{3x}$'in $y'''-6y''+11y'-6y=0$ denkleminin temel çözüm kümesi
+olduğunu gösteriniz.
+
+\cozum $e^{rx}$ yerine yazılınca $r^3-6r^2+11r-6=(r-1)(r-2)(r-3)=0$ çıkar; üçü de
+çözümdür. Ayrıca
+\[
+  W=e^{6x}\begin{vmatrix}1&1&1\\1&2&3\\1&4&9\end{vmatrix}
+  =e^{6x}\,\big[(18-12)-(9-3)+(4-2)\big]=2e^{6x}\ne0 .
+\]
+Genel çözüm $y=c_1e^x+c_2e^{2x}+c_3e^{3x}$'tir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Basamak Düşürme}
+\label{sec:basamakdusurme}
+
+\subsection{Bir çözüm biliniyorsa}
+İkinci basamaktan $y''+p(x)y'+q(x)y=0$ denkleminin sıfırdan farklı bir $y_1$ çözümü
+bilinsin. İkinci bir çözümü $y=v(x)\,y_1(x)$ biçiminde arayalım:
+\[
+  y'=v'y_1+v\,y_1',\qquad y''=v''y_1+2v'y_1'+v\,y_1'' .
+\]
+Yerine yazılırsa $v$'nin katsayısı $y_1''+py_1'+qy_1=0$ olduğundan kaybolur ve
+\[
+  y_1v''+(2y_1'+p\,y_1)\,v'=0
+\]
+kalır. $w=v'$ için bu, \emph{birinci} basamaktan bir denklemdir:
+$\dfrac{w'}{w}=-\dfrac{2y_1'}{y_1}-p$, yani $w=\dfrac{e^{-\int p\,dx}}{y_1^2}$.
+
+\begin{teorem}[İkinci çözüm][teo:ikincicozum]
+$y_1$, $y''+p(x)y'+q(x)y=0$ denkleminin, $I$ aralığının \emph{hiçbir noktasında} sıfır olmayan bir
+çözümü ise
+\begin{equation}\label{eq:ikinci}
+  y_2=y_1\int\frac{e^{-\int p(x)\,dx}}{y_1^2}\,dx
+\end{equation}
+$y_1$'den lineer bağımsız ikinci bir çözümdür.
+\end{teorem}
+
+Bağımsızlık $W(y_1,y_2)=y_1^2\,(y_2/y_1)'=e^{-\int p\,dx}\ne0$ eşitliğinden görülür.
+
+\begin{uyari}
+\eqref{eq:ikinci}'yi uygulamadan önce denklem $y''$'nün katsayısı $1$ olacak biçimde
+yazılmalıdır.
+\end{uyari}
+
+\begin{ornek}[Basamak düşürme][orn:dusur1]
+$x>0$ için $x^2y''-x\,y'+y=0$ denkleminin bir çözümü $y_1=x$'tir. Genel çözümü bulunuz.
+
+\cozum $y''-\dfrac1x\,y'+\dfrac1{x^2}\,y=0$, $p=-\dfrac1x$ ve $e^{-\int p\,dx}=x$:
+\[
+  y_2=x\int\frac{x}{x^2}\,dx=x\ln x .
+\]
+Genel çözüm $y=c_1x+c_2x\ln x$'tir. \cozumbitti
+\end{ornek}
+
+\subsection{Değişkenlerden biri görünmüyorsa}
+Aynı fikir, lineer olmayan bazı ikinci basamaktan denklemlerde de işe yarar.
+
+\begin{yontem}[Eksik değişkenli denklemler]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{$y$ görünmüyorsa}, yani $F(x,y',y'')=0$ ise $u=y'$, $u'=y''$ alınır; $u(x)$
+        için birinci basamaktan denklem bulunur.
+  \item \textbf{$x$ görünmüyorsa}, yani $F(y,y',y'')=0$ ise $u=y'$ alınıp $u$, $y$'nin
+        fonksiyonu sayılır: $y''=\tur ux=\tur uy\tur yx=u\,\tur uy$. Bu, $y'\neq0$ olan aralıklarda
+        yapılabilir; sabit çözümler ayrıca denetlenir.
+\end{itemize}
+\end{yontem}
+
+\begin{ornek}[$y$ görünmüyor][orn:dusur0]
+$x>0$ için $x\,y''-y'=x^2$ denklemini çözünüz.
+
+\cozum $u=y'$ ile $x\,u'-u=x^2$, yani $u'-\dfrac1x\,u=x$ lineer denklemi bulunur. $\mu=\dfrac1x$
+ile $\Big(\dfrac ux\Big)'=1$, $u=x^2+c_1x$. Bir kez daha integral alınır ve $\tfrac12c_1$ yerine
+$c_1$ yazılırsa
+\[
+  y=\frac{x^3}3+c_1x^2+c_2\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[$x$ görünmüyor][orn:dusur2]
+$y\neq0$ için $y\,y''+(y')^2=0$ denklemini çözünüz.
+
+\cozum $u=y'$, $y''=u\,\tur uy$: $u\Big(y\,\tur uy+u\Big)=0$. $u=0$ ise $y$ sabittir. Değilse
+$\dfrac{du}{u}=-\dfrac{dy}{y}$, $u=\dfrac{c_1}y$, yani $y\,y'=c_1$ ve
+\[
+  y^2=2c_1x+c_2
+\]
+bulunur; sabit çözümler $c_1=0$ ile içerilir. (Kısa yol: sol taraf $(y\,y')'$'dür.)
+\cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Sabit Katsayılı Homojen Denklemler}
+\label{sec:sabitkatsayi}
+
+$a_0,\dots,a_n$ reel sabitler, $a_0\neq0$ olmak üzere
+\begin{equation}\label{eq:sabit}
+  a_0y^{(n)}+a_1y^{(n-1)}+\dots+a_{n-1}y'+a_ny=0
+\end{equation}
+denkleminde, türevleri kendisinin katı olan bir fonksiyon aramak doğaldır: $y=e^{rx}$.
+$y^{(k)}=r^ke^{rx}$ yazılınca
+\[
+  e^{rx}\big(a_0r^n+a_1r^{n-1}+\dots+a_{n-1}r+a_n\big)=0
+\]
+olur. $e^{rx}$ hiç sıfır olmadığından parantez sıfır olmalıdır.
+
+\begin{tanim}[Karakteristik denklem][tan:karakteristik]
+$P(r)=a_0r^n+a_1r^{n-1}+\dots+a_{n-1}r+a_n=0$ denklemine \eqref{eq:sabit}'ün
+\terim{karakteristik denklem}i denir. $P(D)$, denklemin operatörüdür.
+\end{tanim}
+
+Karakteristik denklem doğrudan yazılır: $y^{(k)}$ yerine $r^k$, $y$ yerine $1$ konur.
+
+\subsection{Farklı reel kökler}
+$r_1,\dots,r_n$ farklı reel köklerse $e^{r_1x},\dots,e^{r_nx}$ lineer bağımsızdır; çünkü
+Wronski determinantları $e^{(r_1+\dots+r_n)x}$ ile sıfırdan farklı bir Vandermonde
+determinantının çarpımıdır.
+
+\begin{ornek}[Farklı reel kökler][orn:kok1]
+$y''+5y'+6y=0$ denklemini çözünüz.
+
+\cozum $r^2+5r+6=(r+2)(r+3)=0$, $r=-2,-3$:
+$y=c_1e^{-2x}+c_2e^{-3x}$. \cozumbitti
+\end{ornek}
+
+\subsection{Katlı reel kökler}
+$y'''-3y'+2y=0$ için $r^3-3r+2=(r-1)^2(r+2)$'dir. Kökler $1,1,-2$; yalnız $e^x$ ve
+$e^{-2x}$ elimizdedir, üçüncü bir çözüm eksiktir. Genel durumu inceleyelim. Her $v$ için
+\begin{equation}\label{eq:kaydirma}
+  (D-r)\big[e^{rx}v\big]=e^{rx}v'\quad\Longrightarrow\quad
+  (D-r)^k\big[e^{rx}v\big]=e^{rx}v^{(k)} .
+\end{equation}
+$(D-r)^ky=0$ denkleminde $y=e^{rx}v$ yazılırsa $v^{(k)}=0$ bulunur; yani $v$, derecesi en
+çok $k-1$ olan bir polinomdur.
+
+\begin{teorem}[Katlı kök][teo:katli]
+$r$, karakteristik denklemin $k$ katlı reel kökü ise
+$e^{rx},\,x\,e^{rx},\,\dots,\,x^{k-1}e^{rx}$ \eqref{eq:sabit}'ün $k$ tane lineer bağımsız
+çözümüdür. Bu kökün genel çözüme katkısı
+\[
+  \big(c_1+c_2x+\dots+c_kx^{k-1}\big)\,e^{rx}
+\]
+olur.
+\end{teorem}
+
+\begin{ornek}[Katlı kök][orn:kok2]
+(a) $y'''-3y'+2y=0$, (b) $(D-1)^2(D-2)^3y=0$ denklemlerini çözünüz.
+
+\cozum (a) $(r-1)^2(r+2)=0$: $y=(c_1+c_2x)\,e^x+c_3e^{-2x}$.
+
+(b) Kökler $1$ (iki katlı) ve $2$ (üç katlı):
+\[
+  y=(c_1+c_2x)\,e^x+(c_3+c_4x+c_5x^2)\,e^{2x}\formulbitti
+\]
+\end{ornek}
+
+\subsection{Karmaşık kökler}
+$a\pm ib$ ($b>0$) kökleri $e^{(a+ib)x}$ ve $e^{(a-ib)x}$ karmaşık değerli çözümlerini verir.
+Euler formülüyle $e^{(a\pm ib)x}=e^{ax}(\cos bx\pm i\sin bx)$. Süperpozisyon ilkesine göre
+\[
+  \tfrac12\big[e^{(a+ib)x}+e^{(a-ib)x}\big]=e^{ax}\cos bx,\qquad
+  \tfrac1{2i}\big[e^{(a+ib)x}-e^{(a-ib)x}\big]=e^{ax}\sin bx
+\]
+de çözümdür; bunlar reel ve lineer bağımsızdır.
+
+\begin{teorem}[Karmaşık kökler][teo:karmasik]
+$a\pm ib$ kökleri $k$ katlı ise genel çözüme katkıları
+\[
+  e^{ax}\Big[(c_1+c_2x+\dots+c_kx^{k-1})\cos bx
+  +(d_1+d_2x+\dots+d_kx^{k-1})\sin bx\Big]
+\]
+olur.
+\end{teorem}
+
+\begin{teorem}[Bütün çözümlerin bağımsızlığı][teo:katbagimsiz]
+Karakteristik denklemin bütün köklerinden yukarıdaki yolla elde edilen $n$ çözüm $\R$'de lineer
+bağımsızdır; \eqref{eq:sabit}'ün genel çözümü bu katkıların toplamıdır.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $r_1,\dots,r_m$ farklı (reel ya da karmaşık) kökler, $Q_j$ derecesi $r_j$'nin
+katından küçük polinomlar ve $\sum_jQ_j(x)e^{r_jx}\equiv0$ olsun. $j\neq1$ için
+$(D-r_j)\big[Q\,e^{r_1x}\big]=\big[(r_1-r_j)Q+Q'\big]e^{r_1x}$ olur; $r_1\neq r_j$ olduğundan $Q\not\equiv0$ iken
+polinomun derecesi değişmez. Toplama, $j\neq1$ olan her kök için $(D-r_j)$ kendi katı kadar uygulanırsa
+öteki terimler sıfırlanır ve geriye $\widetilde Q_1(x)e^{r_1x}\equiv0$ kalır. Buradan $\widetilde Q_1\equiv0$, dolayısıyla
+$Q_1\equiv0$ bulunur. Aynı işlem öteki kökler için yinelenir. $e^{ax}\cos bx$ ve $e^{ax}\sin bx$, $e^{(a\pm ib)x}$'in
+terslenebilir lineer birleşimleri olduğundan sonuç reel çözümler için de geçerlidir. \hfill$\square$
+
+\begin{ornek}[Karmaşık kökler][orn:kok3]
+(a) $y''-2y'+2y=0$, (b) $y^{(4)}-8y'''+56y''-160y'+400y=0$ denklemlerini çözünüz.
+
+\cozum (a) $r^2-2r+2=0$, $r=1\pm i$: $y=e^x(c_1\cos x+c_2\sin x)$.
+
+(b) $r^4-8r^3+56r^2-160r+400=(r^2-4r+20)^2$ olduğundan $r=2\pm4i$ iki katlıdır:
+\[
+  y=e^{2x}\big[(c_1+c_2x)\cos4x+(c_3+c_4x)\sin4x\big]\formulbitti
+\]
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=12cm,height=6.4cm,xmin=-0.2,xmax=8.4,ymin=-0.75,ymax=1.25,
+    xlabel=$x$,ylabel=$y$,xtick={2,4,6,8},ytick={-0.5,0.5,1},
+    legend style={at={(0.98,0.98)},anchor=north east,font=\footnotesize}]
+  \addplot[adnmavi,line width=1.4pt,domain=0:8.2,samples=140]{1.1547*exp(-0.5*x)*sin(deg(0.866*x))+exp(-0.5*x)*cos(deg(0.866*x))-0.57735*exp(-0.5*x)*sin(deg(0.866*x))};
+  \addplot[adnkirmizi,line width=1.4pt,domain=0:8.2,samples=100]{(1+x)*exp(-x)};
+  \addplot[adnturuncu,line width=1.4pt,domain=0:8.2,samples=100]{1.17082*exp(-0.381966*x)-0.17082*exp(-2.618034*x)};
+  \addplot[adnyesil,line width=1.1pt,domain=0:8.2,samples=200]{exp(-0.1*x)*(cos(deg(0.995*x))+0.1005*sin(deg(0.995*x)))};
+  \legend{$y''+y'+y=0$,$y''+2y'+y=0$,$y''+3y'+y=0$,$y''+0{,}2y'+y=0$}
+\end{axis}
+\end{tikzpicture}
+\caption[Köklerin çözüm davranışına etkisi]{$y''+b\,y'+y=0$, $y(0)=1$, $y'(0)=0$
+probleminin çözümleri. $0<b<2$ iken kökler karmaşıktır ve çözüm salınarak söner; $b\ge2$
+iken salınım yoktur.}
+\label{fig:sonum}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Karakteristik köklerin genel çözüme katkısı}
+\label{tab:kokler}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \toprule
+  Kök & Katkı \\
+  \midrule
+  $r$ reel, basit & $c\,e^{rx}$ \\
+  $r$ reel, $k$ katlı & $(c_1+c_2x+\dots+c_kx^{k-1})\,e^{rx}$ \\
+  $a\pm ib$, basit & $e^{ax}(c_1\cos bx+c_2\sin bx)$ \\
+  $a\pm ib$, $k$ katlı & $e^{ax}\big[(c_1+\dots+c_kx^{k-1})\cos bx+(d_1+\dots+d_kx^{k-1})\sin bx\big]$ \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ornek}[Başlangıç değer problemi][orn:kokbdp]
+$y''+2y'+5y=0$, $y(0)=2$, $y'(0)=0$ problemini çözünüz.
+
+\cozum $r=-1\pm2i$, $y=e^{-x}(c_1\cos2x+c_2\sin2x)$. $y(0)=c_1=2$ ve
+$y'(0)=-c_1+2c_2=0$ eşitliğinden $c_2=1$:
+\[
+  y=e^{-x}(2\cos2x+\sin2x)\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Çözümden denkleme][orn:geri]
+Genel çözümü $y=c_1+c_2x+c_3e^{-3x}$ olan sabit katsayılı denklemi bulunuz.
+
+\cozum $c_1+c_2x$ katkısı $r=0$'ın iki katlı, $c_3e^{-3x}$ katkısı $r=-3$'ün basit kök
+olduğunu gösterir: $r^2(r+3)=r^3+3r^2$. Denklem $y'''+3y''=0$'dır. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet5}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Lineer homojen denklemin çözümlerinin her lineer birleşimi yine çözümdür.
+  \item $n$.~basamaktan denklemin genel çözümü, $n$ lineer bağımsız çözümün lineer
+        birleşimidir. Çözümler için bağımsızlık $W\neq0$ demektir.
+  \item Bir $y_1$ çözümü biliniyorsa $y=v\,y_1$ ile basamak bir azaltılır.
+  \item Sabit katsayılı denklemde $y=e^{rx}$ karakteristik denklemi verir; çözüm
+        Tablo~\ref{tab:kokler}'den yazılır.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma5}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Operatörler ve Wronski determinantı}
+
+\begin{alistirma}{1}
+$L=D^2+3xD-7$ operatörü için $L(x^2)$ ve $L(e^{x})$ ifadelerini hesaplayınız.
+\cevap{$L(x^2)=2-x^2$; $L(e^x)=(3x-6)\,e^x$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+Aşağıdaki fonksiyonların $\R$'de lineer bağımsız olup olmadığını belirleyiniz:
+(a) $x,\ x^2,\ x^3$;\quad (b) $e^x,\ e^{-x},\ \cosh x$;\quad (c) $1,\ \sin^2x,\ \cos^2x$.
+\cevap{(a) bağımsız ($W=2x^3$); (b) bağımlı; (c) bağımlı.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$e^{3x}$, $e^{-x}$, $e^{4x}$ fonksiyonlarının $y'''-6y''+5y'+12y=0$ denkleminin temel
+çözüm kümesi olduğunu gösteriniz.
+\cevap{$(r-3)(r+1)(r-4)=r^3-6r^2+5r+12$; $W=-20e^{6x}\neq0$.}
+\end{alistirma}
+
+\begin{alistirma}{3}\label{alis:kup}
+$f(x)=x^3$ ve $g(x)=\abs x^3$ için $\R$'de $W(f,g)\equiv0$ olduğunu, ama $f$ ile $g$'nin
+$\R$'de lineer bağımsız olduğunu gösteriniz. Teorem~\ref{teo:wronski} ile neden
+çelişmez?
+\cevap{$x>0$'da $g=f$, $x<0$'da $g=-f$. $f$ ve $g$, $\R$'de aynı ikinci basamaktan
+lineer homojen denklemin ($a_0\ne0$) çözümleri olamaz.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x^2y''+x\,y'+\big(x^2-\tfrac14\big)y=0$ denkleminin iki çözümünün Wronski
+determinantını, çözümleri bulmadan belirleyiniz.
+\cevap{$W=\dfrac cx$.}
+\end{alistirma}
+
+\subsection*{Basamak düşürme}
+
+\begin{alistirma}{2}
+$x>0$ için $x^2y''-3x\,y'+4y=0$ denkleminin bir çözümü $y_1=x^2$'dir. Genel çözümü
+bulunuz.
+\cevap{$y=c_1x^2+c_2x^2\ln x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $(x^2+1)y''-2x\,y'+2y=0$ denkleminin bir çözümü $y_1=x$'tir. Genel çözümü bulunuz.
+\cevap{$y=c_1x+c_2(x^2-1)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x<1$ için $(1-x)y''+x\,y'-y=0$ denkleminin bir çözümü $y_1=e^x$'tir. Genel çözümü
+bulunuz.
+\cevap{$y=c_1e^x+c_2x$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$x>0$ için $x\,y''+y'=4x$ denklemini çözünüz.
+\cevap{$y=x^2+c_1\ln x+c_2$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y>0$ için $y\,y''=(y')^2$ denklemini çözünüz.
+\cevap{$y=c_2e^{c_1x}$, $c_2>0$.}
+\end{alistirma}
+
+\subsection*{Sabit katsayılı denklemler}
+
+\begin{alistirma}{1}
+$y''+2y'-3y=0$ denklemini çözünüz.
+\cevap{$y=c_1e^x+c_2e^{-3x}$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$4y''+4y'+y=0$ denklemini çözünüz.
+\cevap{$y=(c_1+c_2x)\,e^{-x/2}$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y''-4y'+13y=0$ denklemini çözünüz.
+\cevap{$y=e^{2x}(c_1\cos3x+c_2\sin3x)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y'''-6y''+12y'-8y=0$ denklemini çözünüz.
+\cevap{$y=(c_1+c_2x+c_3x^2)\,e^{2x}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y^{(4)}+8y''+16y=0$ denklemini çözünüz.
+\cevap{$y=(c_1+c_2x)\cos2x+(c_3+c_4x)\sin2x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y'''-y=0$ denklemini çözünüz.
+\cevap{$y=c_1e^x+e^{-x/2}\big(c_2\cos\tfrac{\sqrt3}2x+c_3\sin\tfrac{\sqrt3}2x\big)$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y''+4y'+4y=0$, $y(0)=3$, $y'(0)=7$ problemini çözünüz.
+\cevap{$y=(3+13x)\,e^{-2x}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Genel çözümü $y=(c_1+c_2x)\,e^{-2x}+e^{-x}(c_3\cos2x+c_4\sin2x)$ olan sabit katsayılı
+denklemi bulunuz.
+\cevap{$y^{(4)}+6y'''+17y''+28y'+20y=0$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$a,b,c>0$ ise $a\,y''+b\,y'+c\,y=0$ denkleminin her çözümünün $x\to\infty$ iken $0$'a
+gittiğini gösteriniz.
+\cevap{Köklerin reel kısımları negatiftir; reel köklerde toplam $-b/a<0$, çarpım
+$c/a>0$, karmaşık köklerde reel kısım $-b/(2a)<0$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Fundamental Sets of Solutions''}
+  {https://tutorial.math.lamar.edu/classes/de/FundamentalSetsofSolutions.aspx}
+  {Wronski determinantı ve temel çözüm kümeleri (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Reduction of Order''}
+  {https://tutorial.math.lamar.edu/classes/de/ReductionofOrder.aspx}
+  {Bilinen bir çözümle basamak düşürme (İngilizce).}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Notes, ``Linear Differential Operators''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_o/}
+  {Operatör polinomları ve kullanımı (İngilizce).}
+\end{kaynaklar}

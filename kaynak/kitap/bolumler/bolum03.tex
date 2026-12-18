@@ -1,0 +1,390 @@
+% =====================================================================
+%  BÖLÜM 3 — Dik ve Eğik Yörüngeler
+% =====================================================================
+\chapter{Dik ve Eğik Yörüngeler}
+\label{bol:yorunge}
+
+Bir dağ haritasındaki eş yükselti eğrilerini düşünelim. Yamaçtan aşağı bırakılan
+bir su damlası en dik yönde akar ve izlediği yol, eş yükselti eğrilerini her
+noktada dik keser. Elektrik alan çizgileri ile eş potansiyel eğrileri, ısı akış
+çizgileri ile eş sıcaklık eğrileri arasında da aynı ilişki vardır. Bu bölümde,
+verilen bir eğri ailesini dik ya da sabit bir açıyla kesen eğrileri
+Bölüm~\ref{bol:birinci}'deki yöntemlerle bulacağız.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Bir eğri ailesinin dik yörüngelerini bulmak,
+  \item Sabit bir $\alpha$ açısıyla kesen eğik yörüngeleri bulmak,
+  \item Aynı problemleri kutupsal koordinatlarda çözmek.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Dik doğrular.} Eğimleri $m_1$ ve $m_2$ (sonlu) olan iki doğru dik ise
+        $m_1m_2=-1$'dir. Yatay bir doğruya dik olan doğru düşeydir.
+  \item \textbf{Toplam formülü.}
+        $\tan(\phi+\alpha)=\dfrac{\tan\phi+\tan\alpha}{1-\tan\phi\tan\alpha}$.
+  \item \textbf{Ailenin denklemi.} $F(x,y,c)=0$ ailesinin diferansiyel denklemi,
+        bir kez türev alınıp $c$ yok edilerek bulunur (Kısım~\ref{sec:aile}).
+  \item \textbf{Kutupsal koordinatlar.} $x=r\cos\theta$, $y=r\sin\theta$,
+        $r^2=x^2+y^2$.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Dik Yörüngeler}
+\label{sec:dik}
+
+\begin{tanim}[Dik yörünge][tan:dik]
+$F(x,y,c)=0$ ailesinin her eğrisini, kesiştikleri her noktada dik kesen eğriye
+ailenin bir \terim{dik yörünge}si denir.
+\end{tanim}
+
+Ailenin diferansiyel denklemi $y'=f(x,y)$ olsun. $(x,y)$ noktasından geçen aile
+eğrisinin eğimi $f(x,y)$'dir. O noktadan geçen dik yörüngenin eğimi bu yüzden
+$-1/f(x,y)$ olmalıdır. $f=0$ olan noktalarda dik yörüngenin teğeti düşey, aile eğrisinin teğetinin
+düşey olduğu noktalarda ise yataydır.
+
+\begin{yontem}[Dik yörüngeleri bulma]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Ailenin diferansiyel denklemi $y'=f(x,y)$ bulunur. Bu denklemde $c$ kalmamalıdır.
+  \item $y'$ yerine $-1/y'$ yazılır: $y'=-\dfrac{1}{f(x,y)}$.
+  \item Bu denklem çözülür; genel çözüm dik yörünge ailesidir.
+\end{enumerate}
+\end{yontem}
+
+\begin{uyari}
+En sık yapılan hata, $c$'yi yok etmeden ikinci adıma geçmektir. $y=cx^2$ için
+$y'=2cx$ yazıp $y'=-\dfrac1{2cx}$ denklemini çözmek yanlıştır; çünkü $c$ bir aile
+eğrisinden ötekine değişir.
+\end{uyari}
+
+\begin{ornek}[Orijinden geçen doğrular][orn:dik1]
+Orijin merkezli $x^2+y^2=c^2$ çemberlerinin dik yörüngelerini bulunuz.
+
+\cozum Türev alırsak $2x+2yy'=0$, $y'=-x/y$ (bu türevde $c$ bulunmaz). Dik
+yörüngelerin denklemi $y'=\dfrac yx$, çözümü $y=kx$'tir. Her çemberin yarıçap
+doğrusu çemberi dik keser. $f=0$ olan
+noktalarda (çemberlerin $x=0$ üzerindeki noktaları) dik yörünge düşeydir: $x=0$
+doğrusu da aileye katılır. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Paraboller ve elipsler][orn:dik2]
+$y=cx^2$ parabollerinin dik yörüngelerini bulunuz.
+
+\cozum $y'=2cx$ ve $c=y/x^2$ olduğundan $y'=\dfrac{2y}{x}$. Dik yörüngeler için
+\[
+  y'=-\frac{x}{2y}\ \Longrightarrow\ 2y\,dy+x\,dx=0\ \Longrightarrow\ x^2+2y^2=k .
+\]
+Dik yörüngeler merkezi orijinde olan elipslerdir (Şekil~\ref{fig:dikparabol}).
+\cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.4cm,height=7.4cm,axis equal image,xmin=-2.6,xmax=2.6,ymin=-2.6,ymax=2.6,
+    ticks=none,xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{-2,-0.8,-0.3,0.3,0.8,2}{%
+    \addplot[adnmavi,domain=-2.5:2.5,samples=90,restrict y to domain=-2.6:2.6]{#1*x^2};}
+  \pgfplotsinvokeforeach{0.7,1.4,2.2}{%
+    \addplot[adnturuncu,domain=0:360,samples=90]({#1*cos(x)},{#1/sqrt(2)*sin(x)});}
+\end{axis}
+\end{tikzpicture}
+\caption[Parabollerin dik yörüngeleri]{$y=cx^2$ parabolleri (mavi) ve dik
+yörüngeleri $x^2+2y^2=k$ (turuncu).}
+\label{fig:dikparabol}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.4cm,height=7.4cm,axis equal image,xmin=-2.6,xmax=2.6,ymin=-2.6,ymax=2.6,
+    ticks=none,xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{0.4,0.8,1.25}{%
+    \addplot[adnmavi,domain=0:360,samples=90]({#1*cos(x)},{#1+#1*sin(x)});
+    \addplot[adnmavi,domain=0:360,samples=90]({#1*cos(x)},{-#1+#1*sin(x)});
+    \addplot[adnturuncu,domain=0:360,samples=90]({#1+#1*cos(x)},{#1*sin(x)});
+    \addplot[adnturuncu,domain=0:360,samples=90]({-#1+#1*cos(x)},{#1*sin(x)});}
+\end{axis}
+\end{tikzpicture}
+\caption[Birbirini dik kesen çember aileleri]{Örnek~\ref{orn:dik3}: merkezleri $y$ ekseni
+ve $x$ ekseni üzerinde olan, orijinden geçen çemberler birbirini dik keser.}
+\label{fig:dikcember}
+\end{minipage}
+\end{figure}
+
+\begin{ornek}[Çember aileleri][orn:dik3]
+Merkezi $y$ ekseni üzerinde olan ve orijinden geçen $x^2+y^2=2cy$ çemberlerinin
+dik yörüngelerini bulunuz.
+
+\cozum Örnek~\ref{orn:aile3}'te ailenin denklemi $(x^2-y^2)\,y'=2xy$ bulunmuştu.
+Dik yörüngeler için
+\[
+  y'=\frac{y^2-x^2}{2xy}
+\]
+homojen denklemi elde edilir. $y=vx$ ile $x\,v'=\dfrac{v^2-1}{2v}-v=-\dfrac{1+v^2}{2v}$,
+yani $\dfrac{2v}{1+v^2}\,dv=-\dfrac{dx}{x}$ ve $1+v^2=\dfrac kx$ olur. Buradan
+\[
+  x^2+y^2=kx
+\]
+bulunur: merkezi $x$ ekseni üzerinde olan ve orijinden geçen çemberler
+(Şekil~\ref{fig:dikcember}). \cozumbitti
+\end{ornek}
+
+\begin{notkutusu}
+Bir aile kendi dik yörüngelerinin ailesiyle aynı olabilir. Böyle ailelere
+\terim{kendine dik aile} denir; Alıştırma~\ref{alis:kendinedik}'da bir örneği
+incelenir.
+\end{notkutusu}
+
+% ---------------------------------------------------------------------
+\section{Eğik Yörüngeler}
+\label{sec:egik}
+
+\begin{tanim}[Eğik yörünge][tan:egik]
+Verilen bir ailenin her eğrisini sabit bir $\alpha\neq90^\circ$ açısıyla kesen
+eğriye ailenin bir \terim{eğik yörünge}si denir.
+\end{tanim}
+
+Aile eğrisinin teğeti $x$ ekseniyle $\phi$ açısı yapsın: $\tan\phi=f(x,y)$. Eğik
+yörüngenin teğeti $\phi+\alpha$ açısı yapar (Şekil~\ref{fig:egikaci}). Tanjantın
+toplam formülünden
+
+\begin{teorem}[Eğik yörüngelerin denklemi][teo:egik]
+$y'=f(x,y)$ ailesini $\alpha$ açısıyla kesen eğik yörüngeler
+\begin{equation}\label{eq:egik}
+  y'=\frac{f(x,y)+\tan\alpha}{1-f(x,y)\tan\alpha}
+\end{equation}
+denkleminin çözümleridir. $1-f(x,y)\tan\alpha=0$ olan noktalarda eğik yörüngenin teğeti düşeydir.
+\end{teorem}
+
+$\alpha$ yerine $-\alpha$ alınırsa öteki yöndeki eğik yörüngeler bulunur.
+$\alpha\to90^\circ$ iken pay ve payda $\tan\alpha$ ile bölünürse sağ taraf
+$-1/f$'ye gider; dik yörünge denklemi geri gelir.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  \draw[->] (-0.4,0) -- (5.4,0) node[right]{$x$};
+  \draw[adnmavi,very thick] (0.6,0.9) .. controls (2,1.2) and (3,1.9) .. (4.6,3.5);
+  \draw[adnturuncu,very thick] (1.9,0.25) .. controls (2.3,0.9) and (2.6,1.7) .. (2.75,3.9);
+  \coordinate (P) at (2.42,1.62);
+  \fill (P) circle (2pt);
+  \draw[adnmavi,dashed] ($(P)-(1.9,1.0)$) -- ($(P)+(2.4,1.27)$);
+  \draw[adnturuncu,dashed] ($(P)-(0.28,1.2)$) -- ($(P)+(0.55,2.35)$);
+  \draw[->] ($(P)+(1.0,0.53)$) arc (28:77:1.13);
+  \node at ($(P)+(0.95,1.02)$) {$\alpha$};
+  \draw[gray] (P) -- ($(P)+(1.9,0)$);
+  \draw[->,gray] ($(P)+(1.5,0)$) arc (0:28:1.5);
+  \node[gray] at ($(P)+(1.72,0.4)$) {$\phi$};
+  \node[adnmavi,font=\small] at (4.75,3.1) {aile};
+  \node[adnturuncu,font=\small,left] at (2.65,3.7) {yörünge};
+\end{tikzpicture}
+\caption[Eğik yörüngenin eğimi]{Aile eğrisinin teğeti $\phi$, eğik yörüngenin
+teğeti $\phi+\alpha$ açısı yapar.}
+\label{fig:egikaci}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=7.2cm,axis equal image,xmin=-3.1,xmax=3.1,ymin=-3.1,ymax=3.1,
+    ticks=none,xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{0,30,60,90,120,150}{%
+    \addplot[adnmavi!60,domain=-3:3,samples=2]({x*cos(#1)},{x*sin(#1)});}
+  \pgfplotsinvokeforeach{0,90,180,270}{%
+    \addplot[adnturuncu,domain=-250:63,samples=160]({exp(x*pi/180)*cos(x+#1)},{exp(x*pi/180)*sin(x+#1)});}
+\end{axis}
+\end{tikzpicture}
+\caption[Logaritmik spiraller]{Orijinden geçen doğruları $45^\circ$ ile kesen
+$r=k\,e^{\theta}$ spiralleri.}
+\label{fig:spiral}
+\end{minipage}
+\end{figure}
+
+\begin{ornek}[Logaritmik spiraller][orn:egik1]
+$y=cx$ doğrularını $45^\circ$ açıyla kesen eğik yörüngeleri bulunuz.
+
+\cozum $f=y/x$ ve $\tan45^\circ=1$ olduğundan
+\[
+  y'=\frac{y/x+1}{1-y/x}=\frac{x+y}{x-y}
+\]
+homojen denklemi bulunur. $y=vx$ ile $x\,v'=\dfrac{1+v}{1-v}-v=\dfrac{1+v^2}{1-v}$,
+yani
+\[
+  \frac{1-v}{1+v^2}\,dv=\frac{dx}{x}\ \Longrightarrow\
+  \arctan v-\tfrac12\ln(1+v^2)=\ln\abs x+c_1 .
+\]
+$\ln\abs x+\tfrac12\ln(1+v^2)=\tfrac12\ln(x^2+y^2)$ olduğundan
+\[
+  x^2+y^2=K\,e^{2\arctan(y/x)} .
+\]
+$\arctan(y/x)$ yalnız $x\neq0$ olan yarı düzlemlerde açıyı verir. Bütün eğriyi yazmak için sürekli
+değişen $\theta$ kutupsal açısı kullanılır: $r=k\,e^{\theta}$, logaritmik spiraller
+(Şekil~\ref{fig:spiral}). \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Çemberleri eğik kesen eğriler][orn:egik2]
+$x^2+y^2=c^2$ çemberlerini $45^\circ$ açıyla kesen eğik yörüngeleri bulunuz.
+
+\cozum $f=-x/y$ ve \eqref{eq:egik}'den $y'=\dfrac{1-x/y}{1+x/y}=\dfrac{y-x}{y+x}$.
+$y=vx$ ile $x\,v'=-\dfrac{1+v^2}{1+v}$ ve
+$\arctan v+\tfrac12\ln(1+v^2)=-\ln\abs x+c_1$ bulunur. O hâlde
+\[
+  x^2+y^2=K\,e^{-2\arctan(y/x)},
+\]
+yani $r=k\,e^{-\theta}$. Bu sonuç bir öncekiyle uyumludur: çemberler orijinden geçen
+doğruları dik kestiğinden, çemberlerle $45^\circ$ yapan bir eğri doğrularla da
+$45^\circ$ yapar; yalnız yön değişir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Kutupsal Koordinatlarda Yörüngeler}
+\label{sec:kutupsal}
+
+Bazı ailelerin denklemi kutupsal koordinatlarda daha yalındır. $r=r(\theta)$
+eğrisinin teğeti ile yarıçap vektörü arasındaki açı $\psi$ ise
+\begin{equation}\label{eq:psi}
+  \tan\psi=\frac{r}{\,dr/d\theta\,}
+\end{equation}
+olur. Dik kesişen iki eğride $\psi$ açıları $90^\circ$ farklıdır, yani
+tanjantlarının çarpımı $-1$'dir.
+
+\begin{teorem}[Kutupsal dik yörüngeler][teo:kutupsal]
+$r\neq0$ ve $h\neq0$ olsun. Ailenin denklemi $\dfrac1r\,\tur{r}{\theta}=h(r,\theta)$ ise dik yörüngeler
+\[
+  \frac1r\,\tur{r}{\theta}=-\frac{1}{h(r,\theta)}
+\]
+denklemini sağlar.
+\end{teorem}
+
+$h=0$ olan noktalarda aile eğrisi yarıçapa diktir; dik yörünge orada yarıçap doğrultusundadır.
+
+\begin{ornek}[Kardioitler][orn:kardioit]
+$r=c\,(1+\cos\theta)$ kardioitlerinin dik yörüngelerini bulunuz.
+
+\cozum $\tur r\theta=-c\sin\theta$ ve $c=\dfrac{r}{1+\cos\theta}$ olduğundan
+$\dfrac1r\tur r\theta=-\dfrac{\sin\theta}{1+\cos\theta}$. Dik yörüngeler için
+\[
+  \frac{dr}{r}=\frac{1+\cos\theta}{\sin\theta}\,d\theta
+  =\frac{\sin\theta}{1-\cos\theta}\,d\theta
+  \ \Longrightarrow\ r=k\,(1-\cos\theta) .
+\]
+İkinci eşitlikte $\sin^2\theta=(1-\cos\theta)(1+\cos\theta)$ kullanıldı. Dik
+yörüngeler, aynı kardioitlerin $y$ eksenine göre yansımalarıdır
+(Şekil~\ref{fig:kardioit}). Orijin, kardioitlerin sivri ucudur ve orada teğet bu yolla
+incelenemez; dik kesişme orijin dışındaki ortak noktalar içindir. \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=9.5cm,height=7cm,axis equal image,xmin=-4.2,xmax=4.2,ymin=-2.9,ymax=2.9,
+    ticks=none,xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{0.6,1.2,2}{%
+    \addplot[adnmavi,domain=0:360,samples=120]({#1*(1+cos(x))*cos(x)},{#1*(1+cos(x))*sin(x)});
+    \addplot[adnturuncu,domain=0:360,samples=120]({#1*(1-cos(x))*cos(x)},{#1*(1-cos(x))*sin(x)});}
+\end{axis}
+\end{tikzpicture}
+\caption[Dik kesişen kardioitler]{$r=c(1+\cos\theta)$ (mavi) ve
+$r=k(1-\cos\theta)$ (turuncu) kardioitleri birbirini dik keser.}
+\label{fig:kardioit}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet3}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Önce ailenin $c$ içermeyen diferansiyel denklemi $y'=f(x,y)$ bulunur.
+  \item Dik yörüngeler $y'=-\dfrac1f$, $\alpha$ açılı eğik yörüngeler
+        $y'=\dfrac{f+\tan\alpha}{1-f\tan\alpha}$ denkleminin çözümleridir.
+  \item Kutupsal koordinatlarda $\dfrac1r\tur r\theta=h$ ailesinin dik yörüngeleri
+        $\dfrac1r\tur r\theta=-\dfrac1h$ denklemini sağlar.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma3}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Dik yörüngeler}
+
+\begin{alistirma}{1}
+$y=cx^3$ ailesinin dik yörüngelerini bulunuz.
+\cevap{$x^2+3y^2=k$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y=c\,e^{-x}$ ailesinin dik yörüngelerini bulunuz.
+\cevap{$y^2=2x+k$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$xy=c$ hiperbollerinin dik yörüngelerini bulunuz.
+\cevap{$y^2-x^2=k$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$cx^2+y^2=1$ ailesinin dik yörüngelerini bulunuz.
+\cevap{$x^2+y^2-2\ln\abs y=k$; ayrıca $y=0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=x-1+c\,e^{-x}$ ailesinin dik yörüngelerini bulunuz.
+\cevap{$x=y-1+k\,e^{-y}$.}
+\end{alistirma}
+
+\begin{alistirma}{3}\label{alis:kendinedik}
+$y^2=4c\,(x+c)$ parabollerinin kendine dik bir aile oluşturduğunu gösteriniz.
+\cevap{Ailenin denklemi $y(y')^2+2x\,y'-y=0$'dır; $y'$ yerine $-1/y'$ yazılınca aynı
+denklem çıkar.}
+\end{alistirma}
+
+\subsection*{Eğik yörüngeler}
+
+\begin{alistirma}{2}
+$y=c\,e^x$ ailesini $45^\circ$ açıyla kesen eğik yörüngeleri bulunuz.
+\cevap{$x=2\ln\abs{1+y}-y+k$; ayrıca $y=-1$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=cx$ doğrularını $\tan\alpha=m\neq0$ olacak biçimde kesen eğik yörüngelerin kutupsal
+koordinatlarda $r=k\,e^{\theta/m}$ olduğunu gösteriniz.
+\cevap{Doğrular $\theta=$ sabit yarıçaplarıdır; $\tan\psi=r/r'=m$ olmalıdır.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x+y=cx^2$ ailesini $\tan\alpha=2$ olacak biçimde kesen eğik yörüngeleri bulunuz.
+\cevap{$\ln(3x^2+3xy+4y^2)-\dfrac{2}{\sqrt{39}}\arctan\dfrac{3x+8y}{\sqrt{39}\,x}=k$.}
+\end{alistirma}
+
+\subsection*{Kutupsal koordinatlar}
+
+\begin{alistirma}{2}
+$r=c\sin\theta$ ailesinin dik yörüngelerini bulunuz. Sonucu Örnek~\ref{orn:dik3} ile
+karşılaştırınız.
+\cevap{$r=k\cos\theta$; Örnek~\ref{orn:dik3}'teki çemberlerdir.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$r^2=c\sin2\theta$ lemniskatlarının dik yörüngelerini bulunuz.
+\cevap{$r^2=k\cos2\theta$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Separable Equations''}
+  {https://tutorial.math.lamar.edu/classes/de/Separable.aspx}
+  {Dik yörüngelerde karşılaşılan ayrılabilir denklemler için ek örnekler (İngilizce).}
+\webkaynak{MIT OCW --- 18.03SC, ``Unit I: First Order Differential Equations''}
+  {https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/}
+  {Birinci basamaktan denklemlerin geometrik yorumu; ders notu ve videolar (İngilizce).}
+\end{kaynaklar}

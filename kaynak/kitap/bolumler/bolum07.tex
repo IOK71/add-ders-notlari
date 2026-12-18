@@ -1,0 +1,528 @@
+% =====================================================================
+%  BÖLÜM 7 — Kuvvet Serileriyle Çözüm
+% =====================================================================
+\chapter{Kuvvet Serileriyle Çözüm}
+\label{bol:seri}
+
+Değişken katsayılı denklemlerin çoğunun çözümleri temel fonksiyonlarla yazılamaz;
+$y''-x\,y=0$ bunun bir örneğidir. Bu bölümde böyle denklemlerin çözümünü kuvvet serisi
+olarak arayacağız. Legendre polinomları ve Bessel fonksiyonları da bu yolla elde edilecektir.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Bir denklemin adi, düzgün tekil ve düzgün olmayan tekil noktalarını belirlemek,
+  \item Adi nokta çevresinde kuvvet serisi çözümü bulmak,
+  \item Düzgün tekil nokta çevresinde Frobenius yöntemini uygulamak,
+  \item Legendre polinomlarını, gama fonksiyonunu ve Bessel fonksiyonlarını tanımak.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Bilinen seriler.} Her $x$ için
+        \[
+          e^x=\sum_{n=0}^\infty\frac{x^n}{n!},\qquad
+          \cos x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{(2n)!},\qquad
+          \sin x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!} .
+        \]
+  \item \textbf{Terim terim türev.} $y=\sum_{n=0}^\infty a_nx^n$, $\abs x<R$ ise
+        $y'=\sum_{n=1}^\infty na_nx^{n-1}$ ve $y''=\sum_{n=2}^\infty n(n-1)a_nx^{n-2}$.
+  \item \textbf{İndis kaydırma.} $\displaystyle\sum_{n=2}^\infty n(n-1)a_nx^{n-2}
+        =\sum_{n=0}^\infty(n+2)(n+1)a_{n+2}x^n$.
+  \item \textbf{Eşitlik.} Bir aralıkta $\sum c_nx^n=0$ ise bütün $c_n$'ler sıfırdır.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Adi ve Tekil Noktalar}
+\label{sec:adinokta}
+
+$a_0(x)y''+a_1(x)y'+a_2(x)y=0$ denklemini
+\begin{equation}\label{eq:normal}
+  y''+p(x)\,y'+q(x)\,y=0,\qquad p=\frac{a_1}{a_0},\quad q=\frac{a_2}{a_0}
+\end{equation}
+biçiminde yazalım. Bir noktanın çevresinde yakınsak bir kuvvet serisiyle yazılabilen
+fonksiyona o noktada \terim{analitik} denir. Polinomlar, $e^x$, $\sin x$ her yerde;
+rasyonel fonksiyonlar paydanın sıfır olmadığı yerde analitiktir.
+
+\begin{tanim}[Adi ve tekil nokta][tan:adinokta]
+$p$ ve $q$, $x_0$'da analitik ise $x_0$'a \eqref{eq:normal} denkleminin bir
+\terim{adi nokta}sı, değilse \terim{tekil nokta}sı denir. $x_0$ tekil olmakla birlikte
+$(x-x_0)\,p(x)$ ve $(x-x_0)^2q(x)$ orada analitik ise $x_0$ \terim{düzgün tekil nokta},
+değilse düzgün olmayan tekil noktadır.
+\end{tanim}
+
+\begin{ornek}[Noktaların sınıflandırılması][orn:tekilnokta]
+$x^2(x-2)^2y''+(x-2)\,y'+3x\,y=0$ denkleminin tekil noktalarını sınıflandırınız.
+
+\cozum $p=\dfrac{1}{x^2(x-2)}$, $q=\dfrac{3}{x(x-2)^2}$. Tekil noktalar $0$ ve $2$'dir.
+
+$x=0$: $x\,p=\dfrac{1}{x(x-2)}$ orada analitik değildir; düzgün olmayan tekil nokta.
+
+$x=2$: $(x-2)p=\dfrac1{x^2}$ ve $(x-2)^2q=\dfrac3x$, $2$'de analitiktir; düzgün tekil nokta.
+Diğer bütün noktalar adidir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Adi Nokta Çevresinde Çözüm}
+\label{sec:adicozum}
+
+\begin{teorem}[Kuvvet serisi çözümü][teo:kuvvet]
+$x_0$, \eqref{eq:normal} denkleminin adi noktası ise denklemin
+\[
+  y=\sum_{n=0}^\infty a_n(x-x_0)^n
+\]
+biçiminde, $a_0$ ve $a_1$ keyfi sabitlerini içeren genel çözümü vardır; $y=a_0y_1+a_1y_2$ yazılırsa $y_1$ ve
+$y_2$ lineer bağımsızdır. Serinin yakınsaklık yarıçapı en az, $p$ ve $q$'nun karmaşık düzlemdeki tekil
+noktalarından $x_0$'a en yakın olanının uzaklığı kadardır.
+\end{teorem}
+
+\begin{yontem}[Kuvvet serisiyle çözüm]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $y=\sum a_nx^n$ ve türevleri denkleme yazılır. ($x_0\neq0$ ise önce $t=x-x_0$
+        alınır.)
+  \item Bütün toplamlar aynı $x^n$ kuvvetiyle yazılır (indis kaydırma).
+  \item $x^n$'in katsayısı sıfıra eşitlenip \terim{indirgeme bağıntısı} bulunur.
+  \item Katsayılar $a_0$ ve $a_1$ cinsinden hesaplanır.
+\end{enumerate}
+Aynı adımlar birinci basamaktan lineer denklemlere de uygulanır; o zaman yalnız $a_0$ keyfidir.
+\end{yontem}
+
+\begin{ornek}[Bildiğimiz bir denklem][orn:seri1]
+$y''+y=0$ denklemini kuvvet serisiyle çözünüz.
+
+\cozum Yerine yazıp birinci toplamı kaydırırsak
+\[
+  \sum_{n=0}^\infty\big[(n+2)(n+1)a_{n+2}+a_n\big]x^n=0
+  \ \Longrightarrow\ a_{n+2}=-\frac{a_n}{(n+2)(n+1)} .
+\]
+$a_2=-\dfrac{a_0}{2!}$, $a_4=\dfrac{a_0}{4!}$, \dots; $a_3=-\dfrac{a_1}{3!}$,
+$a_5=\dfrac{a_1}{5!}$, \dots\ olur:
+\[
+  y=a_0\Big(1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\Big)
+  +a_1\Big(x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\Big)=a_0\cos x+a_1\sin x .\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Airy denklemi][orn:airy]
+$y''-x\,y=0$ denklemini $x_0=0$ çevresinde çözünüz.
+
+\cozum $x\sum a_nx^n=\sum_{n\ge1}a_{n-1}x^n$ olduğundan
+\[
+  2a_2+\sum_{n=1}^\infty\big[(n+2)(n+1)a_{n+2}-a_{n-1}\big]x^n=0 .
+\]
+$a_2=0$ ve $a_{n+2}=\dfrac{a_{n-1}}{(n+2)(n+1)}$, $n\ge1$. Katsayılar üçer üçer ilerler;
+$a_2=a_5=a_8=\dots=0$ ve
+\[
+  y=a_0\Big(1+\frac{x^3}{2\cdot3}+\frac{x^6}{2\cdot3\cdot5\cdot6}+\cdots\Big)
+  +a_1\Big(x+\frac{x^4}{3\cdot4}+\frac{x^7}{3\cdot4\cdot6\cdot7}+\cdots\Big) .
+\]
+Tekil nokta olmadığından seriler her $x$ için yakınsar. $x<0$'da denklem $y''=-\abs x\,y$
+biçimindedir ve çözümler salınır; $x>0$'da ise bu iki seri hızla büyür
+(Şekil~\ref{fig:airy}). \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=12cm,height=6cm,xmin=-7.3,xmax=2.6,ymin=-1.6,ymax=4.2,
+    xlabel=$x$,ylabel=$y$,xtick={-6,-4,-2,2},ytick={-1,1,2,3,4},
+    legend style={at={(0.03,0.97)},anchor=north west,font=\footnotesize}]
+  \addplot[adnmavi,line width=1.3pt,smooth] coordinates {(-7.20,0.559)(-7.10,0.548)(-7.00,0.498)(-6.90,0.414)(-6.80,0.301)(-6.70,0.168)(-6.60,0.023)(-6.50,-0.123)(-6.40,-0.261)(-6.30,-0.383)(-6.20,-0.480)(-6.10,-0.548)(-6.00,-0.583)(-5.90,-0.583)(-5.80,-0.548)(-5.70,-0.482)(-5.60,-0.389)(-5.50,-0.274)(-5.40,-0.144)(-5.30,-0.006)(-5.20,0.132)(-5.10,0.263)(-5.00,0.381)(-4.90,0.481)(-4.80,0.556)(-4.70,0.605)(-4.60,0.626)(-4.50,0.618)(-4.40,0.582)(-4.30,0.521)(-4.20,0.437)(-4.10,0.336)(-4.00,0.220)(-3.90,0.096)(-3.80,-0.033)(-3.70,-0.159)(-3.60,-0.281)(-3.50,-0.392)(-3.40,-0.489)(-3.30,-0.570)(-3.20,-0.632)(-3.10,-0.674)(-3.00,-0.695)(-2.90,-0.695)(-2.80,-0.675)(-2.70,-0.637)(-2.60,-0.581)(-2.50,-0.510)(-2.40,-0.426)(-2.30,-0.332)(-2.20,-0.231)(-2.10,-0.124)(-2.00,-0.015)(-1.90,0.095)(-1.80,0.202)(-1.70,0.306)(-1.60,0.405)(-1.50,0.498)(-1.40,0.583)(-1.30,0.660)(-1.20,0.728)(-1.10,0.788)(-1.00,0.839)(-0.90,0.881)(-0.80,0.916)(-0.70,0.943)(-0.60,0.964)(-0.50,0.979)(-0.40,0.989)(-0.30,0.996)(-0.20,0.999)(-0.10,1.000)(0.00,1.000)(0.15,1.001)(0.30,1.005)(0.45,1.015)(0.60,1.036)(0.75,1.071)(0.90,1.124)(1.05,1.201)(1.20,1.305)(1.35,1.445)(1.50,1.629)(1.65,1.868)(1.80,2.177)(1.95,2.575)(2.10,3.086)(2.25,3.744)};
+  \addplot[adnturuncu,line width=1.3pt,smooth] coordinates {(-7.20,-0.414)(-7.10,-0.229)(-7.00,-0.028)(-6.90,0.175)(-6.80,0.366)(-6.70,0.532)(-6.60,0.663)(-6.50,0.751)(-6.40,0.790)(-6.30,0.779)(-6.20,0.718)(-6.10,0.614)(-6.00,0.472)(-5.90,0.302)(-5.80,0.115)(-5.70,-0.080)(-5.60,-0.270)(-5.50,-0.445)(-5.40,-0.595)(-5.30,-0.714)(-5.20,-0.795)(-5.10,-0.835)(-5.00,-0.832)(-4.90,-0.788)(-4.80,-0.706)(-4.70,-0.589)(-4.60,-0.445)(-4.50,-0.281)(-4.40,-0.104)(-4.30,0.077)(-4.20,0.255)(-4.10,0.423)(-4.00,0.573)(-3.90,0.701)(-3.80,0.801)(-3.70,0.871)(-3.60,0.909)(-3.50,0.914)(-3.40,0.887)(-3.30,0.830)(-3.20,0.746)(-3.10,0.638)(-3.00,0.511)(-2.90,0.368)(-2.80,0.214)(-2.70,0.054)(-2.60,-0.107)(-2.50,-0.265)(-2.40,-0.417)(-2.30,-0.559)(-2.20,-0.688)(-2.10,-0.802)(-2.00,-0.899)(-1.90,-0.978)(-1.80,-1.039)(-1.70,-1.081)(-1.60,-1.105)(-1.50,-1.111)(-1.40,-1.100)(-1.30,-1.074)(-1.20,-1.034)(-1.10,-0.982)(-1.00,-0.919)(-0.90,-0.846)(-0.80,-0.766)(-0.70,-0.680)(-0.60,-0.589)(-0.50,-0.495)(-0.40,-0.398)(-0.30,-0.299)(-0.20,-0.200)(-0.10,-0.100)(0.00,0.000)(0.15,0.150)(0.30,0.301)(0.45,0.453)(0.60,0.611)(0.75,0.777)(0.90,0.956)(1.05,1.154)(1.20,1.380)(1.35,1.643)(1.50,1.957)(1.65,2.337)(1.80,2.804)(1.95,3.386)(2.10,4.117)};
+  \legend{$a_0=1$\,{,}\ $a_1=0$,$a_0=0$\,{,}\ $a_1=1$}
+\end{axis}
+\end{tikzpicture}
+\caption[Airy denkleminin çözümleri]{$y''-x\,y=0$ denkleminin iki seri çözümü: solda
+salınım, sağda hızlı büyüme.}
+\label{fig:airy}
+\end{figure}
+
+\begin{ornek}[Türev alarak ilk terimler][orn:taylor]
+$y''+x\,y'-y=e^x$, $y(0)=1$, $y'(0)=2$ probleminin çözümünün $x^4$'e kadar olan
+terimlerini bulunuz.
+
+\cozum Denklemden $y''=e^x+y-x\,y'$, yani $y''(0)=2$. Türev alırsak
+$y'''=e^x-x\,y''$, $y'''(0)=1$ ve $y^{(4)}=e^x-y''-x\,y'''$, $y^{(4)}(0)=-1$. Taylor
+formülünden
+\[
+  y=1+2x+x^2+\frac{x^3}{6}-\frac{x^4}{24}+\cdots\formulbitti
+\]
+\end{ornek}
+
+\subsection{Legendre denklemi}
+$\alpha$ reel bir sabit olmak üzere
+\begin{equation}\label{eq:legendre}
+  (1-x^2)\,y''-2x\,y'+\alpha(\alpha+1)\,y=0
+\end{equation}
+denklemine \terim{Legendre denklemi} denir. Tekil noktalar $\pm1$ olduğundan $0$ adi
+noktadır ve seriler en az $\abs x<1$'de yakınsar. $y=\sum a_nx^n$ yazılırsa
+\[
+  (n+2)(n+1)a_{n+2}-\big[n(n-1)+2n-\alpha(\alpha+1)\big]a_n=0
+\]
+ve $n(n+1)-\alpha(\alpha+1)=(n-\alpha)(n+\alpha+1)$ olduğundan
+\begin{equation}\label{eq:legrec}
+  a_{n+2}=\frac{(n-\alpha)(n+\alpha+1)}{(n+2)(n+1)}\,a_n
+\end{equation}
+bulunur. $\alpha=N$ negatif olmayan bir tam sayı ise $a_{N+2}=0$ olur ve serilerden biri
+$N$.~dereceden bir polinomda biter. Bu polinomun $x=1$'de $1$ değerini alan katına
+\terim{Legendre polinomu} denir ve $P_N(x)$ ile gösterilir.
+
+\begin{ornek}[İlk Legendre polinomları][orn:legendre]
+$P_0$, $P_1$, $P_2$ polinomlarını bulunuz.
+
+\cozum $N=0$: $a_2=0$, polinom $a_0$; $P_0=1$. $N=1$: $a_3=0$, polinom $a_1x$; $P_1=x$.
+$N=2$: $a_2=\dfrac{(0-2)(0+3)}{2}a_0=-3a_0$, $a_4=0$; polinom $a_0(1-3x^2)$. $x=1$'de $1$
+olması için $a_0=-\tfrac12$: $P_2=\tfrac12(3x^2-1)$. \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.3cm,height=6cm,xmin=-1.15,xmax=1.15,ymin=-1.2,ymax=1.6,
+    xtick={-1,1},ytick={-1,1},xlabel=$x$,
+    legend style={at={(0.5,1.0)},anchor=north,legend columns=4,font=\scriptsize}]
+  \addplot[adnmavi,line width=1.2pt,domain=-1:1,samples=2]{x};
+  \addplot[adnturuncu,line width=1.2pt,domain=-1:1,samples=60]{(3*x^2-1)/2};
+  \addplot[adnkirmizi,line width=1.2pt,domain=-1:1,samples=80]{(5*x^3-3*x)/2};
+  \addplot[adnyesil,line width=1.2pt,domain=-1:1,samples=100]{(35*x^4-30*x^2+3)/8};
+  \legend{$P_1$,$P_2$,$P_3$,$P_4$}
+\end{axis}
+\end{tikzpicture}
+\caption[Legendre polinomları]{$P_1,\dots,P_4$ Legendre polinomları.}
+\label{fig:legendre}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.3cm,height=6cm,xmin=-0.5,xmax=15.5,ymin=-0.55,ymax=1.25,
+    xtick={5,10,15},ytick={-0.5,0.5,1},xlabel=$x$,
+    legend style={at={(0.98,0.98)},anchor=north east,legend columns=3,font=\scriptsize}]
+  \addplot[adnmavi,line width=1.3pt,smooth] coordinates {(0.00,1.000)(0.25,0.984)(0.50,0.938)(0.75,0.864)(1.00,0.765)(1.25,0.646)(1.50,0.512)(1.75,0.369)(2.00,0.224)(2.25,0.083)(2.50,-0.048)(2.75,-0.164)(3.00,-0.260)(3.25,-0.333)(3.50,-0.380)(3.75,-0.401)(4.00,-0.397)(4.25,-0.369)(4.50,-0.321)(4.75,-0.255)(5.00,-0.178)(5.25,-0.093)(5.50,-0.007)(5.75,0.076)(6.00,0.151)(6.25,0.213)(6.50,0.260)(6.75,0.289)(7.00,0.300)(7.25,0.292)(7.50,0.266)(7.75,0.225)(8.00,0.172)(8.25,0.109)(8.50,0.042)(8.75,-0.026)(9.00,-0.090)(9.25,-0.147)(9.50,-0.194)(9.75,-0.227)(10.00,-0.246)(10.25,-0.249)(10.50,-0.237)(10.75,-0.210)(11.00,-0.171)(11.25,-0.123)(11.50,-0.068)(11.75,-0.010)(12.00,0.048)(12.25,0.101)(12.50,0.147)(12.75,0.183)(13.00,0.207)(13.25,0.218)(13.50,0.215)(13.75,0.199)(14.00,0.171)(14.25,0.133)(14.50,0.088)(14.75,0.037)(15.00,-0.014)};
+  \addplot[adnturuncu,line width=1.3pt,smooth] coordinates {(0.00,0.000)(0.25,0.124)(0.50,0.242)(0.75,0.349)(1.00,0.440)(1.25,0.511)(1.50,0.558)(1.75,0.580)(2.00,0.577)(2.25,0.548)(2.50,0.497)(2.75,0.426)(3.00,0.339)(3.25,0.241)(3.50,0.137)(3.75,0.033)(4.00,-0.066)(4.25,-0.156)(4.50,-0.231)(4.75,-0.289)(5.00,-0.328)(5.25,-0.345)(5.50,-0.341)(5.75,-0.318)(6.00,-0.277)(6.25,-0.221)(6.50,-0.154)(6.75,-0.080)(7.00,-0.005)(7.25,0.069)(7.50,0.135)(7.75,0.192)(8.00,0.235)(8.25,0.262)(8.50,0.273)(8.75,0.267)(9.00,0.245)(9.25,0.209)(9.50,0.161)(9.75,0.105)(10.00,0.043)(10.25,-0.019)(10.50,-0.079)(10.75,-0.132)(11.00,-0.177)(11.25,-0.209)(11.50,-0.228)(11.75,-0.233)(12.00,-0.223)(12.25,-0.200)(12.50,-0.165)(12.75,-0.121)(13.00,-0.070)(13.25,-0.016)(13.50,0.038)(13.75,0.089)(14.00,0.133)(14.25,0.169)(14.50,0.193)(14.75,0.206)(15.00,0.205)};
+  \addplot[adnyesil,line width=1.3pt,smooth] coordinates {(0.00,0.000)(0.25,0.008)(0.50,0.031)(0.75,0.067)(1.00,0.115)(1.25,0.171)(1.50,0.232)(1.75,0.294)(2.00,0.353)(2.25,0.405)(2.50,0.446)(2.75,0.474)(3.00,0.486)(3.25,0.481)(3.50,0.459)(3.75,0.419)(4.00,0.364)(4.25,0.296)(4.50,0.218)(4.75,0.133)(5.00,0.047)(5.25,-0.038)(5.50,-0.117)(5.75,-0.187)(6.00,-0.243)(6.25,-0.284)(6.50,-0.307)(6.75,-0.313)(7.00,-0.301)(7.25,-0.273)(7.50,-0.230)(7.75,-0.176)(8.00,-0.113)(8.25,-0.046)(8.50,0.022)(8.75,0.087)(9.00,0.145)(9.25,0.193)(9.50,0.228)(9.75,0.249)(10.00,0.255)(10.25,0.245)(10.50,0.222)(10.75,0.185)(11.00,0.139)(11.25,0.085)(11.50,0.028)(11.75,-0.030)(12.00,-0.085)(12.25,-0.134)(12.50,-0.173)(12.75,-0.202)(13.00,-0.218)(13.25,-0.220)(13.50,-0.209)(13.75,-0.186)(14.00,-0.152)(14.25,-0.109)(14.50,-0.061)(14.75,-0.010)(15.00,0.042)};
+  \legend{$J_0$,$J_1$,$J_2$}
+\end{axis}
+\end{tikzpicture}
+\caption[Bessel fonksiyonları]{$J_0$, $J_1$ ve $J_2$ Bessel fonksiyonları: yavaşça sönen
+salınımlar.}
+\label{fig:bessel}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Frobenius Yöntemi}
+\label{sec:frobenius}
+
+$x_0=0$ düzgün tekil nokta olsun. Cauchy--Euler denklemi $x^2y''+bxy'+cy=0$ bunun en basit
+örneğidir ve çözümleri $x^r$ biçimindeydi; $r$ kesirli ya da negatif olabilir. Bu
+yüzden genel durumda çözüm
+\begin{equation}\label{eq:frobenius}
+  y=x^r\sum_{n=0}^\infty a_nx^n,\qquad a_0\neq0,\ x>0
+\end{equation}
+biçiminde aranır. $\abs x<R$'de $x\,p(x)=p_0+p_1x+\cdots$ ve $x^2q(x)=q_0+q_1x+\cdots$ ise denklemde en
+küçük kuvvet olan $x^r$'nin katsayısı $a_0\big[r(r-1)+p_0r+q_0\big]$'dır.
+
+\begin{tanim}[İndis denklemi][tan:indis]
+$r(r-1)+p_0\,r+q_0=0$ denklemine $x=0$ düzgün tekil noktasının \terim{indis denklemi} denir.
+\end{tanim}
+
+\begin{teorem}[Frobenius][teo:frobenius]
+İndis denkleminin kökleri reel ve $r_1\ge r_2$ olsun. $0<x<R$'de,
+$y_1=x^{r_1}\sum_{n\ge0}a_nx^n$ ($a_0\ne0$) biçiminde bir çözüm her zaman vardır. İkinci
+bağımsız çözüm şöyledir:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $r_1-r_2$ tam sayı değilse $y_2=x^{r_2}\sum_{n\ge0}b_nx^n$, $b_0\ne0$;
+  \item $r_1=r_2$ ise $y_2=y_1\ln x+x^{r_1}\sum_{n\ge1}b_nx^n$;
+  \item $r_1-r_2$ pozitif bir tam sayı ise $y_2=C\,y_1\ln x+x^{r_2}\sum_{n\ge0}b_nx^n$,
+        $b_0\neq0$. $C$ sıfır olabilir.
+\end{enumerate}
+\end{teorem}
+
+\begin{ornek}[Kök farkı tam sayı değil][orn:frob1]
+$x>0$ için $2x\,y''+y'+y=0$ denklemini çözünüz.
+
+\cozum $p=\dfrac1{2x}$, $q=\dfrac1{2x}$: $p_0=\tfrac12$, $q_0=0$. İndis denklemi
+$r(r-1)+\tfrac12r=r\big(r-\tfrac12\big)=0$; $r=\tfrac12,0$. \eqref{eq:frobenius} yerine
+yazılıp $x^{n+r-1}$'in katsayısı sıfırlanırsa
+\[
+  (n+r)(2n+2r-1)\,a_n+a_{n-1}=0,\qquad n\ge1 .
+\]
+
+$r=0$: $a_n=-\dfrac{a_{n-1}}{n(2n-1)}$, $a_0=1$ ile
+$y_2=1-x+\dfrac{x^2}{6}-\dfrac{x^3}{90}+\cdots$.
+
+$r=\tfrac12$: $a_n=-\dfrac{a_{n-1}}{n(2n+1)}$ ile
+$y_1=\sqrt x\Big(1-\dfrac x3+\dfrac{x^2}{30}-\cdots\Big)$.
+
+Genel çözüm $y=c_1y_1+c_2y_2$'dir. (Bu seriler aslında $y_2=\cos\sqrt{2x}$ ve
+$y_1=\tfrac1{\sqrt2}\sin\sqrt{2x}$'in açılımlarıdır.) \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Logaritmalı çözüm][orn:frob2]
+$x>0$ için $x\,y''-y=0$ denkleminin iki bağımsız çözümünün ilk terimlerini bulunuz.
+
+\cozum $p_0=q_0=0$: $r(r-1)=0$, $r_1=1$, $r_2=0$; fark $1$'dir. Bağıntı
+$(n+r)(n+r-1)a_n=a_{n-1}$ olur. $r=1$ için $a_n=\dfrac{a_{n-1}}{n(n+1)}$ ve
+\[
+  y_1=x+\frac{x^2}{2}+\frac{x^3}{12}+\frac{x^4}{144}+\cdots .
+\]
+$r=0$ için $n=1$'de $0\cdot a_1=a_0$ çelişkisi çıkar; logaritma gerekir. $y_2=y_1\ln x+\sum b_nx^n$
+alalım ($C=1$). $x\,(y_1\ln x)''=x\,y_1''\ln x+2y_1'-\dfrac{y_1}{x}$ ve $x\,y_1''=y_1$ olduğundan
+\[
+  2y_1'-\frac{y_1}{x}+\sum_{n\ge2}n(n-1)b_nx^{n-1}-\sum_{n\ge0}b_nx^n=0 .
+\]
+Katsayılar: $2-1-b_0=0$, $b_0=1$; $2-\tfrac12+2b_2-b_1=0$. $b_1$ serbesttir ($y_1$'in bir katını
+eklemek demektir); $b_1=0$ seçilirse $b_2=-\tfrac34$. Sonraki adım
+$\tfrac12-\tfrac1{12}+6b_3-b_2=0$, $b_3=-\tfrac7{36}$ verir:
+\[
+  y_2=y_1\ln x+1-\tfrac34x^2-\tfrac7{36}x^3-\cdots\formulbitti
+\]
+\end{ornek}
+
+İndis denkleminin kökleri $a\pm ib$ ($b\neq0$) karmaşık sayıları ise aynı yöntem karmaşık katsayılı bir
+seri verir; bu çözümün reel ve sanal kısımları $x^a\cos(b\ln x)$ ve $x^a\sin(b\ln x)$ içeren iki bağımsız
+reel çözümdür. Bu kitapta yalnız reel kökler incelenecektir.
+
+Kök farkı pozitif bir tam sayı ise önce küçük kök $r_2$ denenmelidir. Bağıntı çelişki
+vermiyorsa $C=0$'dır ve iki keyfi sabit içeren genel çözüm doğrudan bulunur.
+
+\begin{ornek}[Kök farkı tam sayı, logaritma yok][orn:frob3]
+$x>0$ için $x^2y''+x\,y'+\big(x^2-\tfrac14\big)y=0$ denklemini çözünüz.
+
+\cozum $p_0=1$, $q_0=-\tfrac14$: $r^2-\tfrac14=0$, $r=\pm\tfrac12$; fark $1$'dir. Katsayı
+bağıntısı $\big[(n+r)^2-\tfrac14\big]a_n+a_{n-2}=0$ ($n\ge2$) ve $\big[(1+r)^2-\tfrac14\big]a_1=0$'dır.
+$r=-\tfrac12$ için ikincisi $0\cdot a_1=0$ olur; $a_1$ keyfidir ve logaritma gerekmez. İlk bağıntı
+$a_n=-\dfrac{a_{n-2}}{n(n-1)}$ verir:
+\[
+  y=x^{-1/2}\Big[a_0\Big(1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\Big)
+  +a_1\Big(x-\frac{x^3}{3!}+\cdots\Big)\Big]=\frac{a_0\cos x+a_1\sin x}{\sqrt x}\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Gama Fonksiyonu}
+\label{sec:gama}
+
+\begin{tanim}[Gama fonksiyonu][tan:gama]
+$x>0$ için $\displaystyle\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt$ ile tanımlanan
+fonksiyona \terim{gama fonksiyonu} denir.
+\end{tanim}
+
+Kısmi integrasyon $\Gamma(x+1)=x\,\Gamma(x)$ verir. $\Gamma(1)=1$ olduğundan $n$ doğal sayı
+için $\Gamma(n+1)=n!$'dir: gama fonksiyonu faktöriyeli tam sayı olmayan değerlere genişletir.
+Ayrıca $\Gamma(\tfrac12)=\sqrt\pi$'dir. Negatif ve tam sayı olmayan $x$'ler için
+$\Gamma(x)=\Gamma(x+1)/x$ ile tanımlanır. $x=0,-1,-2,\dots$ noktalarında $\Gamma$'nın kutbu vardır ve
+$1/\Gamma(x)$ bu noktalarda $0$ değerini alır.
+
+\begin{ornek}[Gama değerleri][orn:gama]
+$\Gamma(6)$, $\Gamma(\tfrac52)$ ve $\Gamma(-\tfrac12)$ değerlerini bulunuz.
+
+\cozum $\Gamma(6)=5!=120$; $\Gamma(\tfrac52)=\tfrac32\cdot\tfrac12\,\Gamma(\tfrac12)=\tfrac34\sqrt\pi$;
+$\Gamma(-\tfrac12)=\dfrac{\Gamma(1/2)}{-1/2}=-2\sqrt\pi$. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bessel Denklemi}
+\label{sec:bessel}
+
+\begin{tanim}[Bessel denklemi][tan:bessel]
+$\nu\ge0$ olmak üzere
+\begin{equation}\label{eq:bessel}
+  x^2y''+x\,y'+(x^2-\nu^2)\,y=0
+\end{equation}
+denklemine $\nu$.~basamaktan \terim{Bessel denklemi} denir. (Buradaki ``basamak'' $\nu$
+parametresidir; denklemin basamağı $2$'dir.)
+\end{tanim}
+
+$x=0$ düzgün tekil noktadır; $p_0=1$, $q_0=-\nu^2$ ve indis denklemi $r^2-\nu^2=0$, $r=\pm\nu$
+olur. \eqref{eq:frobenius} yerine yazılırsa
+\[
+  \big[(n+r)^2-\nu^2\big]a_n+a_{n-2}=0\quad(n\ge2),\qquad \big[(1+r)^2-\nu^2\big]a_1=0
+\]
+bulunur. $r=\nu$ için $a_1=0$, dolayısıyla bütün tek indisli katsayılar sıfırdır ve
+$a_{2m}=-\dfrac{a_{2m-2}}{4m(m+\nu)}$, yani
+\[
+  a_{2m}=\frac{(-1)^m\,a_0}{2^{2m}\,m!\,(\nu+1)(\nu+2)\cdots(\nu+m)} .
+\]
+$a_0=\dfrac{1}{2^\nu\Gamma(\nu+1)}$ seçmek gelenektir.
+
+\begin{tanim}[Birinci tür Bessel fonksiyonu][tan:J]
+\begin{equation}\label{eq:J}
+  J_\nu(x)=\sum_{m=0}^\infty\frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}\Big(\frac x2\Big)^{2m+\nu}
+\end{equation}
+fonksiyonuna $\nu$.~basamaktan birinci tür \terim{Bessel fonksiyonu} denir.
+\end{tanim}
+
+\begin{teorem}[Bessel denkleminin genel çözümü][teo:bessel]
+$\nu$ tam sayı değilse \eqref{eq:bessel}'in genel çözümü $x>0$ için
+$y=c_1J_\nu(x)+c_2J_{-\nu}(x)$'tir; $J_{-\nu}$, \eqref{eq:J}'da $\nu$ yerine $-\nu$ yazılarak
+tanımlanır. $\nu=n$ tam sayı ise $J_{-n}=(-1)^nJ_n$ bağımsız değildir;
+genel çözüm $y=c_1J_n(x)+c_2Y_n(x)$ olur. Burada \terim{ikinci tür Bessel fonksiyonu}, $\nu$ tam sayı değilken
+\[
+  Y_\nu(x)=\frac{J_\nu(x)\cos\nu\pi-J_{-\nu}(x)}{\sin\nu\pi}
+\]
+ile, $\nu=n$ tam sayı iken $Y_n(x)=\displaystyle\lim_{\nu\to n}Y_\nu(x)$ ile tanımlanır. $Y_n$, $x\to0^+$ iken
+sınırsızdır.
+\end{teorem}
+
+Özel olarak $J_0(x)=1-\dfrac{x^2}{4}+\dfrac{x^4}{64}-\cdots$ ve
+$J_1(x)=\dfrac x2-\dfrac{x^3}{16}+\cdots$'tir (Şekil~\ref{fig:bessel}).
+
+\begin{teorem}[Türev bağıntıları][teo:besselturev]
+$\tur{}{x}\big[x^\nu J_\nu(x)\big]=x^\nu J_{\nu-1}(x)$ ve
+$\tur{}{x}\big[x^{-\nu}J_\nu(x)\big]=-x^{-\nu}J_{\nu+1}(x)$.
+\end{teorem}
+
+\noindent\textit{Kanıt.} Birincisi: $x^\nu J_\nu=\displaystyle\sum_m\frac{(-1)^mx^{2m+2\nu}}
+{m!\,\Gamma(m+\nu+1)\,2^{2m+\nu}}$. Terim terim türevde gelen $2(m+\nu)$ çarpanı
+$\Gamma(m+\nu+1)=(m+\nu)\Gamma(m+\nu)$ ile sadeleşir ($m+\nu=0$ olan terim sabittir, türevi $0$'dır;
+$1/\Gamma(0)=0$ olduğundan formül bu terimde de doğrudur) ve
+$x^\nu\displaystyle\sum_m\frac{(-1)^m}{m!\,\Gamma(m+\nu)}\Big(\frac x2\Big)^{2m+\nu-1}=x^\nu J_{\nu-1}$
+kalır. İkincisi aynı yolla gösterilir. \hfill$\square$
+
+\begin{ornek}[Dönüşümle Bessel denklemi][orn:bessel1]
+$x>0$ için $x^2y''+x\,y'+\big(4x^2-\tfrac19\big)y=0$ denkleminin genel çözümünü yazınız.
+
+\cozum $t=2x$ alalım. $x\,\tur{y}{x}=t\,\tur yt$ ve $x^2\turk yx2=t^2\turk yt2$ olduğundan denklem
+$t^2\turk yt2+t\,\tur yt+\big(t^2-\tfrac19\big)y=0$ olur: $\nu=\tfrac13$. Tam sayı olmadığından
+\[
+  y=c_1J_{1/3}(2x)+c_2J_{-1/3}(2x)\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet7}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Adi nokta çevresinde iki bağımsız kuvvet serisi çözümü vardır; yarıçap en az, en yakın
+        tekil noktaya uzaklıktır.
+  \item Düzgün tekil noktada $y=x^r\sum a_nx^n$ aranır; $r$ indis denkleminden bulunur. Kökler
+        eşitse ya da farkları tam sayı ise ikinci çözümde $\ln x$ görünebilir.
+  \item Legendre denkleminin $\alpha=N$ için polinom çözümü $P_N$'dir.
+  \item Bessel denkleminin sıfır yakınında sınırlı kalan çözümleri $J_\nu$'nün sabit katlarıdır.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma7}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Adi nokta çevresinde çözüm}
+
+\begin{alistirma}{1}
+Tekil noktaları bulup sınıflandırınız: (a) $x(x-1)^2y''+(x-1)y'+y=0$,
+(b) $x^3y''+x\,y'+y=0$, (c) $(x^2+1)y''+y=0$. (c)'de $0$ çevresindeki serilerin
+yakınsaklık yarıçapı için ne söylenebilir?
+\cevap{(a) $0$ ve $1$ düzgün tekil; (b) $0$ düzgün olmayan tekil; (c) $\pm i$ düzgün tekil, reel
+noktalar adi; yarıçap en az $1$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$y'-2x\,y=0$ denklemini kuvvet serisiyle çözünüz ve sonucu bilinen bir fonksiyon olarak
+yazınız.
+\cevap{$y=a_0\sum_{m\ge0}\dfrac{x^{2m}}{m!}=a_0e^{x^2}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+x\,y'+y=0$ denklemini $0$ çevresinde çözünüz.
+\cevap{$a_{n+2}=-\dfrac{a_n}{n+2}$;
+$y=a_0e^{-x^2/2}+a_1\Big(x-\dfrac{x^3}{3}+\dfrac{x^5}{15}-\cdots\Big)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+(Hermite denklemi) $y''-2x\,y'+4y=0$ denklemini $0$ çevresinde çözünüz. Polinom çözüm var
+mıdır?
+\cevap{$y=a_0(1-2x^2)+a_1\Big(x-\dfrac{x^3}3-\dfrac{x^5}{30}-\cdots\Big)$; $1-2x^2$ polinom
+çözümdür.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+(\cos x)\,y=0$, $y(0)=1$, $y'(0)=0$ probleminin çözümünün $x^4$'e kadar olan terimlerini
+bulunuz.
+\cevap{$y=1-\dfrac{x^2}{2}+\dfrac{x^4}{12}+\cdots$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+\eqref{eq:legrec} bağıntısıyla $P_3(x)$'i bulunuz ve $\displaystyle\int_{-1}^1P_1(x)P_3(x)\,dx=0$
+olduğunu gösteriniz.
+\cevap{$P_3=\tfrac12(5x^3-3x)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''-(x-1)\,y=0$ denklemini $x_0=1$ çevresinde çözünüz.
+\cevap{$t=x-1$ ile Airy denklemi:
+$y=a_0\big(1+\tfrac{t^3}6+\tfrac{t^6}{180}+\cdots\big)+a_1\big(t+\tfrac{t^4}{12}+\tfrac{t^7}{504}+\cdots\big)$.}
+\end{alistirma}
+
+\subsection*{Frobenius yöntemi}
+
+\begin{alistirma}{1}
+$x=0$ noktasındaki indis denklemini yazıp köklerini bulunuz:
+(a) $2x^2y''+3x\,y'-(1+x)y=0$, (b) $x^2y''+x\,y'+\big(x^2-\tfrac19\big)y=0$,
+(c) $x\,y''+y'-y=0$.
+\cevap{(a) $\tfrac12,-1$; (b) $\pm\tfrac13$; (c) $0,0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $2x^2y''+3x\,y'-(1+x)y=0$ denkleminin iki bağımsız çözümünün ilk üç terimini
+bulunuz.
+\cevap{$y_1=x^{1/2}\big(1+\tfrac x5+\tfrac{x^2}{70}+\cdots\big)$,
+$y_2=x^{-1}\big(1-x-\tfrac{x^2}2-\cdots\big)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x\,y''+2y'+x\,y=0$ denklemini Frobenius yöntemiyle çözünüz ve sonucu bilinen
+fonksiyonlarla yazınız.
+\cevap{$y=\dfrac{c_1\cos x+c_2\sin x}{x}$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x>0$ için $x\,y''+y'-y=0$ denkleminin iki bağımsız çözümünü bulunuz (ikincisinin ilk üç
+düzeltme terimi yeterlidir).
+\cevap{$y_1=\sum_{n\ge0}\dfrac{x^n}{(n!)^2}$,
+$y_2=y_1\ln x-2x-\tfrac34x^2-\tfrac{11}{108}x^3-\cdots$.}
+\end{alistirma}
+
+\subsection*{Gama ve Bessel fonksiyonları}
+
+\begin{alistirma}{1}
+$\Gamma(5)$ ve $\Gamma\big(\tfrac72\big)$ değerlerini bulunuz.
+\cevap{$24$ ve $\tfrac{15}8\sqrt\pi$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+\eqref{eq:J}'dan $J_{1/2}(x)=\sqrt{\dfrac{2}{\pi x}}\,\sin x$ olduğunu gösteriniz.
+\cevap{$m!\,\Gamma(m+\tfrac32)=\dfrac{(2m+1)!\sqrt\pi}{2^{2m+1}}$ kullanılır.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Teorem~\ref{teo:besselturev}'den yararlanarak $J_0'(x)=-J_1(x)$ olduğunu gösteriniz ve
+$\displaystyle\int_0^ax\,J_0(x)\,dx$ integralini hesaplayınız.
+\cevap{İkinci bağıntıda $\nu=0$; integral $a\,J_1(a)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x^2y''+x\,y'+(9x^2-4)\,y=0$ denkleminin genel çözümünü yazınız. $x\to0^+$ iken
+sınırlı kalan çözümler hangileridir?
+\cevap{$y=c_1J_2(3x)+c_2Y_2(3x)$; sınırlı olanlar $c_1J_2(3x)$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Series Solutions''}
+  {https://tutorial.math.lamar.edu/classes/de/SeriesSolutions.aspx}
+  {Adi nokta çevresinde seri çözümleri, adım adım (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Review: Power Series''}
+  {https://tutorial.math.lamar.edu/classes/de/PowerSeries.aspx}
+  {Kuvvet serileri ve indis kaydırma üzerine hatırlatma (İngilizce).}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Exercises, ``Power Series''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_6ex/}
+  {Seri çözümleri için ek alıştırmalar (İngilizce).}
+\end{kaynaklar}

@@ -1,0 +1,470 @@
+% =====================================================================
+%  BÖLÜM 4 — Birinci Basamaktan Yüksek Dereceden Denklemler
+% =====================================================================
+\chapter{Birinci Basamaktan Yüksek Dereceden Denklemler}
+\label{bol:yuksekderece}
+
+Şimdiye kadar $y'$'yü tek başına bırakabildiğimiz denklemlerle çalıştık. Bu
+bölümde $y'$'nün kuvvetlerinin bulunduğu $F(x,y,y')=0$ denklemlerini ele
+alacağız. Bir noktadan artık birden çok çözüm eğrisi geçebilir ve bütün bu
+eğrilere teğet olan tekil çözümler ortaya çıkabilir. Yazımı kısaltmak için
+bölüm boyunca
+\[
+  p=y'=\tur yx
+\]
+göstereceğiz.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Çarpanlarına ayrılabilen denklemleri çözmek,
+  \item Bir eğri ailesinin zarfını ve denklemin tekil çözümlerini bulmak,
+  \item Clairaut ve Lagrange denklemlerini çözmek,
+  \item $y$'ye ya da $x$'e göre çözülebilen denklemlerin çözümünü parametrik
+        olarak yazmak.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Derece.} $y'$'nün en büyük kuvveti denklemin derecesidir
+        (Tanım~\ref{tan:basamak}).
+  \item \textbf{Parametrik eğri.} $x=x(p)$, $y=y(p)$ ise $\tur yx=\dfrac{y'(p)}{x'(p)}$.
+  \item \textbf{Birinci basamaktan lineer denklem.} $\tur xp+P(p)\,x=Q(p)$ denklemi
+        $\mu=e^{\int P\,dp}$ ile çözülür (Teorem~\ref{teo:lineer1}).
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{\texorpdfstring{$p$}{p}'ye Göre Çözülebilen Denklemler}
+\label{sec:pcozulen}
+
+$n$.~dereceden bir denklem $p$'ye göre bir polinomdur:
+\[
+  p^n+a_1(x,y)\,p^{n-1}+\dots+a_{n-1}(x,y)\,p+a_n(x,y)=0 .
+\]
+Sol taraf $\big(p-f_1(x,y)\big)\cdots\big(p-f_n(x,y)\big)$ biçiminde çarpanlara
+ayrılabiliyorsa, her $p=f_i(x,y)$ denklemi ayrı ayrı çözülür. Çözümleri
+$\phi_i(x,y,c)=0$ ise genel çözüm
+\[
+  \phi_1(x,y,c)\,\phi_2(x,y,c)\cdots\phi_n(x,y,c)=0
+\]
+biçiminde yazılır. Her çarpanda aynı $c$ harfi kullanılabilir; çünkü çarpım, çarpanlardan
+biri sıfır olunca sıfırdır ve $c$ zaten keyfidir. Farklı çarpanlardan gelen çözümlerin
+birleştirilmesiyle oluşan çözümler Kısım~\ref{sec:birlestirme}'de ele alınacaktır.
+
+\begin{ornek}[Çarpanlara ayrılan denklem][orn:p1]
+$p^2-(x+y)\,p+xy=0$ denklemini çözünüz.
+
+\cozum $(p-x)(p-y)=0$ olur. $p=x$ denklemi $y=\tfrac12x^2+c$, $p=y$ denklemi
+$y=c\,e^x$ verir. Genel çözüm
+\[
+  \big(y-\tfrac12x^2-c\big)\big(y-c\,e^x\big)=0
+\]
+biçimindedir. Düzlemin $x\neq y$ olan her noktasından iki çözüm eğrisi geçer: birinin
+eğimi $x$, ötekinin $y$'dir. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[İkinci derece formülüyle][orn:p2]
+$x>0$ için $x\,p^2-2y\,p-x=0$ denklemini çözünüz.
+
+\cozum $p=\dfrac{y\pm\sqrt{x^2+y^2}}{x}$. Artı işaretli denklem
+Örnek~\ref{orn:hom2}'da çözüldü: $y+\sqrt{x^2+y^2}=c\,x^2$. Karekökü yalnız bırakıp kare
+alırsak $x^2=c^2x^4-2cx^2y$, yani
+\[
+  y=\frac{c\,x^2}{2}-\frac{1}{2c}\qquad(c\neq0)
+\]
+bulunur. Eksi işaretli denklem aynı aileyi $c<0$ ile verir. Doğrudan denetleyelim:
+$p=cx$ için $x\,p^2-2yp-x=c^2x^3-c^2x^3+x-x=0$. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Zarf ve Tekil Çözüm}
+\label{sec:zarf}
+
+Örnek~\ref{orn:tekil}'de $(y')^2=4y$ denkleminin genel çözümü $y=(x+c)^2$, tekil
+çözümü $y=0$ idi. $y=0$ doğrusu ailenin her eğrisine teğettir.
+
+\begin{tanim}[Zarf][tan:zarf]
+Her noktasında $\phi(x,y,c)=0$ ailesinin bir eğrisine teğet olan ve ailenin her
+eğrisine bir noktada değen eğriye ailenin \terim[zarf]{zarfı} denir.
+\end{tanim}
+
+Zarf üzerindeki bir noktada, zarfın ve ona değen aile eğrisinin hem $(x,y)$ değerleri
+hem de eğimleri aynıdır. $F(x,y,p)=0$ denklemi yalnız $x$, $y$ ve $p$'ye bağlı olduğundan
+\emph{zarf da denklemi sağlar}. Zarfın hiçbir parçası aile eğrileriyle çakışmıyorsa zarf, Tanım~\ref{tan:genel}
+anlamında tekil çözümdür.
+
+\begin{teorem}[Zarfın bulunması][teo:zarf]
+$\phi$ sürekli türevlere sahip olsun. $\phi(x,y,c)=0$ ailesinin zarfı, değdiği eğrinin
+parametresiyle $x=x(c)$, $y=y(c)$ biçiminde türevlenebilir olarak yazılabiliyorsa, noktaları
+\begin{equation}\label{eq:cdisk}
+  \phi(x,y,c)=0,\qquad \pd\phi c(x,y,c)=0
+\end{equation}
+sistemini sağlar. $F$ sürekli türevlere sahipse $F(x,y,p)=0$ denkleminin tekil çözümü
+\begin{equation}\label{eq:pdisk}
+  F(x,y,p)=0,\qquad \pd Fp(x,y,p)=0
+\end{equation}
+sistemini sağlar.
+\end{teorem}
+
+\noindent\textit{Kanıt.} Her $c$ için $\phi(x(c),y(c),c)=0$'dır; $c$'ye göre
+türev $\phi_xx'+\phi_yy'+\phi_c=0$ verir. Teğetlik $\phi_xx'+\phi_yy'=0$ demektir; geriye
+$\phi_c=0$ kalır. İkinci kısım şöyledir: $F_p\ne0$ olan bir noktada $F=0$ denklemi
+kapalı fonksiyon teoremine göre, aynı $p$ değerinin yakınında, sürekli türevli bir $f$ ile
+$p=f(x,y)$ biçiminde çözülür ve Teorem~\ref{teo:varlik} yerel teklik verir. Tekil çözümün her
+noktasında, her komşulukta ondan farklı ve aynı eğimli bir çözüm bulunduğundan bu noktalarda
+$F_p=0$ olmalıdır. \hfill$\square$
+
+Genel çözümün formülünde bulunmayan her çözüm tekil değildir. Örneğin $y'=y^2$ denkleminin
+$y=\dfrac1{c-x}$ ailesi $y=0$ çözümünü içermez, ama $y=0$ bu eğrilerin hiçbirine değmez; ailenin
+dışında kalan, tekil olmayan bir çözümdür.
+
+\eqref{eq:cdisk}'den $c$ yok edilerek bulunan bağıntıya \terim{$c$-diskriminantı},
+\eqref{eq:pdisk}'den $p$ yok edilerek bulunana \terim{$p$-diskriminantı} denir.
+
+\begin{uyari}
+Bu koşullar gerek koşuldur, yeterli değildir. Diskriminanttan çıkan her eğri
+tekil çözüm olmayabilir; sonuç mutlaka denklemde yerine konup denetlenmelidir.
+\end{uyari}
+
+\begin{ornek}[Tekil çözüm veren diskriminant][orn:zarf1]
+$p^2=4y$ denkleminin $p$-diskriminantını bulunuz.
+
+\cozum $F=p^2-4y$, $F_p=2p=0$ verir; $p=0$ ve $y=0$. $y=0$ denklemi sağlar, dolayısıyla
+tekil çözümdür. $c$-diskriminantı da aynı sonucu verir: $\phi=y-(x+c)^2$,
+$\phi_c=-2(x+c)=0$, $y=0$. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Çözüm olmayan diskriminant][orn:zarf2]
+$p^2=x$ denkleminin $p$-diskriminantını inceleyiniz ($x\ge0$).
+
+\cozum $F=p^2-x$, $F_p=2p=0$ ile $p=0$, $x=0$ bulunur. $x=0$ doğrusu bir çözüm
+değildir. Genel çözüm $y-c=\pm\tfrac23x^{3/2}$, yani $(y-c)^2=\tfrac49x^3$'tür. Bu
+eğrilerin $x=0$ üzerinde \emph{sivri uçları} vardır; diskriminant burada zarfı
+değil, sivri uçların yerini vermiştir (Şekil~\ref{fig:sivri}). \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=6cm,xmin=-0.6,xmax=3.2,ymin=-3.2,ymax=3.2,
+    xtick={1,2,3},ytick={-2,2},xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{-1.8,0,1.8}{%
+    \addplot[adnmavi,domain=-1.75:1.75,samples=80]({x^2},{#1+2/3*x^3});}
+  \addplot[adnkirmizi,dashed,line width=1.3pt] coordinates {(0,-3.1)(0,3.1)};
+\end{axis}
+\end{tikzpicture}
+\caption[Sivri uçların yeri]{$p^2=x$: $x=0$ doğrusu zarf değil, sivri uçların
+yeridir.}
+\label{fig:sivri}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=7.2cm,height=6cm,xmin=-1.6,xmax=4.4,ymin=-4.6,ymax=4.6,
+    xtick={2,4},ytick={-4,-2,2,4},xlabel=$x$,ylabel=$y$]
+  \pgfplotsinvokeforeach{-2.5,-1.4,-0.9,-0.6,-0.4,0.4,0.6,0.9,1.4,2.5}{%
+    \addplot[adnmavi!70,domain=-1.5:4.3,samples=2]{#1*x+1/#1};}
+  \addplot[adnkirmizi,line width=1.8pt,domain=-2.07:2.07,samples=80]({x^2},{2*x});
+\end{axis}
+\end{tikzpicture}
+\caption[Clairaut denkleminin zarfı]{$y=xp+\tfrac1p$: $y=cx+\tfrac1c$ doğruları ve
+zarfları $y^2=4x$ parabolü.}
+\label{fig:clairaut}
+\end{minipage}
+\end{figure}
+
+\subsection{Çözümlerin birleştirilmesi}
+\label{sec:birlestirme}
+$F(x,y,p)=0$ denkleminin iki çözüm eğrisi bir $(x_0,y_0)$ noktasında aynı eğime sahip olsun. $x\le x_0$
+için birini, $x>x_0$ için ötekini alan fonksiyon $x_0$'da da türevlenebilirdir ve denklemi sağlar; yani
+yeni bir çözümdür.
+
+\begin{ornek}[Birleştirilmiş çözümler][orn:birles]
+(a) Örnek~\ref{orn:p1}'deki $(p-x)(p-y)=0$, (b) $p^2=4y$ denklemlerinin, bulunan ailelere bütünüyle
+ait olmayan birer çözümünü yazınız.
+
+\cozum (a) $y=\tfrac12x^2$ ve $y=0$ eğrileri $x=0$'da aynı değere ve aynı eğime sahiptir. Dolayısıyla
+\[
+  y=\begin{cases}\tfrac12x^2, & x\le0,\\ 0, & x>0\end{cases}
+\]
+bir çözümdür: $x\le0$'da $p=x$, $x>0$'da $p=y=0$ sağlanır.
+
+(b) $y=0$ doğrusu $a$ noktasında $y=(x-a)^2$'ye teğettir. $x\le a$ için $0$, $x>a$ için $(x-a)^2$ alınırsa
+bir çözüm elde edilir. \cozumbitti
+\end{ornek}
+
+Bu bölümde ``denklemi çözünüz'' denildiğinde genel çözüm ailesi ile ailenin dışında kalan çözümler
+istenmektedir. Bunların birleştirilmesiyle oluşan çözümler ayrıca yazılmayacaktır.
+
+% ---------------------------------------------------------------------
+\section{Bağımlı Değişkene Göre Çözülebilen Denklemler}
+\label{sec:ycozulen}
+
+Denklem $y=f(x,p)$ biçiminde yazılabiliyorsa, $p$'nin de türevlenebilir olduğu aralıklarda $x$'e göre
+türev alınır:
+\begin{equation}\label{eq:yturev}
+  p=f_x(x,p)+f_p(x,p)\,\tur px .
+\end{equation}
+Bu, $p$ ile $x$ arasında birinci basamaktan bir denklemdir. Çözümü $G(x,p,c)=0$ ise
+bu bağıntı ile $y=f(x,p)$ arasından $p$ yok edilir; yok edilemiyorsa çözüm
+$p$ parametresiyle bırakılır. Parametrik çözüm $x=x(p)$, $y=y(p)$, $\tur xp\neq0$ olan parametre
+aralıklarında bir $y(x)$ çözümü tanımlar ve orada $\tur yx=p$ olur. $\tur xp=0$ olan noktalarda çözüm
+eğrisinin sivri ucu bulunabilir.
+
+\begin{uyari}
+\eqref{eq:yturev} çözüldükten sonra $p$ yerine $\tur yx$ yazıp yeniden integral
+alınmaz. Bu, denklemde bulunmayan ikinci bir sabit getirir. $p$ artık yalnızca bir
+parametredir.
+\end{uyari}
+
+\begin{ornek}[$y=f(p)$][orn:y1]
+$y=p^2+2p^3$ denklemini çözünüz.
+
+\cozum $x$'e göre türev: $p=(2p+6p^2)\,\tur px$. $p\neq0$ için $1=(2+6p)\,\tur px$, yani
+$x=2p+3p^2+c$. Çözüm parametrik olarak
+\[
+  x=2p+3p^2+c,\qquad y=p^2+2p^3
+\]
+biçimindedir. $p=0$ ise $y=0$ bulunur; bu da denklemi sağlar. \cozumbitti
+\end{ornek}
+
+\subsection{Clairaut denklemi}
+\begin{tanim}[Clairaut denklemi][tan:clairaut]
+$y=x\,p+\psi(p)$ biçimindeki denkleme \terim{Clairaut denklemi} denir.
+\end{tanim}
+
+Türev alırsak $p=p+x\,\tur px+\psi'(p)\,\tur px$, yani
+\[
+  \big[x+\psi'(p)\big]\,\tur px=0
+\]
+olur. İki durum vardır. $\tur px=0$ ise $p=c$ sabittir ve $y=cx+\psi(c)$ bulunur.
+$x+\psi'(p)=0$ ise $x=-\psi'(p)$, $y=-p\,\psi'(p)+\psi(p)$ eğrisi elde edilir.
+
+\begin{teorem}[Clairaut denkleminin çözümü][teo:clairaut]
+$y=xp+\psi(p)$ denkleminin genel çözümü, $p$ yerine $c$ yazılarak bulunan
+\[
+  y=c\,x+\psi(c)
+\]
+doğru ailesidir. $\psi''\ne0$ ise bu ailenin zarfı olan
+\[
+  x=-\psi'(p),\qquad y=\psi(p)-p\,\psi'(p)
+\]
+eğrisi tekil çözümdür.
+\end{teorem}
+
+Ailenin bir doğrusu ile zarf, değdikleri noktada birleştirilebilir. Örneğin $y=xp+p^2$ denkleminin zarfı
+$y=-\tfrac14x^2$'dir; $x\le0$ için $-\tfrac14x^2$, $x>0$ için $0$ alınırsa yine bir çözüm bulunur.
+
+\begin{ornek}[Clairaut denklemi][orn:cla1]
+$y=xp+\dfrac1p$ denkleminin genel ve tekil çözümlerini bulunuz.
+
+\cozum Genel çözüm $y=cx+\dfrac1c$ ($c\neq0$). Tekil çözüm için $\psi(p)=1/p$,
+$\psi'(p)=-1/p^2$:
+\[
+  x=\frac1{p^2},\qquad y=\frac1p+\frac1p=\frac2p .
+\]
+$p$ yok edilirse $y^2=4x$ parabolü bulunur. Doğruların hepsi bu parabole teğettir
+(Şekil~\ref{fig:clairaut}). \cozumbitti
+\end{ornek}
+
+\subsection{Lagrange denklemi}
+\begin{tanim}[Lagrange denklemi][tan:lagrange]
+$y=x\,\varphi(p)+\psi(p)$ biçimindeki denkleme \terim{Lagrange denklemi} denir.
+\end{tanim}
+
+$\varphi(p)=p$ ise denklem Clairaut denklemidir. Genel durumda türev alınırsa
+\[
+  p-\varphi(p)=\big[x\,\varphi'(p)+\psi'(p)\big]\tur px
+\]
+olur. $p-\varphi(p)\neq0$ olan parametre aralıklarında $x$, $p$'nin fonksiyonu sayılarak
+\begin{equation}\label{eq:lagrange}
+  \tur xp-\frac{\varphi'(p)}{p-\varphi(p)}\,x=\frac{\psi'(p)}{p-\varphi(p)}
+\end{equation}
+\emph{lineer} denklemi elde edilir. Bölerken kaybolan $p-\varphi(p)=0$ köklerinin
+her biri, yani $\varphi(p_0)=p_0$ olan her $p_0$, $y=p_0x+\psi(p_0)$ doğrusunu verir.
+
+\begin{ornek}[Lagrange denklemi][orn:lag1]
+$y=2xp+p^2$ denklemini çözünüz.
+
+\cozum $x$'e göre türev: $p=2p+(2x+2p)\,\tur px$, yani $-p=(2x+2p)\,\tur px$. $p\ne0$ için
+\[
+  \tur xp+\frac2p\,x=-2 .
+\]
+$\mu=p^2$ ile $(p^2x)'=-2p^2$ ve $p^2x=-\tfrac23p^3+c$ olur:
+\[
+  x=-\frac{2p}{3}+\frac{c}{p^2},\qquad y=2xp+p^2=-\frac{p^2}{3}+\frac{2c}{p} .
+\]
+$p=0$ kökü $y=0$ çözümünü verir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bağımsız Değişkene Göre Çözülebilen Denklemler}
+\label{sec:xcozulen}
+
+Denklem $x=g(y,p)$ biçiminde yazılabiliyorsa bu kez \emph{$y$'ye göre} türev alınır.
+$\tur xy=\dfrac1p$ olduğundan
+\begin{equation}\label{eq:xturev}
+  \frac1p=g_y(y,p)+g_p(y,p)\,\tur py
+\end{equation}
+bulunur ($p\neq0$). Bu denklem çözülüp $x=g(y,p)$ ile birlikte kullanılır. $p=0$, yani sabit çözümler
+verilen denklemde ayrıca denetlenir.
+
+\begin{ornek}[$x=g(p)$][orn:x1]
+$x=p+p^3$ denklemini çözünüz.
+
+\cozum $\tur xp=1+3p^2$ ve $dy=p\,dx$ olduğundan $dy=(p+3p^3)\,dp$. ($p$'ye bölünmediği için $p=0$ değeri de
+kapsanır.)
+\[
+  x=p+p^3,\qquad y=\tfrac12p^2+\tfrac34p^4+c\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[$x=g(y,p)$][orn:x2]
+$y\,p^2-2x\,p+y=0$ denklemini çözünüz.
+
+\cozum $p\neq0$ için $x=\dfrac y2\Big(p+\dfrac1p\Big)$. $y$'ye göre türev:
+\[
+  \frac1p=\frac12\Big(p+\frac1p\Big)+\frac y2\Big(1-\frac1{p^2}\Big)\tur py .
+\]
+Düzenlenirse $\dfrac{1-p^2}{2p}=\dfrac{y\,(p^2-1)}{2p^2}\,\tur py$, yani
+\[
+  (p^2-1)\Big(y\,\tur py+p\Big)=0 .
+\]
+İkinci çarpandan $\dfrac{dp}{p}=-\dfrac{dy}{y}$, $p=\dfrac cy$. Yerine yazılırsa
+\[
+  x=\frac y2\Big(\frac cy+\frac yc\Big)\ \Longrightarrow\ y^2=2cx-c^2
+\]
+genel çözümü bulunur. $p=0$ durumunda denklem $y=0$ verir; $y\equiv0$ bir çözümdür ve $c=0$ ile bu
+ailenin içindedir. Birinci çarpandan $p=\pm1$, $x=\pm y$ çıkar. $y=x$ ve $y=-x$
+denklemi sağlar; orijin dışındaki her noktalarında ailenin bir parabolüne teğettirler. Gerçekten
+$c$-diskriminantı da $\phi_c=2c-2x=0$, $c=x$ ile $y^2=x^2$ verir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\needspace{24\baselineskip}
+\section{Bölüm Özeti}
+\label{sec:ozet4}
+
+\begin{ozet}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Yüksek dereceden denklemler için yol haritası}
+\label{tab:yuksekderece}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+  \toprule
+  Tip & Biçim & Yöntem \\
+  \midrule
+  Çarpanlara ayrılan & $\prod(p-f_i)=0$ & Her çarpan ayrı çözülür \\
+  $y$'ye göre çözülen & $y=f(x,p)$ & $x$'e göre türev; $p$ parametre \\
+  Clairaut & $y=xp+\psi(p)$ & $p\to c$; tekil çözüm $x=-\psi'(p)$ \\
+  Lagrange & $y=x\varphi(p)+\psi(p)$ & $x(p)$ için lineer denklem; $\varphi(p_0)=p_0$ doğruları \\
+  $x$'e göre çözülen & $x=g(y,p)$ & $y$'ye göre türev, $\tur xy=1/p$ \\
+  \bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Genel çözüm ailesinin zarfı, hiçbir parçası aile eğrileriyle çakışmıyorsa tekil çözümdür. Zarf,
+        $\phi=\phi_c=0$ ya da $F=F_p=0$ sisteminden aranır.
+  \item Diskriminanttan bulunan her eğri denklemde denetlenmelidir.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma4}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır. Bütün
+sorularda $p=y'$'dür.
+
+\subsection*{Çarpanlara ayrılan denklemler}
+
+\begin{alistirma}{1}
+$p^2-5p+6=0$ denklemini çözünüz.
+\cevap{$(y-2x-c)(y-3x-c)=0$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$p^3=y^2p$ denklemini çözünüz.
+\cevap{$(y-c)(y-c\,e^x)(y-c\,e^{-x})=0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>0$ için $x^2p^2+xy\,p-6y^2=0$ denklemini çözünüz.
+\cevap{$(y-cx^2)(x^3y-c)=0$.}
+\end{alistirma}
+
+\subsection*{Clairaut denklemi ve zarf}
+
+\begin{alistirma}{1}
+$y=xp+p^2$ denkleminin genel ve tekil çözümlerini bulunuz.
+\cevap{$y=cx+c^2$; $y=-\tfrac14x^2$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=xp-\ln p$ denkleminin genel ve tekil çözümlerini bulunuz.
+\cevap{$y=cx-\ln c$ ($c>0$); $y=1+\ln x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=xp+\sqrt{1+p^2}$ denkleminin genel ve tekil çözümlerini bulunuz. Tekil çözüm
+hangi eğridir?
+\cevap{$y=cx+\sqrt{1+c^2}$; $x^2+y^2=1$ birim çemberinin $y>0$ yarısı.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=cx+c^3$ doğru ailesinin zarfını bulunuz. Bu aile ve zarf hangi denklemin
+çözümleridir?
+\cevap{$4x^3+27y^2=0$; $y=xp+p^3$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Birinci bölgede, her teğeti koordinat eksenleriyle alanı $2$ olan bir üçgen oluşturan ve hiçbir
+parçası doğru olmayan eğriyi bulunuz.
+\cevap{$x>0$, $y>0$, $p<0$ olmak üzere $y=xp+2\sqrt{-p}$ Clairaut denklemi; tekil çözüm $xy=1$.}
+\end{alistirma}
+
+\subsection*{Bir değişkene göre çözülebilen denklemler}
+
+\begin{alistirma}{2}
+$y=-xp+p^2$ Lagrange denklemini $p>0$ için çözünüz.
+\cevap{$x=\tfrac23p+\dfrac{c}{\sqrt p}$, $y=\tfrac13p^2-c\sqrt p$ ($p>0$).}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x>-1$ için $y=(x+1)\,p^2$ denkleminin genel çözümünü $p$ içermeyecek biçimde bulunuz.
+Tekil çözümü var mıdır?
+\cevap{$y=\big(\sqrt{x+1}+c\big)^2$; tekil çözüm $y=0$. ($c<0$ için iki çözüm $x=c^2-1$'de
+birleştirilebilir.)}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y=p^2+2\ln p$ denklemini çözünüz.
+\cevap{$x=2p-\dfrac2p+c$, $y=p^2+2\ln p$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$x=p^2+p$ denklemini çözünüz.
+\cevap{$x=p^2+p$, $y=\tfrac23p^3+\tfrac12p^2+c$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$y=2xp-p^2$ denklemini çözünüz. $p$-diskriminantını bulup bunun bir çözüm olup
+olmadığını inceleyiniz.
+\cevap{$x=\tfrac23p+\dfrac{c}{p^2}$, $y=\tfrac13p^2+\dfrac{2c}{p}$ ve $y=0$.
+$p$-diskriminantı $y=x^2$ çözüm değildir.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Exercises, ``First-Order ODE's''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_1ex/}
+  {Birinci basamaktan denklemler için ek alıştırmalar (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Intervals of Validity''}
+  {https://tutorial.math.lamar.edu/classes/de/IoV.aspx}
+  {Tekliğin bozulduğu durumlar ve çözüm aralıkları (İngilizce).}
+\end{kaynaklar}

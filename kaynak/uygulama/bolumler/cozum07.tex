@@ -1,0 +1,312 @@
+\chapter{Kuvvet Serileriyle Çözüm}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Adi, düzgün tekil ve düzgün olmayan tekil nokta (Tanım~\dn{tan:adinokta}).
+\item Adi nokta çevresinde $y=\sum a_nx^n$ ve indirgeme bağıntısı (Teorem~\dn{teo:kuvvet}).
+\item Frobenius yöntemi $y=x^r\sum a_nx^n$, indis denklemi $r(r-1)+p_0r+q_0=0$ (Teorem~\dn{teo:frobenius}).
+\item $\Gamma(x+1)=x\Gamma(x)$; Bessel fonksiyonu \dneq{eq:J} ve türev bağıntıları (Teorem~\dn{teo:besselturev}).
+\end{itemize}
+\end{kullanilan}
+
+\kisim{Adi nokta çevresinde çözüm}
+
+\begin{soru}{1}
+Tekil noktaları bulup sınıflandırınız: (a) $x(x-1)^2y''+(x-1)y'+y=0$,
+(b) $x^3y''+x\,y'+y=0$, (c) $(x^2+1)y''+y=0$. (c)'de $0$ çevresindeki serilerin
+yakınsaklık yarıçapı için ne söylenebilir?
+\end{soru}
+
+\cozum
+\adim{(a)} $p=\dfrac{1}{x(x-1)}$, $q=\dfrac{1}{x(x-1)^2}$. $x=0$: $xp=\dfrac{1}{x-1}$ ve
+$x^2q=\dfrac{x}{(x-1)^2}$ analitik. $x=1$: $(x-1)p=\dfrac1x$ ve $(x-1)^2q=\dfrac1x$ analitik. İkisi de
+düzgün tekildir.
+
+\adim{(b)} $p=\dfrac1{x^2}$; $xp=\dfrac1x$ analitik değil. $0$ düzgün olmayan tekil noktadır.
+
+\adim{(c)} $q=\dfrac1{x^2+1}$, bütün reel noktalarda analitiktir. Karmaşık düzlemde tekil
+noktalar $\pm i$'dir. $p=0$ ve $(x\mp i)^2q=\dfrac{x\mp i}{x\pm i}$ bu noktalarda analitik olduğundan ikisi de
+düzgün tekildir. $0$'a uzaklıkları $1$'dir. Teorem~\dn{teo:kuvvet}'e göre yarıçap en az
+$1$'dir.
+
+\begin{sonuc}
+(a) $0$ ve $1$ düzgün tekil; (b) $0$ düzgün olmayan tekil; (c) $\pm i$ düzgün tekil, reel noktalar adi; yarıçap
+en az $1$.
+\end{sonuc}
+
+\begin{soru}{1}
+$y'-2x\,y=0$ denklemini kuvvet serisiyle çözünüz ve sonucu bilinen bir fonksiyon olarak
+yazınız.
+\end{soru}
+
+\cozum
+\adim{Yerine yazma}
+\[
+  \sum_{n\ge0}(n+1)a_{n+1}x^n-2\sum_{n\ge1}a_{n-1}x^n=0 .
+\]
+
+\adim{Bağıntı} $a_1=0$ ve $a_{n+1}=\dfrac{2a_{n-1}}{n+1}$. Tek indisliler sıfır;
+$a_{2m}=\dfrac{2a_{2m-2}}{2m}=\dfrac{a_{2m-2}}{m}=\dfrac{a_0}{m!}$.
+
+\saglama Denklem ayrılabilirdir: $\dfrac{dy}{y}=2x\,dx$, $y=c\,e^{x^2}$.
+
+\begin{sonuc}
+$y=a_0\displaystyle\sum_{m\ge0}\frac{x^{2m}}{m!}=a_0e^{x^2}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''+x\,y'+y=0$ denklemini $0$ çevresinde çözünüz.
+\end{soru}
+
+\cozum
+\adim{Yerine yazma} $x^n$'in katsayısı $(n+2)(n+1)a_{n+2}+n\,a_n+a_n=0$.
+
+\adim{Bağıntı} $(n+1)$ sadeleşir: $a_{n+2}=-\dfrac{a_n}{n+2}$.
+
+\adim{Çift indisler} $a_{2m}=\dfrac{(-1)^ma_0}{2\cdot4\cdots2m}=\dfrac{(-1)^ma_0}{2^mm!}$;
+toplam $a_0e^{-x^2/2}$'dir.
+
+\adim{Tek indisler} $a_3=-\dfrac{a_1}3$, $a_5=\dfrac{a_1}{3\cdot5}$, \dots
+
+\begin{sonuc}
+$y=a_0e^{-x^2/2}+a_1\Big(x-\dfrac{x^3}3+\dfrac{x^5}{15}-\cdots\Big)$.
+\end{sonuc}
+
+\begin{soru}{2}
+(Hermite denklemi) $y''-2x\,y'+4y=0$ denklemini $0$ çevresinde çözünüz. Polinom çözüm var
+mıdır?
+\end{soru}
+
+\cozum
+\adim{Bağıntı} $(n+2)(n+1)a_{n+2}-2n\,a_n+4a_n=0$:
+$a_{n+2}=\dfrac{2(n-2)}{(n+2)(n+1)}\,a_n$.
+
+\adim{Çift indisler} $a_2=\dfrac{-4}{2}a_0=-2a_0$, $a_4=0$ ve sonrakiler $0$.
+
+\adim{Tek indisler} $a_3=\dfrac{-2}{6}a_1=-\dfrac{a_1}3$,
+$a_5=\dfrac{2}{20}a_3=-\dfrac{a_1}{30}$.
+
+\saglama $y=1-2x^2$: $-4-2x(-4x)+4-8x^2=0$.
+
+\begin{sonuc}
+$y=a_0(1-2x^2)+a_1\Big(x-\dfrac{x^3}3-\dfrac{x^5}{30}-\cdots\Big)$; polinom çözüm $1-2x^2$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''+(\cos x)\,y=0$, $y(0)=1$, $y'(0)=0$ probleminin çözümünün $x^4$'e kadar olan terimlerini
+bulunuz.
+\end{soru}
+
+\cozum
+\adim{Türevler} $y''=-y\cos x$, $y''(0)=-1$.
+\begin{align*}
+  y'''&=y\sin x-y'\cos x, & y'''(0)&=0,\\
+  y^{(4)}&=y\cos x+2y'\sin x-y''\cos x, & y^{(4)}(0)&=1+0+1=2 .
+\end{align*}
+
+\adim{Taylor} $y=1-\dfrac{x^2}{2!}+\dfrac{2x^4}{4!}+\cdots$.
+
+\begin{sonuc}
+$y=1-\dfrac{x^2}2+\dfrac{x^4}{12}+\cdots$.
+\end{sonuc}
+
+\begin{soru}{2}
+\dneq{eq:legrec} bağıntısıyla $P_3(x)$'i bulunuz ve $\displaystyle\int_{-1}^1P_1(x)P_3(x)\,dx=0$
+olduğunu gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Katsayılar} $\alpha=3$, $n=1$: $a_3=\dfrac{(1-3)(1+4)}{3\cdot2}a_1=-\dfrac53a_1$; $n=3$: $a_5=0$.
+Polinom $a_1\big(x-\tfrac53x^3\big)$.
+
+\adim{Ölçekleme} $x=1$'de $-\tfrac23a_1=1$, $a_1=-\tfrac32$: $P_3=\tfrac52x^3-\tfrac32x$.
+
+\adim{Diklik}
+\[
+  \int_{-1}^1x\cdot\tfrac12(5x^3-3x)\,dx=\int_0^1(5x^4-3x^2)\,dx=1-1=0 .
+\]
+
+\begin{sonuc}
+$P_3(x)=\tfrac12(5x^3-3x)$ ve $\int_{-1}^1P_1P_3\,dx=0$.
+\end{sonuc}
+
+\begin{soru}{2}
+$y''-(x-1)\,y=0$ denklemini $x_0=1$ çevresinde çözünüz.
+\end{soru}
+
+\cozum
+\adim{Öteleme} $t=x-1$ ile $\turk yt2-t\,y=0$: Airy denklemi (Örnek~\dn{orn:airy}).
+
+\adim{Katsayılar} $a_2=0$, $a_{n+2}=\dfrac{a_{n-1}}{(n+2)(n+1)}$:
+$a_3=\tfrac{a_0}6$, $a_6=\tfrac{a_3}{30}=\tfrac{a_0}{180}$; $a_4=\tfrac{a_1}{12}$,
+$a_7=\tfrac{a_4}{42}=\tfrac{a_1}{504}$.
+
+\begin{sonuc}
+$t=x-1$ olmak üzere
+$y=a_0\Big(1+\dfrac{t^3}{6}+\dfrac{t^6}{180}+\cdots\Big)+a_1\Big(t+\dfrac{t^4}{12}+\dfrac{t^7}{504}+\cdots\Big)$.
+\end{sonuc}
+
+\kisim{Frobenius yöntemi}
+
+\begin{soru}{1}
+$x=0$ noktasındaki indis denklemini yazıp köklerini bulunuz:
+(a) $2x^2y''+3x\,y'-(1+x)y=0$, (b) $x^2y''+x\,y'+\big(x^2-\tfrac19\big)y=0$,
+(c) $x\,y''+y'-y=0$.
+\end{soru}
+
+\cozum
+\adim{(a)} $p_0=\tfrac32$, $q_0=-\tfrac12$: $r(r-1)+\tfrac32r-\tfrac12=0$, yani
+$2r^2+r-1=(2r-1)(r+1)=0$.
+
+\adim{(b)} $p_0=1$, $q_0=-\tfrac19$: $r^2=\tfrac19$.
+
+\adim{(c)} $p=\dfrac1x$, $q=-\dfrac1x$: $p_0=1$, $q_0=0$, $r^2=0$.
+
+\begin{sonuc}
+(a) $r=\tfrac12,-1$; (b) $r=\pm\tfrac13$; (c) $r=0$ (çift).
+\end{sonuc}
+
+\begin{soru}{2}
+$x>0$ için $2x^2y''+3x\,y'-(1+x)y=0$ denkleminin iki bağımsız çözümünün ilk üç terimini
+bulunuz.
+\end{soru}
+
+\cozum
+\adim{Bağıntı} $s=n+r$ için $\big[2s(s-1)+3s-1\big]a_n=a_{n-1}$, yani
+$(2s-1)(s+1)\,a_n=a_{n-1}$.
+
+\adim{$r=\tfrac12$} $2n\big(n+\tfrac32\big)=n(2n+3)$: $a_1=\tfrac15$,
+$a_2=\tfrac{1}{14}\cdot\tfrac15=\tfrac1{70}$.
+
+\adim{$r=-1$} $(2n-3)\,n$: $a_1=-1$, $a_2=\dfrac{a_1}{2}=-\tfrac12$.
+
+Köklerin farkı $\tfrac32$, tam sayı değildir; iki çözüm de logaritmasızdır.
+
+\begin{sonuc}
+$y_1=x^{1/2}\Big(1+\dfrac x5+\dfrac{x^2}{70}+\cdots\Big)$,
+$y_2=x^{-1}\Big(1-x-\dfrac{x^2}2-\cdots\Big)$.
+\end{sonuc}
+
+\begin{soru}{2}
+$x>0$ için $x\,y''+2y'+x\,y=0$ denklemini Frobenius yöntemiyle çözünüz ve sonucu bilinen
+fonksiyonlarla yazınız.
+\end{soru}
+
+\cozum
+\adim{İndis denklemi} $p_0=2$, $q_0=0$: $r(r+1)=0$, $r=0,-1$ (fark $1$).
+
+\adim{Küçük kökle başlama} $r=-1$ için katsayılar $(n-1)n\,a_n+a_{n-2}=0$. $n=1$'de
+$0\cdot a_1=0$: $a_1$ serbesttir ve logaritma gerekmez.
+
+\adim{Katsayılar} $a_n=-\dfrac{a_{n-2}}{n(n-1)}$:
+\[
+  y=\frac1x\Big[a_0\Big(1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\Big)
+  +a_1\Big(x-\frac{x^3}{3!}+\cdots\Big)\Big] .
+\]
+
+\begin{notkutusu}
+$u=xy$ dönüşümü denklemi doğrudan $u''+u=0$ yapar.
+\end{notkutusu}
+
+\begin{sonuc}
+$y=\dfrac{c_1\cos x+c_2\sin x}{x}$.
+\end{sonuc}
+
+\begin{soru}{3}
+$x>0$ için $x\,y''+y'-y=0$ denkleminin iki bağımsız çözümünü bulunuz (ikincisinin ilk üç
+düzeltme terimi yeterlidir).
+\end{soru}
+
+\cozum
+\adim{Birinci çözüm} İndis denklemi $r^2=0$; $n^2a_n=a_{n-1}$, $a_n=\dfrac1{(n!)^2}$.
+\[
+  y_1=1+x+\frac{x^2}4+\frac{x^3}{36}+\cdots
+\]
+
+\adim{İkinci çözümün biçimi} $y_2=y_1\ln x+\sum_{n\ge1}b_nx^n$. $L=xD^2+D-1$ için
+$L(y_1\ln x)=\ln x\,Ly_1+2y_1'=2y_1'$ ($x\cdot(-y_1/x^2)+y_1/x$ terimleri sadeleşir).
+
+\adim{Katsayılar} $L\big(\sum b_nx^n\big)$'de $x^{n-1}$'in katsayısı $n^2b_n-b_{n-1}$'dir
+($b_0=0$). $y_1'=1+\tfrac x2+\tfrac{x^2}{12}+\cdots$ olduğundan
+\[
+  b_1+2=0,\qquad 4b_2-b_1+1=0,\qquad 9b_3-b_2+\tfrac16=0 .
+\]
+$b_1=-2$, $b_2=-\tfrac34$, $b_3=-\tfrac{11}{108}$.
+
+\begin{sonuc}
+$y_1=\displaystyle\sum_{n\ge0}\frac{x^n}{(n!)^2}$,
+$y_2=y_1\ln x-2x-\tfrac34x^2-\tfrac{11}{108}x^3-\cdots$.
+\end{sonuc}
+
+\kisim{Gama ve Bessel fonksiyonları}
+
+\begin{soru}{1}
+$\Gamma(5)$ ve $\Gamma\big(\tfrac72\big)$ değerlerini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Tam sayı} $\Gamma(5)=4!=24$.
+
+\adim{Yarım tam sayı} $\Gamma(\tfrac72)=\tfrac52\cdot\tfrac32\cdot\tfrac12\,\Gamma(\tfrac12)$.
+
+\begin{sonuc}
+$\Gamma(5)=24$, $\Gamma(\tfrac72)=\tfrac{15}8\sqrt\pi$.
+\end{sonuc}
+
+\begin{soru}{3}
+\dneq{eq:J}'dan $J_{1/2}(x)=\sqrt{\dfrac{2}{\pi x}}\,\sin x$ olduğunu gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Gama çarpanı}
+\[
+  \Gamma\big(m+\tfrac32\big)=\frac{(2m+1)(2m-1)\cdots3\cdot1}{2^{m+1}}\sqrt\pi .
+\]
+$2^mm!=2m(2m-2)\cdots2$ ile çarpılırsa
+$m!\,\Gamma\big(m+\tfrac32\big)=\dfrac{(2m+1)!}{2^{2m+1}}\sqrt\pi$.
+
+\adim{Yerine yazma}
+\[
+  J_{1/2}(x)=\sum_m\frac{(-1)^m2^{2m+1}}{(2m+1)!\sqrt\pi}\cdot\frac{x^{2m+1/2}}{2^{2m+1/2}}
+  =\frac{\sqrt2}{\sqrt{\pi x}}\sum_m\frac{(-1)^mx^{2m+1}}{(2m+1)!} .
+\]
+
+\adim{Toplam} Son seri $\sin x$'tir.
+
+\begin{sonuc}
+$J_{1/2}(x)=\sqrt{\dfrac2{\pi x}}\,\sin x$.
+\end{sonuc}
+
+\begin{soru}{2}
+Teorem~\dn{teo:besselturev}'den yararlanarak $J_0'(x)=-J_1(x)$ olduğunu gösteriniz ve
+$\displaystyle\int_0^ax\,J_0(x)\,dx$ integralini hesaplayınız.
+\end{soru}
+
+\cozum
+\adim{Türev} $\big[x^{-\nu}J_\nu\big]'=-x^{-\nu}J_{\nu+1}$'de $\nu=0$ alınırsa $J_0'=-J_1$.
+
+\adim{İntegral} $\big[x^\nu J_\nu\big]'=x^\nu J_{\nu-1}$'de $\nu=1$: $(xJ_1)'=xJ_0$. Buradan
+\[
+  \int_0^ax\,J_0(x)\,dx=\big[xJ_1(x)\big]_0^a=a\,J_1(a) .
+\]
+
+\begin{sonuc}
+$J_0'=-J_1$ ve $\displaystyle\int_0^axJ_0(x)\,dx=a\,J_1(a)$.
+\end{sonuc}
+
+\begin{soru}{2}
+$x>0$ için $x^2y''+x\,y'+(9x^2-4)\,y=0$ denkleminin genel çözümünü yazınız. $x\to0^+$ iken
+sınırlı kalan çözümler hangileridir?
+\end{soru}
+
+\cozum
+\adim{Dönüşüm} $t=3x$ ile $t^2\turk yt2+t\,\tur yt+(t^2-4)y=0$: $\nu=2$ basamaktan Bessel denklemi.
+
+\adim{Genel çözüm} $\nu=2$ tam sayı olduğundan $J_2$ ve $Y_2$ kullanılır.
+
+\adim{Sınırlılık} $x\to0^+$ iken $J_2(3x)\to0$, $\abs{Y_2(3x)}\to\infty$. Sınırlı kalmak için
+$c_2=0$ gerekir.
+
+\begin{sonuc}
+$y=c_1J_2(3x)+c_2Y_2(3x)$; sınırlı çözümler $c_1J_2(3x)$.
+\end{sonuc}

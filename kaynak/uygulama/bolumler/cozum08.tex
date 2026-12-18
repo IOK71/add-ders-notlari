@@ -1,0 +1,268 @@
+\chapter{Lineer Diferansiyel Denklem Sistemleri}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Yok etme yöntemi (Kısım~\dn{sec:yoketme}); bağımsız sabit sayısı operatör determinantının derecesidir.
+\item Özdeğer yöntemi (Teorem~\dn{teo:ozdeger}); karmaşık özdeğerler \dneq{eq:karmasiksis}; eksik özvektör (Teorem~\dn{teo:eksik}).
+\item Orijinin türü (Tablo~\dn{tab:faz}).
+\item Parametrelerin değişimi $\vek x_p=\Phi\displaystyle\int\Phi^{-1}\vek f\,dt$ (Teorem~\dn{teo:sispar}).
+\end{itemize}
+\end{kullanilan}
+
+\kisim{Sistemler ve yok etme yöntemi}
+
+\begin{soru}{1}
+$y''-3y'+2y=\sin t$ denklemini $\vek x'=A\vek x+\vek f$ biçiminde yazınız.
+\end{soru}
+
+\cozum
+\adim{Yeni bilinmeyenler} $x_1=y$, $x_2=y'$.
+
+\adim{Denklemler} $x_1'=x_2$ ve $x_2'=y''=-2x_1+3x_2+\sin t$.
+
+\begin{sonuc}
+$\vek x'=\begin{pmatrix}0&1\\-2&3\end{pmatrix}\vek x+\begin{pmatrix}0\\\sin t\end{pmatrix}$.
+\end{sonuc}
+
+\begin{soru}{1}
+$x'=x+2y$, $y'=4x+3y$ sistemini yok etme yöntemiyle çözünüz.
+\end{soru}
+
+\cozum
+\adim{$y$'yi çekme} $y=\tfrac12(x'-x)$.
+
+\adim{Yerine yazma} $\tfrac12(x''-x')=4x+\tfrac32(x'-x)$, yani $x''-4x'-5x=0$.
+
+\adim{$x$} $r^2-4r-5=(r-5)(r+1)$: $x=c_1e^{5t}+c_2e^{-t}$.
+
+\adim{$y$} $y=\tfrac12(5c_1-c_1)e^{5t}+\tfrac12(-c_2-c_2)e^{-t}$.
+
+\saglama $4x+3y=10c_1e^{5t}+c_2e^{-t}=y'$.
+
+\begin{sonuc}
+$x=c_1e^{5t}+c_2e^{-t}$, $y=2c_1e^{5t}-c_2e^{-t}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$x'-y=t$, $y'+x=1$ sistemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Yok etme} Birincinin türevi $x''-y'=1$; ikinciden $y'=1-x$. Buradan $x''+x=2$.
+
+\adim{$x$} $x=c_1\cos t+c_2\sin t+2$.
+
+\adim{$y$} $y=x'-t=-c_1\sin t+c_2\cos t-t$.
+
+\saglama $y'+x=-c_1\cos t-c_2\sin t-1+c_1\cos t+c_2\sin t+2=1$.
+
+\begin{sonuc}
+$x=c_1\cos t+c_2\sin t+2$, $y=-c_1\sin t+c_2\cos t-t$.
+\end{sonuc}
+
+\kisim{Özdeğer yöntemi}
+
+\begin{soru}{1}
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x$, $\vek x(0)=\begin{pmatrix}5\\0\end{pmatrix}$
+problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Genel çözüm} Örnek~\dn{orn:oz1}'den
+$\vek x=c_1\begin{pmatrix}2\\3\end{pmatrix}e^{4t}+c_2\begin{pmatrix}1\\-1\end{pmatrix}e^{-t}$.
+
+\adim{Koşul} $2c_1+c_2=5$, $3c_1-c_2=0$: $c_1=1$, $c_2=3$.
+
+\begin{sonuc}
+$\vek x=\begin{pmatrix}2e^{4t}+3e^{-t}\\3e^{4t}-3e^{-t}\end{pmatrix}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$\vek x'=\begin{pmatrix}1&-2\\2&1\end{pmatrix}\vek x$ sistemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Özdeğerler} $\lambda^2-2\lambda+5=0$, $\lambda=1\pm2i$.
+
+\adim{Özvektör} $\lambda=1+2i$: $-2iv_1-2v_2=0$, $v_2=-iv_1$:
+$\vek v=\begin{pmatrix}1\\0\end{pmatrix}+i\begin{pmatrix}0\\-1\end{pmatrix}$.
+
+\adim{Reel çözümler} \dneq{eq:karmasiksis}'de $\vek a=(1,0)^T$, $\vek b=(0,-1)^T$:
+$e^t(\cos2t,\sin2t)^T$ ve $e^t(\sin2t,-\cos2t)^T$.
+
+\begin{sonuc}
+$\vek x=e^t\left[c_1\begin{pmatrix}\cos2t\\\sin2t\end{pmatrix}+c_2\begin{pmatrix}\sin2t\\-\cos2t\end{pmatrix}\right]$.
+\end{sonuc}
+
+\begin{soru}{2}
+$\vek x'=\begin{pmatrix}3&-1\\1&1\end{pmatrix}\vek x$ sistemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Özdeğerler} $\lambda^2-4\lambda+4=0$, $\lambda=2$ iki katlı.
+
+\adim{Özvektör} $(A-2I)\vek v=\vek0$: $v_1-v_2=0$, $\vek v=(1,1)^T$; tek bağımsız özvektör.
+
+\adim{Genelleştirilmiş özvektör} $w_1-w_2=1$: $\vek w=(1,0)^T$.
+
+\adim{İkinci çözüm} $(t\vek v+\vek w)e^{2t}=\begin{pmatrix}t+1\\t\end{pmatrix}e^{2t}$.
+
+\saglama $x=(t+1)e^{2t}$, $y=te^{2t}$: $x'=(2t+3)e^{2t}$ ve $3x-y=(2t+3)e^{2t}$.
+
+\begin{sonuc}
+$\vek x=e^{2t}\left[c_1\begin{pmatrix}1\\1\end{pmatrix}+c_2\begin{pmatrix}t+1\\t\end{pmatrix}\right]$.
+\end{sonuc}
+
+\begin{soru}{2}
+$\vek x'=\begin{pmatrix}2&0&0\\0&1&1\\0&1&1\end{pmatrix}\vek x$ sistemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Özdeğerler} $\det(A-\lambda I)=(2-\lambda)\big[(1-\lambda)^2-1\big]=-\lambda(\lambda-2)^2$:
+$\lambda=2$ (iki katlı), $\lambda=0$.
+
+\adim{$\lambda=2$} Tek koşul $-v_2+v_3=0$: $(1,0,0)^T$ ve $(0,1,1)^T$. İki bağımsız özvektör
+vardır; genelleştirilmiş özvektöre gerek yoktur.
+
+\adim{$\lambda=0$} $2v_1=0$, $v_2+v_3=0$: $(0,1,-1)^T$. $e^{0t}=1$.
+
+\begin{sonuc}
+$\vek x=c_1\begin{pmatrix}1\\0\\0\end{pmatrix}e^{2t}+c_2\begin{pmatrix}0\\1\\1\end{pmatrix}e^{2t}
++c_3\begin{pmatrix}0\\1\\-1\end{pmatrix}$.
+\end{sonuc}
+
+\begin{soru}{3}
+$\vek x'=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}\vek x$ sistemini, denklemleri sonuncusundan
+başlayarak sırayla çözerek çözünüz.
+\end{soru}
+
+\cozum
+\adim{Üçgen yapı} Sistem aşağıdan yukarıya çözülür. $x_3'=2x_3$: $x_3=c_3e^{2t}$.
+
+\adim{$x_2$} $x_2'-2x_2=c_3e^{2t}$: $(e^{-2t}x_2)'=c_3$, $x_2=(c_2+c_3t)e^{2t}$.
+
+\adim{$x_1$} $(e^{-2t}x_1)'=c_2+c_3t$, $x_1=\big(c_1+c_2t+\tfrac12c_3t^2\big)e^{2t}$.
+
+\begin{notkutusu}
+$\lambda=2$ üç katlıdır ve yalnız bir bağımsız özvektörü vardır. Çözümde $t^2$'li terimin
+görünmesi, zincirin üç adım uzunluğunda olmasındandır.
+\end{notkutusu}
+
+\begin{sonuc}
+$x_1=\big(c_1+c_2t+\tfrac12c_3t^2\big)e^{2t}$, $x_2=(c_2+c_3t)e^{2t}$, $x_3=c_3e^{2t}$.
+\end{sonuc}
+
+\begin{soru}{2}
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x$ sisteminin Örnek~\dn{orn:oz1}'de bulunan
+çözümleri için $\det\Phi(t)$'yi hesaplayınız ve $\det\Phi(t)=c\,e^{(\operatorname{iz}A)t}$ olduğunu
+görünüz.
+\end{soru}
+
+\cozum
+\adim{Determinant}
+\[
+  \det\Phi=\begin{vmatrix}2e^{4t}&e^{-t}\\3e^{4t}&-e^{-t}\end{vmatrix}=-2e^{3t}-3e^{3t}=-5e^{3t} .
+\]
+
+\adim{İz} $\operatorname{iz}A=1+2=3$.
+
+\begin{notkutusu}
+Genel kural $\det\Phi(t)=\det\Phi(t_0)\exp\Big(\displaystyle\int_{t_0}^t\operatorname{iz}A\,ds\Big)$'dır;
+Abel formülünün (Teorem~\dn{teo:abel}) sistemlerdeki karşılığıdır.
+\end{notkutusu}
+
+\begin{sonuc}
+$\det\Phi=-5e^{3t}=c\,e^{(\operatorname{iz}A)t}$, $c=-5$.
+\end{sonuc}
+
+\kisim{Faz portreleri}
+
+\begin{soru}{2}
+Aşağıdaki matrisler için $\vek x'=A\vek x$ sisteminde orijinin türünü ve kararlılığını belirleyiniz.
+\[
+  \text{(a)}\begin{pmatrix}-3&1\\1&-3\end{pmatrix},\quad
+  \text{(b)}\begin{pmatrix}0&-4\\1&0\end{pmatrix},\quad
+  \text{(c)}\begin{pmatrix}2&1\\1&-1\end{pmatrix},\quad
+  \text{(d)}\begin{pmatrix}1&-3\\3&1\end{pmatrix}
+\]
+\end{soru}
+
+\cozum
+\adim{(a)} $\lambda^2+6\lambda+8=0$, $\lambda=-2,-4$: ikisi de negatif.
+
+\adim{(b)} $\lambda^2+4=0$, $\lambda=\pm2i$.
+
+\adim{(c)} $\lambda^2-\lambda-3=0$, $\det A=-3<0$: kökler zıt işaretli.
+
+\adim{(d)} $\lambda^2-2\lambda+10=0$, $\lambda=1\pm3i$: reel kısım pozitif.
+
+\begin{sonuc}
+(a) asimptotik kararlı düğüm; (b) kararlı merkez; (c) eyer (kararsız); (d) kararsız odak.
+\end{sonuc}
+
+\kisim{Homojen olmayan sistemler}
+
+\begin{soru}{1}
+$\vek x'=\begin{pmatrix}1&2\\3&2\end{pmatrix}\vek x+\begin{pmatrix}4\\0\end{pmatrix}$ sisteminin sabit
+bir özel çözümünü bulup genel çözümü yazınız.
+\end{soru}
+
+\cozum
+\adim{Sabit çözüm} $\vek x_p'=\vek0$ olduğundan $A\vek x_p=-\begin{pmatrix}4\\0\end{pmatrix}$:
+$a+2b=-4$, $3a+2b=0$. Çıkarılırsa $2a=4$; $a=2$, $b=-3$.
+
+\adim{Genel çözüm} Homojen kısım Örnek~\dn{orn:oz1}'dedir.
+
+\begin{sonuc}
+$\vek x=c_1\begin{pmatrix}2\\3\end{pmatrix}e^{4t}+c_2\begin{pmatrix}1\\-1\end{pmatrix}e^{-t}
++\begin{pmatrix}2\\-3\end{pmatrix}$.
+\end{sonuc}
+
+\begin{soru}{3}
+$-\tfrac\pi2<t<\tfrac\pi2$ için
+$\vek x'=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\vek x+\begin{pmatrix}0\\\tan t\end{pmatrix}$ sisteminin
+bir özel çözümünü Teorem~\dn{teo:sispar} ile bulunuz.
+\end{soru}
+
+\cozum
+\adim{Temel matris} $x''=y'=-x$: $\Phi=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}$,
+$\Phi^{-1}=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}$.
+
+\adim{$\vek u$} $\vek u'=\Phi^{-1}\vek f=\begin{pmatrix}-\sin t\tan t\\\sin t\end{pmatrix}$. $-\sin t\tan t=\cos t-\sec t$
+olduğundan $u_1=\sin t-\ln(\sec t+\tan t)$, $u_2=-\cos t$.
+
+\adim{$\vek x_p=\Phi\vek u$}
+\begin{align*}
+  x&=\cos t\sin t-\cos t\ln(\sec t+\tan t)-\sin t\cos t,\\
+  y&=-\sin^2t+\sin t\ln(\sec t+\tan t)-\cos^2t .
+\end{align*}
+
+\begin{notkutusu}
+Sistem $x''+x=\tan t$ denklemine denktir; sonuç Örnek~\dn{orn:par1} ile aynıdır.
+\end{notkutusu}
+
+\begin{sonuc}
+$x=-\cos t\ln(\sec t+\tan t)$, $y=\sin t\ln(\sec t+\tan t)-1$.
+\end{sonuc}
+
+\begin{soru}{3}
+$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ve $B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ için $e^{At}$ ve
+$e^{Bt}$ matrislerini bulunuz.
+\end{soru}
+
+\cozum
+\adim{$A$} $x_2'=x_2$, $x_1'=x_1+x_2$: $x_2=c_2e^t$, $x_1=(c_1+c_2t)e^t$. Temel matris
+$\Phi(t)=e^t\begin{pmatrix}1&t\\0&1\end{pmatrix}$ ve $\Phi(0)=I$ olduğundan \dneq{eq:matrisustel}
+$e^{At}=\Phi(t)$ verir.
+
+\adim{$B$} $B^2=-I$, $B^3=-B$, $B^4=I$. Tanımdaki seride çift ve tek kuvvetler ayrılırsa
+\[
+  e^{Bt}=\Big(1-\frac{t^2}{2!}+\cdots\Big)I+\Big(t-\frac{t^3}{3!}+\cdots\Big)B=\cos t\,I+\sin t\,B .
+\]
+
+\saglama $t=0$'da ikisi de $I$'dır ve $(e^{Bt})'=-\sin t\,I+\cos t\,B=B(\cos t\,I+\sin t\,B)$.
+
+\begin{sonuc}
+$e^{At}=e^t\begin{pmatrix}1&t\\0&1\end{pmatrix}$,
+$e^{Bt}=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}$.
+\end{sonuc}

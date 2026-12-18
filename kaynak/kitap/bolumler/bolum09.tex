@@ -1,0 +1,507 @@
+% =====================================================================
+%  BÖLÜM 9 — Laplace Dönüşümü
+% =====================================================================
+\chapter{Laplace Dönüşümü}
+\label{bol:laplace}
+
+Laplace dönüşümü, türev alma işlemini çarpma işlemine dönüştürür. Böylece sabit katsayılı bir
+başlangıç değer problemi cebirsel bir denkleme indirgenir ve başlangıç koşulları doğrudan
+hesaba katılır. Yöntem, sağ tarafın parçalı tanımlı ya da ani bir darbe olduğu problemlerde
+özellikle kullanışlıdır.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Laplace dönüşümünü tanımdan ve tablodan hesaplamak,
+  \item Kaydırma ve türev kurallarını kullanmak,
+  \item Basit kesirlerle ters dönüşüm almak,
+  \item Başlangıç değer problemlerini ve sistemleri çözmek,
+  \item Birim adım fonksiyonu ve darbe fonksiyonu içeren problemleri çözmek,
+  \item Konvolüsyon teoremini uygulamak.
+\end{itemize}
+\end{hedefler}
+
+\begin{hatirlatma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Genelleştirilmiş integral.}
+        $\displaystyle\int_0^\infty g(t)\,dt=\lim_{T\to\infty}\int_0^Tg(t)\,dt$.
+        $s>a$ ise $\displaystyle\lim_{T\to\infty}e^{-(s-a)T}=0$.
+  \item \textbf{Basit kesirler.} $\dfrac{1}{(s-a)(s-b)}=\dfrac{1}{a-b}\Big(\dfrac1{s-a}-\dfrac1{s-b}\Big)$.
+        İndirgenemeyen $s^2+ps+q$ çarpanı için pay $As+B$ alınır.
+  \item \textbf{Tam kare.} $s^2+2s+5=(s+1)^2+4$.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Tanım ve Varlık}
+\label{sec:laplacetanim}
+
+\begin{tanim}[Laplace dönüşümü][tan:laplace]
+$t\ge0$'da tanımlı $f$ için
+\begin{equation}\label{eq:laplace}
+  F(s)=\Lap\{f(t)\}=\int_0^\infty e^{-st}f(t)\,dt
+\end{equation}
+integralinin yakınsadığı $s$ değerlerinde tanımlanan $F$ fonksiyonuna $f$'nin
+\terim{Laplace dönüşümü} denir.
+\end{tanim}
+
+\begin{ornek}[Tanımdan hesap][orn:lap1]
+$\Lap\{1\}$ ve $\Lap\{e^{at}\}$ dönüşümlerini bulunuz.
+
+\cozum $s>a$ için
+\[
+  \Lap\{e^{at}\}=\int_0^\infty e^{-(s-a)t}\,dt
+  =\lim_{T\to\infty}\frac{1-e^{-(s-a)T}}{s-a}=\frac1{s-a} .
+\]
+$a=0$ alınırsa $\Lap\{1\}=\dfrac1s$, $s>0$. \cozumbitti
+\end{ornek}
+
+\begin{teorem}[Varlık][teo:lapvarlik]
+$f$, her $[0,T]$ aralığında parçalı sürekli ve üstel basamaktan olsun; yani
+$\abs{f(t)}\le M e^{\alpha t}$ ($t\ge t_0$) olacak biçimde $M$, $\alpha$, $t_0$ sabitleri bulunsun.
+O zaman $\Lap\{f\}$, $s>\alpha$ için vardır.
+\end{teorem}
+
+Polinomlar, $e^{at}$, $\sin bt$ ve bunların çarpımları bu koşulu sağlar; $e^{t^2}$ sağlamaz.
+Bundan sonra dönüşümler, yakınsadıkları yeterince büyük $s$ değerleri için yazılacaktır.
+İntegral lineer olduğundan dönüşüm de lineerdir:
+\[
+  \Lap\{c_1f+c_2g\}=c_1\Lap\{f\}+c_2\Lap\{g\} .
+\]
+
+\begin{ornek}[Sinüs ve kosinüs][orn:lap2]
+$\Lap\{\cos bt\}$ ve $\Lap\{\sin bt\}$ dönüşümlerini bulunuz.
+
+\cozum $\Lap\{e^{ibt}\}=\dfrac1{s-ib}=\dfrac{s+ib}{s^2+b^2}$ ($s>0$). Reel ve sanal kısımlar:
+\[
+  \Lap\{\cos bt\}=\frac{s}{s^2+b^2},\qquad \Lap\{\sin bt\}=\frac{b}{s^2+b^2}\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Temel Özellikler}
+\label{sec:laplaceozellik}
+
+\begin{teorem}[Kaydırma ve $t$ ile çarpma][teo:lapozellik]
+$\Lap\{f(t)\}=F(s)$ ise
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\Lap\{e^{at}f(t)\}=F(s-a)$,
+  \item $\Lap\{t^nf(t)\}=(-1)^nF^{(n)}(s)$, $n=1,2,\dots$
+\end{enumerate}
+(b)'de $f$ Teorem~\ref{teo:lapvarlik}'ün koşullarını sağlasın ve $s>\alpha$ olsun.
+\end{teorem}
+
+\noindent\textit{Kanıt.} (a) $\displaystyle\int_0^\infty e^{-st}e^{at}f\,dt=\int_0^\infty e^{-(s-a)t}f\,dt=F(s-a)$.
+(b) $\alpha<s_0<s$ olsun. $\abs{t\,e^{-st}f(t)}\le t\,e^{-s_0t}\abs{f(t)}$ ve sağ tarafın integrali
+yakınsak olduğundan (baskın yakınsaklık) $n=1$ için integral altında türev alınabilir:
+$F'(s)=\displaystyle\int_0^\infty(-t)e^{-st}f\,dt=-\Lap\{t f\}$. Genel durum tümevarımla çıkar.
+\hfill$\square$
+
+$f\equiv1$ alınırsa (b)'den $\Lap\{t^n\}=\dfrac{n!}{s^{n+1}}$ bulunur.
+
+\begin{teorem}[Türevin dönüşümü][teo:lapturev]
+$f,f',\dots,f^{(n-1)}$ sürekli ve üstel basamaktan, $f^{(n)}$ parçalı sürekli ise
+\begin{equation}\label{eq:lapturev}
+  \Lap\{f^{(n)}\}=s^nF(s)-s^{n-1}f(0)-s^{n-2}f'(0)-\dots-f^{(n-1)}(0) .
+\end{equation}
+Özel olarak $\Lap\{f'\}=sF(s)-f(0)$ ve $\Lap\{f''\}=s^2F(s)-sf(0)-f'(0)$.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $n=1$: kısmi integrasyonla
+$\displaystyle\int_0^\infty e^{-st}f'\,dt=\big[e^{-st}f\big]_0^\infty+s\int_0^\infty e^{-st}f\,dt=-f(0)+sF(s)$.
+Aynı kural $f'$ yerine $f''$, \dots\ için yinelenir. \hfill$\square$
+
+\begin{table}[htbp]
+\centering
+\caption{Laplace dönüşümü tablosu}
+\label{tab:laplace}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X l l@{}}
+  \toprule
+  $f(t)$ & $F(s)$ & & $f(t)$ & $F(s)$ \\
+  \midrule
+  $1$ & $\dfrac1s$ & & $e^{at}f(t)$ & $F(s-a)$ \\[8pt]
+  $t^n$ & $\dfrac{n!}{s^{n+1}}$ & & $t^nf(t)$ & $(-1)^nF^{(n)}(s)$ \\[8pt]
+  $e^{at}$ & $\dfrac1{s-a}$ & & $f'(t)$ & $sF(s)-f(0)$ \\[8pt]
+  $t^ne^{at}$ & $\dfrac{n!}{(s-a)^{n+1}}$ & & $f''(t)$ & $s^2F(s)-sf(0)-f'(0)$ \\[8pt]
+  $\cos bt$ & $\dfrac{s}{s^2+b^2}$ & & $\displaystyle\int_0^tf(\tau)\,d\tau$ & $\dfrac{F(s)}s$ \\[8pt]
+  $\sin bt$ & $\dfrac{b}{s^2+b^2}$ & & $u_a(t)f(t-a)$ & $e^{-as}F(s)$ \\[8pt]
+  $e^{at}\cos bt$ & $\dfrac{s-a}{(s-a)^2+b^2}$ & & $(f*g)(t)$ & $F(s)G(s)$ \\[8pt]
+  $e^{at}\sin bt$ & $\dfrac{b}{(s-a)^2+b^2}$ & & $\delta(t-a)$ & $e^{-as}$ \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ornek}[Özelliklerin kullanımı][orn:lap3]
+(a) $\Lap\{t^2-3e^{-t}+\cos4t\}$, (b) $\Lap\{e^{2t}\sin3t\}$, (c) $\Lap\{t\cos t\}$
+dönüşümlerini bulunuz.
+
+\cozum (a) $\dfrac2{s^3}-\dfrac{3}{s+1}+\dfrac{s}{s^2+16}$.
+
+(b) $\sin3t$'nin dönüşümünde $s\to s-2$: $\dfrac{3}{(s-2)^2+9}$.
+
+(c) $-\tur{}{s}\dfrac{s}{s^2+1}=-\dfrac{1-s^2}{(s^2+1)^2}=\dfrac{s^2-1}{(s^2+1)^2}$. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Ters Dönüşüm}
+\label{sec:terslaplace}
+
+$\Lap\{f\}=F$ ise $f=\Lap^{-1}\{F\}$ yazılır ve $f$'ye $F$'nin \terim{ters Laplace dönüşümü}
+denir. Aynı dönüşüme sahip iki sürekli fonksiyon eşittir; bu yüzden ters dönüşüm
+sürekli fonksiyonlar arasında tektir. Parçalı sürekli iki fonksiyon aynı dönüşüme sahipse
+yalnız süreksizlik noktalarında farklı olabilir. Pratikte $F$ basit kesirlere ayrılıp tablodan
+okunur.
+
+\begin{ornek}[Basit kesirler][orn:ters1]
+$F(s)=\dfrac{3s+1}{(s-1)(s+3)}$ için $f(t)$'yi bulunuz.
+
+\cozum $\dfrac{A}{s-1}+\dfrac{B}{s+3}$: $s=1$ için $A=\tfrac44=1$, $s=-3$ için
+$B=\tfrac{-8}{-4}=2$. $f(t)=e^t+2e^{-3t}$. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Tam kareye tamamlama][orn:ters2]
+$F(s)=\dfrac{2s+3}{s^2+4s+13}$ için $f(t)$'yi bulunuz.
+
+\cozum $s^2+4s+13=(s+2)^2+9$ ve $2s+3=2(s+2)-1$:
+\[
+  F(s)=2\,\frac{s+2}{(s+2)^2+9}-\frac13\cdot\frac{3}{(s+2)^2+9}
+  \ \Longrightarrow\ f(t)=e^{-2t}\Big(2\cos3t-\tfrac13\sin3t\Big)\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Başlangıç Değer Problemlerinin Çözümü}
+\label{sec:laplacebdp}
+
+\begin{yontem}[Laplace dönüşümüyle BDP]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Denklemin iki yanının dönüşümü alınır; \eqref{eq:lapturev} ile başlangıç koşulları
+        yerine yazılır.
+  \item Bulunan cebirsel denklemden $Y(s)$ çekilir.
+  \item $y(t)=\Lap^{-1}\{Y(s)\}$ hesaplanır.
+\end{enumerate}
+\end{yontem}
+
+\begin{ornek}[İkinci basamaktan BDP][orn:lapbdp1]
+$y''-3y'+2y=e^{3t}$, $y(0)=1$, $y'(0)=0$ problemini çözünüz.
+
+\cozum $(s^2Y-s)-3(sY-1)+2Y=\dfrac1{s-3}$, yani
+\[
+  (s-1)(s-2)\,Y=s-3+\frac{1}{s-3}=\frac{(s-3)^2+1}{s-3},\qquad
+  Y=\frac{s^2-6s+10}{(s-1)(s-2)(s-3)} .
+\]
+Basit kesirler: $s=1$: $\dfrac{5}{2}$; $s=2$: $\dfrac{2}{-1}=-2$; $s=3$: $\dfrac12$.
+\[
+  y=\tfrac52e^t-2e^{2t}+\tfrac12e^{3t}\formulbitti
+\]
+\end{ornek}
+
+Bu yöntemde homojen çözüm ile özel çözüm ayrı ayrı bulunmaz; başlangıç koşulları da baştan
+kullanıldığı için sonradan sabit belirlemek gerekmez.
+
+% ---------------------------------------------------------------------
+\section{Birim Adım Fonksiyonu}
+\label{sec:adim}
+
+\begin{tanim}[Birim adım fonksiyonu][tan:adim]
+$a\ge0$ için
+\[
+  u_a(t)=\begin{cases}0, & t<a,\\ 1, & t\ge a\end{cases}
+\]
+fonksiyonuna \terim{birim adım fonksiyonu} (Heaviside fonksiyonu) denir.
+\end{tanim}
+
+$u_a(t)-u_b(t)$ ($a<b$) farkı $[a,b)$ aralığında $1$, bu aralığın dışında $0$'dır. Parçalı tanımlı
+fonksiyonlar bu farklar yardımıyla tek bir ifadeyle yazılır.
+
+\begin{teorem}[Gecikme teoremi][teo:gecikme]
+$\Lap\{f(t)\}=F(s)$ ise $\Lap\{u_a(t)\,f(t-a)\}=e^{-as}F(s)$. Özel olarak
+$\Lap\{u_a(t)\}=\dfrac{e^{-as}}s$.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $\displaystyle\int_a^\infty e^{-st}f(t-a)\,dt$ integralinde $\tau=t-a$ alınırsa
+$e^{-as}\displaystyle\int_0^\infty e^{-s\tau}f(\tau)\,d\tau$ bulunur. \hfill$\square$
+
+\begin{uyari}
+Teoremde $f(t-a)$ vardır, $f(t)$ değil. $u_2(t)\,t$'nin dönüşümü için önce
+$t=(t-2)+2$ yazılır: $e^{-2s}\Big(\dfrac1{s^2}+\dfrac2s\Big)$.
+\end{uyari}
+
+\begin{ornek}[Açılıp kapanan kuvvet][orn:adim1]
+$f(t)$, $\pi\le t<2\pi$ için $1$, diğer $t\ge0$ için $0$ olsun. $y''+y=f(t)$, $y(0)=y'(0)=0$ problemini
+çözünüz.
+
+\cozum $f=u_\pi-u_{2\pi}$ ve $Y=\big(e^{-\pi s}-e^{-2\pi s}\big)\dfrac{1}{s(s^2+1)}$.
+$\dfrac1{s(s^2+1)}=\dfrac1s-\dfrac{s}{s^2+1}$'in ters dönüşümü $g(t)=1-\cos t$'dir. Gecikme teoreminden
+\[
+  y=u_\pi(t)\big[1-\cos(t-\pi)\big]-u_{2\pi}(t)\big[1-\cos(t-2\pi)\big]
+\]
+ve açık yazılışla
+\[
+  y=\begin{cases}0, & 0\le t<\pi,\\ 1+\cos t, & \pi\le t<2\pi,\\ 2\cos t, & t\ge2\pi.\end{cases}
+\]
+Kuvvet kesildikten sonra sistem kendi frekansıyla salınmayı sürdürür
+(Şekil~\ref{fig:adim}). $y$ ve $y'$ süreklidir; $f$'nin sıçradığı $t=\pi$ ve $t=2\pi$ noktalarında $y''$ yoktur
+ve denklem bu noktalar dışında sağlanır. \cozumbitti
+\end{ornek}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[adn,width=12.5cm,height=5.4cm,xmin=-0.4,xmax=16.5,ymin=-2.4,ymax=2.6,
+    xlabel=$t$,xtick={3.1416,6.2832,9.4248,12.566,15.708},
+    xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$,$5\pi$},ytick={-2,1,2},
+    xticklabel style={fill=white,inner sep=1pt}]
+  \addplot[adnturuncu,line width=1.5pt] coordinates {(0,0)(3.1416,0)};
+  \addplot[adnturuncu,line width=1.5pt,forget plot] coordinates {(3.1416,1)(6.2832,1)};
+  \addplot[adnturuncu,line width=1.5pt,forget plot] coordinates {(6.2832,0)(16,0)};
+  \addplot[adnmavi,line width=1.4pt,domain=3.1416:6.2832,samples=50]{1+cos(deg(x))};
+  \addplot[adnmavi,line width=1.4pt,domain=6.2832:16,samples=120]{2*cos(deg(x))};
+  \node[adnturuncu,font=\small] at (axis cs:4.7,1.45) {$f$};
+  \node[adnmavi,font=\small] at (axis cs:8.9,-1.2) {$y$};
+\end{axis}
+\end{tikzpicture}
+\caption[Açılıp kapanan kuvvet]{Örnek~\ref{orn:adim1}: $f$ (turuncu) yalnız $[\pi,2\pi)$'de
+etkilidir; $y$ (mavi) kuvvet kesildikten sonra da salınır.}
+\label{fig:adim}
+\end{figure}
+
+\subsection{Periyodik fonksiyonlar}
+\begin{teorem}[Periyodik fonksiyonun dönüşümü][teo:periyodik]
+$f$, $T$ periyotlu ve $[0,T]$'de parçalı sürekli ise
+\[
+  \Lap\{f\}=\frac{1}{1-e^{-sT}}\int_0^Te^{-st}f(t)\,dt,\qquad s>0 .
+\]
+\end{teorem}
+
+\noindent\textit{Kanıt.} $F(s)=\displaystyle\int_0^Te^{-st}f\,dt+\int_T^\infty e^{-st}f\,dt$. İkinci integralde
+$\tau=t-T$ ve $f(\tau+T)=f(\tau)$ ile $e^{-sT}F(s)$ bulunur; $F$ çekilir. \hfill$\square$
+
+\begin{ornek}[Testere dişi dalga][orn:testere]
+$f$, $1$ periyotlu ve $0\le t<1$ için $f(t)=t$ olsun. $\Lap\{f\}$'yi bulunuz.
+
+\cozum Kısmi integrasyonla
+\[
+  \int_0^1t\,e^{-st}\,dt=-\frac{e^{-s}}s+\frac{1-e^{-s}}{s^2} .
+\]
+Teorem~\ref{teo:periyodik}'te $T=1$ alınırsa
+\[
+  F(s)=\frac1{1-e^{-s}}\Big(\frac{1-e^{-s}}{s^2}-\frac{e^{-s}}s\Big)
+  =\frac1{s^2}-\frac{e^{-s}}{s\,(1-e^{-s})}\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Darbe Fonksiyonu}
+\label{sec:darbe}
+
+Çok kısa süren büyük bir kuvveti düşünelim. $[a,a+\varepsilon]$ aralığında
+$1/\varepsilon$, dışında $0$ olan $d_\varepsilon$ fonksiyonunun integrali her $\varepsilon$ için $1$'dir ve
+sürekli her $g$ için $\displaystyle\int_0^\infty d_\varepsilon(t)\,g(t)\,dt\to g(a)$ olur. Bu anlamdaki (noktasal olmayan)
+$\varepsilon\to0$ limiti, yani ideal darbe, $\delta(t-a)$ ile gösterilir ve
+\terim{Dirac delta fonksiyonu} adını alır. Bildiğimiz anlamda bir fonksiyon değildir;
+\[
+  \int_0^\infty\delta(t-a)\,g(t)\,dt=g(a)
+\]
+kuralıyla kullanılır ($g$ sürekli, $a>0$). Buradan $\Lap\{\delta(t-a)\}=e^{-as}$ bulunur.
+
+\begin{ornek}[Darbe][orn:delta]
+$y''+2y'+2y=\delta(t-\pi)$, $y(0)=y'(0)=0$ problemini çözünüz.
+
+\cozum $Y=\dfrac{e^{-\pi s}}{(s+1)^2+1}$. $\Lap^{-1}\Big\{\dfrac1{(s+1)^2+1}\Big\}=e^{-t}\sin t$
+olduğundan
+\[
+  y=u_\pi(t)\,e^{-(t-\pi)}\sin(t-\pi)=-u_\pi(t)\,e^{-(t-\pi)}\sin t
+\]
+bulunur. $y$ süreklidir, $y'$ ise $t=\pi$'de $y'(\pi^+)-y'(\pi^-)=1$ kadar sıçrar; darbenin etkisi budur.
+\cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Konvolüsyon}
+\label{sec:konvolusyon}
+
+$\Lap\{fg\}$ genellikle $F(s)G(s)$ değildir. Çarpımın ters dönüşümünü şu işlem verir:
+
+\begin{tanim}[Konvolüsyon][tan:konv]
+$\displaystyle(f*g)(t)=\int_0^tf(\tau)\,g(t-\tau)\,d\tau$ fonksiyonuna $f$ ile $g$'nin
+\terim{konvolüsyon}u denir. $f*g=g*f$'dir.
+\end{tanim}
+
+\begin{teorem}[Konvolüsyon teoremi][teo:konv]
+$f$ ve $g$, $t\ge0$'da parçalı sürekli ve üstel basamaktan ise yeterince büyük $s$ için
+$\Lap\{f*g\}=F(s)\,G(s)$'dir.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $\displaystyle F(s)G(s)=\int_0^\infty\!\!\int_0^\infty e^{-s(\tau+\sigma)}f(\tau)g(\sigma)\,d\sigma\,d\tau$.
+İçteki integralde $t=\tau+\sigma$ alınır: bölge $0\le\tau\le t<\infty$ olur. İntegral mutlak yakınsak olduğundan sıra değiştirilebilir (Fubini teoremi): $\displaystyle\int_0^\infty e^{-st}\Big[\int_0^tf(\tau)g(t-\tau)\,d\tau\Big]dt$ bulunur.
+\hfill$\square$
+
+$g\equiv1$ alınırsa $\Lap\Big\{\displaystyle\int_0^tf\,d\tau\Big\}=\dfrac{F(s)}{s}$ çıkar.
+
+\begin{ornek}[Konvolüsyonla ters dönüşüm][orn:konv1]
+$\Lap^{-1}\Big\{\dfrac1{(s^2+1)^2}\Big\}$ dönüşümünü bulunuz.
+
+\cozum $\dfrac1{s^2+1}\cdot\dfrac1{s^2+1}$ ile
+$2\sin\tau\sin(t-\tau)=\cos(2\tau-t)-\cos t$ kullanılır:
+\[
+  \int_0^t\sin\tau\sin(t-\tau)\,d\tau
+  =\frac12\Big[\tfrac12\sin(2\tau-t)-\tau\cos t\Big]_0^t=\tfrac12(\sin t-t\cos t)\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[İntegral denklemi][orn:volterra]
+$y(t)=1+\displaystyle\int_0^t(t-\tau)\,y(\tau)\,d\tau$ denklemini çözünüz.
+
+\cozum İntegral $t*y$'dir: $Y=\dfrac1s+\dfrac{Y}{s^2}$, yani $Y=\dfrac{s}{s^2-1}$ ve
+$y=\tfrac12(e^t+e^{-t})=\cosh t$. Hesapta $y$'nin dönüşümünün var olduğu varsayıldı; sonuç doğrudan
+doğrulanır: $\displaystyle\int_0^t(t-\tau)\cosh\tau\,d\tau=\cosh t-1$. Bu tür denklemlere Volterra integral denklemi denir.
+\cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Sistemlerin Çözümü}
+\label{sec:laplacesistem}
+
+\begin{ornek}[Laplace ile sistem][orn:lapsis]
+$x'=4x-y$, $y'=2x+y$, $x(0)=2$, $y(0)=3$ problemini çözünüz.
+
+\cozum $(s-4)X+Y=2$, $-2X+(s-1)Y=3$. Determinant $s^2-5s+6$ ve
+\begin{align*}
+  X&=\frac{2(s-1)-3}{(s-2)(s-3)}=\frac{2s-5}{(s-2)(s-3)}=\frac1{s-2}+\frac1{s-3},\\
+  Y&=\frac{3(s-4)+4}{(s-2)(s-3)}=\frac{3s-8}{(s-2)(s-3)}=\frac{2}{s-2}+\frac{1}{s-3} .
+\end{align*}
+$x=e^{2t}+e^{3t}$, $y=2e^{2t}+e^{3t}$; Örnek~\ref{orn:yok1} ile uyumludur. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet9}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item $\Lap\{f\}=\displaystyle\int_0^\infty e^{-st}f\,dt$ lineerdir ve türevi çarpmaya çevirir:
+        $\Lap\{f'\}=sF-f(0)$.
+  \item $e^{at}$ ile çarpmak $s$'yi, $u_a$ ile geciktirmek dönüşümü $e^{-as}$ çarpanıyla
+        değiştirir.
+  \item BDP: dönüşüm al, $Y$'yi çek, basit kesirlerle geri dön.
+  \item $F\cdot G$ çarpımının ters dönüşümü $f*g$ konvolüsyonudur.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma9}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Dönüşüm ve ters dönüşüm}
+
+\begin{alistirma}{1}
+$f(t)$, $0\le t<2$ için $1$, $t\ge2$ için $0$ olsun. $\Lap\{f\}$'yi tanımdan hesaplayınız.
+\cevap{$s\neq0$ için $\dfrac{1-e^{-2s}}{s}$, $s=0$ için $2$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$\Lap\{3t^2-4e^{-2t}+\sin5t\}$ dönüşümünü bulunuz.
+\cevap{$\dfrac6{s^3}-\dfrac4{s+2}+\dfrac5{s^2+25}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\Lap\{e^{-t}\cos3t\}$ ve $\Lap\{t\sin2t\}$ dönüşümlerini bulunuz.
+\cevap{$\dfrac{s+1}{(s+1)^2+9}$ ve $\dfrac{4s}{(s^2+4)^2}$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$\Lap^{-1}\Big\{\dfrac{2s+1}{s^2+9}\Big\}$ dönüşümünü bulunuz.
+\cevap{$2\cos3t+\tfrac13\sin3t$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\Lap^{-1}\Big\{\dfrac{s+7}{s^2+2s+5}\Big\}$ dönüşümünü bulunuz.
+\cevap{$e^{-t}(\cos2t+3\sin2t)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$\Lap^{-1}\Big\{\dfrac{5s+1}{(s-1)(s^2+1)}\Big\}$ dönüşümünü bulunuz.
+\cevap{$3e^t-3\cos t+2\sin t$.}
+\end{alistirma}
+
+\subsection*{Başlangıç değer problemleri}
+
+\begin{alistirma}{1}
+$y'+3y=e^{-t}$, $y(0)=2$ problemini çözünüz.
+\cevap{$y=\tfrac12e^{-t}+\tfrac32e^{-3t}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''-y'-2y=4t$, $y(0)=1$, $y'(0)=1$ problemini çözünüz.
+\cevap{$y=e^{2t}-e^{-t}-2t+1$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+2y'+5y=0$, $y(0)=1$, $y'(0)=3$ problemini çözünüz.
+\cevap{$y=e^{-t}(\cos2t+2\sin2t)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+y=\sin t$, $y(0)=y'(0)=0$ problemini çözünüz.
+\cevap{$y=\tfrac12(\sin t-t\cos t)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x'=3x-2y$, $y'=2x-2y$, $x(0)=3$, $y(0)=3$ problemini Laplace dönüşümüyle çözünüz.
+\cevap{$x=2e^{2t}+e^{-t}$, $y=e^{2t}+2e^{-t}$.}
+\end{alistirma}
+
+\subsection*{Adım, darbe ve periyodik fonksiyonlar}
+
+\begin{alistirma}{2}
+$f(t)$, $0\le t<2$ için $t$, $t\ge2$ için $2$ olsun. $f$'yi birim adım fonksiyonuyla yazıp
+dönüşümünü bulunuz.
+\cevap{$f=t-u_2(t)(t-2)$; $\dfrac{1-e^{-2s}}{s^2}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+y=u_\pi(t)$, $y(0)=0$, $y'(0)=1$ problemini çözünüz.
+\cevap{$y=\sin t+u_\pi(t)(1+\cos t)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$y''+4y=\delta(t-1)$, $y(0)=y'(0)=0$ problemini çözünüz.
+\cevap{$y=\tfrac12u_1(t)\sin2(t-1)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$f$, $2a$ periyotlu ve $[0,a)$'da $1$, $[a,2a)$'da $0$ olan kare dalga olsun.
+$\Lap\{f\}=\dfrac{1}{s(1+e^{-as})}$ olduğunu gösteriniz.
+\cevap{Teorem~\ref{teo:periyodik}'te $T=2a$; $1-e^{-2as}=(1-e^{-as})(1+e^{-as})$.}
+\end{alistirma}
+
+\subsection*{Konvolüsyon}
+
+\begin{alistirma}{2}
+$\Lap^{-1}\Big\{\dfrac{1}{s^2(s^2+1)}\Big\}$ dönüşümünü konvolüsyonla bulunuz.
+\cevap{$t-\sin t$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$y(t)=t+\displaystyle\int_0^t\sin(t-\tau)\,y(\tau)\,d\tau$ integral denklemini çözünüz.
+\cevap{$y=t+\tfrac16t^3$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Solving IVP's with Laplace Transforms''}
+  {https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx}
+  {Başlangıç değer problemlerinin Laplace dönüşümüyle çözümü (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Step Functions''}
+  {https://tutorial.math.lamar.edu/classes/de/StepFunctions.aspx}
+  {Birim adım fonksiyonları ve gecikme kuralı (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Table of Laplace Transforms''}
+  {https://tutorial.math.lamar.edu/classes/de/Laplace_Table.aspx}
+  {Geniş bir dönüşüm tablosu (İngilizce).}
+\webkaynak{A.~Mattuck (MIT OCW) --- 18.03 Notes, ``Laplace Transform''}
+  {https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_lt/}
+  {Laplace dönüşümü üzerine ek notlar (İngilizce).}
+\end{kaynaklar}
